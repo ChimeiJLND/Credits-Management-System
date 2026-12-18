@@ -163,11 +163,13 @@
     <section id="panelAdmin" hidden>
       <section id="loginPanel" class="login-box">
         <h2>管理者登入</h2>
-        <p class="muted">請開啟 Google 管理者驗證視窗，使用「管理者設定」工作表的人事號及獨立密碼登入。驗證後，將自動在本 GitHub 網頁顯示管理功能。</p>
         <form id="loginForm">
-          <button id="loginBtn" class="primary" type="submit">開啟管理者登入驗證</button>
+          <div class="row">
+            <label>管理者人事號<input id="loginStaffId" class="staff-input" type="text" autocomplete="username" autocapitalize="characters" spellcheck="false" required maxlength="40" pattern="[A-Z0-9]+"></label>
+            <label>登入密碼<input id="adminPassword" type="password" autocomplete="current-password" required maxlength="100"></label>
+          </div>
+          <button id="loginBtn" class="primary" type="submit">登入管理者頁面</button>
         </form>
-        <button id="cancelLoginBtn" class="ghost" type="button" hidden style="margin-top:10px">取消登入</button>
         <div id="loginMsg" class="msg hidden" role="status" aria-live="polite"></div>
       </section>
       <section id="adminContent" hidden>
@@ -252,7 +254,7 @@ function updateQueryStaffInput(event) {
 }
 
 const PUBLIC_API = 'course-github-v2';
-const API_METHODS=new Set(['getDeadlineConfig','saveCourseRecords','queryStaffRecords','reserveGithubLogin','claimGithubLogin','logoutGithubAdmin','getAdminRecords','updateBatchReview']);
+const API_METHODS=new Set(['getDeadlineConfig','saveCourseRecords','queryStaffRecords','reserveSimpleGithubLogin','loginSimpleGithub','logoutGithubAdmin','getAdminRecords','updateBatchReview']);
 function gasUrl() {
   const url=new URL(String(window.COURSE_GAS_URL||'').trim());
   if(url.protocol!=='https:'||url.hostname!=='script.google.com'||url.port||url.username||url.password||url.search||url.hash||
@@ -817,7 +819,6 @@ async function importWorkbook(event) {
   } finally {event.target.value='';showBusy(false);}
 }
 
-let loginAttempt=null;
 function randomHex(bytes=32) {
   const values=new Uint8Array(bytes);crypto.getRandomValues(values);
   return Array.from(values,x=>x.toString(16).padStart(2,'0')).join('');
@@ -826,65 +827,47 @@ async function challengeHash(secret) {
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(secret));
   return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
 }
-function closeAuthPopup(attempt){try{if(attempt&&attempt.popup&&!attempt.popup.closed)attempt.popup.close();}catch(_){}}
-function cancelLogin() {
-  const attempt=loginAttempt;
-  if(!attempt)return;
-  attempt.cancelled=true;
-  closeAuthPopup(attempt);
-  if(attempt.secret)rpc('logoutGithubAdmin',attempt.secret).catch(()=>{});
-  show('loginMsg','已取消登入。');
+async function loginProof(password,id,challenge,nonce) {
+  const encoder=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',encoder.encode(password),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const data=encoder.encode(['course-github-simple-v1',id,challenge,nonce].join('\n'));
+  const signed=await crypto.subtle.sign('HMAC',key,data);
+  return Array.from(new Uint8Array(signed),x=>x.toString(16).padStart(2,'0')).join('');
 }
 async function login(event) {
-  event.preventDefault();if(busy||loginAttempt)return;
-  // Open immediately on the user's click. Password entry is served exclusively from GAS.
-  const popup=window.open('about:blank','_blank','popup,width=520,height=690');
-  if(!popup){show('loginMsg','瀏覽器阻擋驗證視窗，請允許彈出式視窗後再登入。',true);return;}
-  try{popup.opener=null;}catch(_){}
-  const attempt={popup,cancelled:false,secret:null};
-  loginAttempt=attempt;
+  event.preventDefault(); if(busy)return;
+  const id=normalizeStaffInput($('loginStaffId').value),password=$('adminPassword').value.trim();
+  if(!id||!password){show('loginMsg','請輸入管理者人事號及密碼。',true);return;}
+  $('adminPassword').value='';
   showBusy(true);
-  $('cancelLoginBtn').hidden=false;$('cancelLoginBtn').disabled=false;
-  show('loginMsg','正在建立驗證請求…');
+  show('loginMsg','登入驗證中…');
+  let secret=null;
   try {
-    const secret=randomHex();attempt.secret=secret;
+    // Password is used only locally to compute a single-use proof.
+    secret=randomHex();
     const challenge=await challengeHash(secret);
-    await rpc('reserveGithubLogin',challenge);
-    if(attempt.cancelled)return;
-    const url=gasUrl();url.searchParams.set('view','github-auth');url.searchParams.set('challenge',challenge);
-    popup.location.replace(url.href);
-    show('loginMsg','請在 Google 驗證視窗登入。請核對驗證碼：'+challenge.slice(0,8).toUpperCase()+'。驗證成功後將自動進入本頁管理功能。');
-    const end=Date.now()+180000;
-    let verified=null;
-    while(!attempt.cancelled&&Date.now()<end) {
-      await new Promise(r=>setTimeout(r,2500));
-      if(attempt.cancelled)break;
-      const status=await rpc('claimGithubLogin',secret);
-      if(attempt.cancelled){rpc('logoutGithubAdmin',secret).catch(()=>{});break;}
-      if(status&&!status.pending&&status.admin){verified=status.admin;break;}
-    }
-    if(attempt.cancelled)return;
-    if(!verified)throw new Error('登入驗證逾時，請重新登入。');
-    credentials=secret;adminUser=verified;
+    const reserved=await rpc('reserveSimpleGithubLogin',challenge);
+    if(!reserved||!/^([a-f0-9]{64})$/.test(reserved.nonce))throw new Error('登入設定不完整，請確認 Google 後端已更新。');
+    const proof=await loginProof(password,id,challenge,reserved.nonce);
+    const verified=await rpc('loginSimpleGithub',secret,id,proof);
+    if(!verified||!verified.admin||!verified.admin.staffId)throw new Error('未收到登入結果。');
+    credentials=secret;adminUser=verified.admin;
     githubSessionTimer=setTimeout(()=>{if(credentials===secret){clearGithubAdmin('登入已逾時，請重新登入。');rpc('logoutGithubAdmin',secret).catch(()=>{});}},1800000);
     $('userLabel').textContent=adminUser.staffId+(adminUser.name?' ／ '+adminUser.name:'')+'（管理者）';
     hide('loginPanel',true);hide('adminContent',false);show('loginMsg','');
-    closeAuthPopup(attempt);
     try{await fetchAdmin();}catch(error){if(adminUser)show('adminMsg',errMessage(error),true);}
-  }catch(error){
-    if(!attempt.cancelled)clearGithubAdmin(errMessage(error));
-    if(attempt.secret)rpc('logoutGithubAdmin',attempt.secret).catch(()=>{});
-  }finally{
-    closeAuthPopup(attempt);loginAttempt=null;
-    $('cancelLoginBtn').hidden=true;
-    showBusy(false);
-  }
+  }catch(error) {
+    clearGithubAdmin(errMessage(error));
+    if(secret)rpc('logoutGithubAdmin',secret).catch(()=>{});
+  }finally {showBusy(false);}
 }
+
 async function logout() {
   if(busy)return;
   if(adminRecords.some(dirty)&&!(await askConfirm('尚未儲存的變更將被捨棄，確定登出？',{title:'登出確認'})))return;
   const secret=credentials;
   clearGithubAdmin();
+  $('loginForm').reset();
   showBusy(true);
   try{if(secret)await rpc('logoutGithubAdmin',secret);}
   catch(_){show('loginMsg','已清除本頁登入資料；若伺服器登出未完成，登入憑證會自動到期。',true);}
@@ -1171,7 +1154,8 @@ $('staffId').addEventListener('compositionend',updateStaffInput);
 $('teams').addEventListener('input',updateTeamsInput);
 $('teams').addEventListener('compositionend',updateTeamsInput);
 $('loginForm').addEventListener('submit', login);
-$('cancelLoginBtn').addEventListener('click',cancelLogin);
+$('loginStaffId').addEventListener('input',event=>{if(!event.isComposing)setNormalizedField($('loginStaffId'));});
+$('loginStaffId').addEventListener('compositionend',()=>setNormalizedField($('loginStaffId')));
 $('logoutBtn').addEventListener('click', logout);
 $('tabSubmit').addEventListener('click', () => switchTab('submit'));
 $('tabAdmin').addEventListener('click', () => switchTab('admin'));
