@@ -2,11 +2,1195 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>繼續教育積分課程申請</title>
-  <meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbxrHrew2FMCsTW6N5bzl0UV48rxTYhphsowCo6tNNRU7mTrN7DqNgcWGl3WcbKnxbi1/exec">
+  <meta name="referrer" content="no-referrer">
+  <script src="config.js"></script>
+  <style>
+    :root {font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;color:#1f2937;background:#f4f7f9;font-size:15px}
+    *{box-sizing:border-box}
+    body{margin:0;padding:24px 16px}
+    .wrap{max-width:1080px;margin:auto;background:white;border:1px solid #e5eaf0;border-radius:14px;padding:26px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+    h1{margin:0;font-size:25px;line-height:1.4}h2{font-size:18px;margin:24px 0 12px}h3{font-size:15px;margin:14px 0 10px}
+    .top,.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .top{padding-bottom:18px;border-bottom:1px solid #e2e8f0;margin-bottom:18px}
+    .actions{justify-content:flex-start;margin:12px 0}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap}
+    button{font:inherit;font-weight:600;border-radius:8px;padding:9px 15px;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#1f2937}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .primary,.tabs button.active{background:#0f766e;color:#fff;border-color:#0f766e}
+    .secondary{background:#0369a1;color:#fff;border-color:#0369a1}
+    .ghost{background:#f1f5f9;color:#1e293b;border-color:#e2e8f0}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
+    label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#334155;font-weight:600}
+    input,select{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:8px;color:#1f2937;background:white;font:inherit;font-weight:400}
+    input[readonly]{background:#f8fafc;color:#64748b}
+    .required-mark{color:#b91c1c;font-size:11px;font-weight:600;margin-left:4px}
+    .teams-field{display:flex;align-items:center;min-width:0;min-height:40px;border:1px solid #cbd5e1;border-radius:8px;background:white;overflow:hidden}
+    .teams-field:focus-within{outline:2px solid #0f766e;outline-offset:2px}
+    .teams-field input{flex:1;min-width:0;width:0;padding:10px 8px 10px 11px;border:0;border-radius:0;background:transparent;outline:none!important;text-transform:uppercase}
+    .teams-domain{flex:none;font-size:11px;color:#475569;background:#f1f5f9;align-self:stretch;display:flex;align-items:center;padding:0 6px;border-left:1px solid #e2e8f0;white-space:nowrap}
+    .staff-input{text-transform:uppercase}
+    input:focus,select:focus,button:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+    .muted{color:#64748b;font-size:13px;line-height:1.6;margin:6px 0}
+    .table-scroll{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+    th,td{border-bottom:1px solid #e2e8f0;padding:10px 8px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
+    th{background:#f8fafc;font-weight:600;color:#334155;white-space:nowrap}
+    td select{min-width:100px}
+    select:disabled{background:#f1f5f9;color:#64748b;cursor:not-allowed;opacity:1}
+    .admin-status-cell{min-width:145px;vertical-align:top}
+    .admin-status-cell .confirm-status{width:100%;padding:7px 5px;margin-top:5px;white-space:nowrap;font-size:12px}
+    .admin-status-cell .confirm-status:disabled{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
+    .admin-state-note{font-size:12px;color:#64748b;margin-top:5px;line-height:1.45}
+    .admin-state-note.warn{color:#92400e}
+    .teams-action{min-width:100px;white-space:nowrap;background:#5558a6;color:#fff;border-color:#5558a6}
+    .teams-action:hover:not(:disabled){background:#494b92;border-color:#494b92}
+    .teams-action:focus-visible{outline-color:#5558a6}
+    .teams-action:disabled{background:#e2e8f0;color:#64748b;border-color:#cbd5e1;opacity:1;cursor:not-allowed}
+    .teams-copy-action{display:block;width:100%;min-width:100px;margin-top:6px;padding:7px 5px;font-size:12px;white-space:nowrap;border-color:#c4c5e5;color:#494b92;background:#f4f4fc}
+    .teams-copy-action:disabled{background:#e2e8f0;color:#64748b;border-color:#cbd5e1;opacity:1;cursor:not-allowed}
+    #adminContent table{min-width:950px}
+    .admin-audit{margin-top:6px;color:#64748b;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+    .admin-audit .audit-time{font-size:11px;white-space:nowrap}
+    .msg{margin:12px 0;padding:10px 12px;border-radius:8px;background:#ecfdf5;color:#065f46;line-height:1.5;white-space:pre-wrap}
+    .msg.err{background:#fef2f2;color:#991b1b}
+    .msg.warn{background:#fffbeb;color:#92400e}
+    .deadline-cell{font-size:12px;line-height:1.5;white-space:normal}
+    .deadline-cell.ok,.deadline-cell.future{color:#047857}
+    .deadline-cell.late{background:#fffbeb;color:#92400e;font-weight:600}
+    .deadline-cell.blocked,.deadline-cell.calendar,.deadline-cell.error{background:#fef2f2;color:#991b1b;font-weight:600}
+    .deadline-cell.pending{color:#64748b}
+    .deadline-audit{font-size:12px;line-height:1.5;white-space:normal}
+    .deadline-audit.late{color:#92400e;font-weight:600}
+    .confirm-dialog{width:min(490px,calc(100vw - 32px));max-height:calc(100vh - 32px);margin:auto;padding:0;border:1px solid #e2e8f0;border-radius:14px;color:#1f2937;background:#fff;box-shadow:0 15px 48px rgba(15,23,42,.24);overflow:auto}
+    .confirm-dialog::backdrop{background:rgba(15,23,42,.42)}
+    .confirm-dialog-inner{padding:22px}
+    .confirm-dialog h2{font-size:18px;line-height:1.5;margin:0 0 12px;color:#1e293b}
+    .confirm-dialog-message{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:14px;color:#334155}
+    .confirm-dialog-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:22px;padding-top:14px;border-top:1px solid #e2e8f0}
+    .reminder-preview{display:block;width:100%;min-height:140px;margin-top:12px;padding:12px;resize:vertical;line-height:1.7;font:inherit;font-size:14px;color:#1f2937;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px}
+    .reminder-copy-status{font-size:13px;line-height:1.6;color:#0f766e;margin-top:8px}
+    .reminder-copy-status.copy-error{color:#92400e}
+    .confirm-dialog-actions button{min-width:84px}
+    .hidden,[hidden]{display:none!important}
+    .login-box{max-width:500px;margin:36px auto 44px}
+    .login-box .row{grid-template-columns:1fr}
+    .userbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin-bottom:16px}
+    .import-panel{background:#f8fafc;border:1px solid #dce5ec;border-radius:10px;padding:14px;margin-bottom:16px}
+    .import-panel .actions{margin:0}
+    .import-panel .muted{margin-top:9px}
+    .course-entry-table{table-layout:fixed;min-width:950px}
+    .course-entry-table input{padding:8px 9px;border-radius:6px}
+    .course-entry-table td{padding:8px 6px;vertical-align:middle}
+    .course-entry-table th:first-child{width:48px}
+    .course-entry-table th:nth-child(2){width:145px}
+    .course-entry-table th:nth-child(3){width:128px}
+    .course-entry-table th:nth-child(4){width:auto}
+    .course-entry-table th:nth-child(5){width:145px}
+    .course-entry-table th:nth-child(6){width:155px}
+    .course-entry-table th:last-child{width:72px}
+    .course-entry-table button{padding:6px 9px;font-size:13px;width:100%}
+    .course-number{text-align:center;color:#64748b;font-variant-numeric:tabular-nums}
+    .course-count{color:#475569;font-size:13px;font-weight:600}
+    .import-file{color:#475569;font-size:13px;overflow-wrap:anywhere}
+    @media(max-width:600px){body{padding:12px}.wrap{padding:16px}h1{font-size:21px}.row{grid-template-columns:1fr}.tabs button{padding:9px 12px}.login-box{margin:22px auto 30px}}
+  </style>
 </head>
 <body>
-  正在進入繼續教育積分課程申請系統…
+<main class="wrap" id="main">
+  <header class="top">
+    <h1>繼續教育積分課程申請</h1>
+    <nav id="tabs" class="tabs" aria-label="頁面">
+      <button id="tabSubmit" type="button" class="active">填報者頁面</button>
+      <button id="tabAdmin" type="button">管理者頁面</button>
+    </nav>
+  </header>
+  <p class="muted" style="text-align:right"><a id="fallbackLink" target="_blank" rel="noopener noreferrer" hidden>連線異常時使用原填報頁</a></p>
+
+  <div id="appPanel">
+    <section id="panelSubmit">
+      <form id="submitForm">
+        <h2>填報資料</h2>
+        <div class="row">
+          <label><span>人事號 <b class="required-mark">必填</b></span><input id="staffId" class="staff-input" type="text" required maxlength="40" pattern="[A-Z0-9]+" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+          <label><span>填報人姓名 <b class="required-mark">必填</b></span><input id="staffName" autocomplete="name" required maxlength="80"></label>
+          <label><span>單位 <b class="required-mark">必填</b></span><input id="dept" required maxlength="80" placeholder="如 3A"></label>
+          <label><span>Teams 帳號 <b class="required-mark">必填</b></span><span class="teams-field"><input id="teams" type="text" required maxlength="40" pattern="[A-Z0-9]+" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Teams 帳號人事號前綴"><span class="teams-domain" aria-label="固定網域">@chimei.org.tw</span></span></label>
+        </div>
+        <h2>課程資料</h2>
+        <div class="import-panel">
+          <div class="actions">
+            <button id="downloadTemplate" class="secondary" type="button">下載 Excel 範本</button>
+            <button id="uploadWorkbook" class="primary" type="button">上傳 Excel 並轉檔</button>
+            <input id="workbookFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+            <span id="importFileName" class="import-file"></span>
+          </div>
+          <p class="muted">下載範本、填入課程後上傳 .xlsx 檔，系統會將資料轉成下方明細。範本含示範列，請自行替換或刪除；每次最多 50 筆、5 MB。</p>
+          <div id="importMsg" class="msg hidden" role="status" aria-live="polite"></div>
+        </div>
+        <div class="table-scroll">
+          <table class="course-entry-table" aria-label="可編輯課程明細">
+            <thead><tr><th>編號</th><th>課程日期</th><th>課程時間</th><th>講題</th><th>授課者</th><th>提報時效</th><th>操作</th></tr></thead>
+            <tbody id="courses"></tbody>
+          </table>
+        </div>
+        <p class="muted" id="deadlineRule">自開課當日起算，排除週六、週日及國定假日：45 工作日以內符合時效；46–60 工作日逾期將增加審查費用；超過 60 工作日已逾期無法申請。</p>
+        <p id="courseCount" class="course-count" aria-live="polite"></p>
+        <div id="deadlineMsg" class="msg hidden" role="status" aria-live="polite"></div>
+        <div class="actions">
+          <button id="addCourse" class="ghost" type="button">＋ 新增課程</button>
+          <button id="submitBtn" class="primary" type="submit">送出填報</button>
+        </div>
+      </form>
+      <div id="submitMsg" class="msg hidden" role="status" aria-live="polite"></div>
+
+      <h2>查詢提報進度</h2>
+      <p class="muted">輸入完整人事號，即可查詢該人事號的提報紀錄及收件、送審狀態。</p>
+      <form id="queryForm" class="actions">
+        <label style="flex:1;min-width:180px">人事號<input id="queryStaffId" class="staff-input" type="text" maxlength="40" pattern="[A-Z0-9]+" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+        <button id="queryBtn" class="secondary" type="submit">查詢紀錄</button>
+      </form>
+      <div id="queryMsg" class="msg hidden" role="status" aria-live="polite"></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>填報時間</th><th>課程日期</th><th>講題</th><th>授課者</th><th>課程時間</th><th>提報時效</th><th>收件狀態</th><th>送審狀態</th></tr></thead>
+          <tbody id="submitTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panelAdmin" hidden>
+      <section id="loginPanel" class="login-box">
+        <h2>管理者登入</h2>
+        <p class="muted">請開啟 Google 管理者驗證視窗，使用「管理者設定」工作表的人事號及獨立密碼登入。驗證後，將自動在本 GitHub 網頁顯示管理功能。</p>
+        <form id="loginForm">
+          <button id="loginBtn" class="primary" type="submit">開啟管理者登入驗證</button>
+        </form>
+        <button id="cancelLoginBtn" class="ghost" type="button" hidden style="margin-top:10px">取消登入</button>
+        <div id="loginMsg" class="msg hidden" role="status" aria-live="polite"></div>
+      </section>
+      <section id="adminContent" hidden>
+      <div class="userbar"><strong id="userLabel"></strong><button id="logoutBtn" class="ghost" type="button">登出管理者</button></div>
+      <h2>申請紀錄管理</h2>
+      <div class="actions">
+        <button id="loadAdmin" class="primary" type="button">重新載入全部紀錄</button>
+      </div>
+      <p class="muted">先選擇狀態，再按該欄的「確認異動」並確認儲存。收件確認完成後，才能編輯送審或開啟 Teams。</p>
+      <div id="adminMsg" class="msg hidden" role="status" aria-live="polite"></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>列號</th><th>填報人</th><th>課程日期</th><th>講題</th><th>提報時效</th><th>收件狀態／人員</th><th>送審狀態／人員</th><th>Teams 提醒</th></tr></thead>
+          <tbody id="adminTable"></tbody>
+        </table>
+      </div>
+      <p class="muted">收件與送審分別記錄最後操作人員及時間。開啟 Teams 會嘗試自動帶入提醒；若文字空白或重複，請勿再次開啟，直接按「複製文字」，在既有聊天室輸入框按 Ctrl+A（如有舊草稿）、Ctrl+V 貼上後自行送出。</p>
+      </section>
+    </section>
+  </div>
+</main>
+
+<dialog id="appConfirmDialog" class="confirm-dialog" aria-labelledby="appConfirmTitle" aria-describedby="appConfirmMessage">
+  <div class="confirm-dialog-inner">
+    <h2 id="appConfirmTitle">操作確認</h2>
+    <div id="appConfirmMessage" class="confirm-dialog-message"></div>
+    <div id="appConfirmReminder" hidden>
+      <textarea id="appConfirmCopyText" class="reminder-preview" aria-label="Teams 單筆提醒文字" readonly rows="6"></textarea>
+      <div id="appConfirmCopyStatus" class="reminder-copy-status" role="status" aria-live="polite"></div>
+    </div>
+    <div class="confirm-dialog-actions">
+      <button id="appConfirmCancel" type="button" class="ghost" autofocus>取消</button>
+      <button id="appConfirmCopy" type="button" class="ghost" hidden>複製文字</button>
+      <button id="appConfirmOK" type="button" class="primary">確定</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let credentials = null;
+let adminRecords = [];
+let busy = false;
+let adminUser = null;
+let teamsManual = false;
+let deadlinePolicy = null;
+let deadlineLoadError = '';
+let deadlineBlocking = true;
+
+// 輸入即限制半形 A–Z、0–9；不彈出格式提示。Teams 可貼完整郵件，僅保留前綴。
+function normalizeStaffInput(value, teamsPrefix=false) {
+  let text=String(value||'').normalize('NFKC').toUpperCase();
+  if(teamsPrefix) text=text.split('@',1)[0];
+  return text.replace(/[^A-Z0-9]/g,'').slice(0,40);
+}
+function setNormalizedField(input, teamsPrefix=false) {
+  const raw=input.value;
+  const start=input.selectionStart==null?raw.length:input.selectionStart;
+  const next=normalizeStaffInput(raw,teamsPrefix);
+  if(next!==raw) {
+    input.value=next;
+    const cursor=Math.min(next.length,normalizeStaffInput(raw.slice(0,start),teamsPrefix).length);
+    try {input.setSelectionRange(cursor,cursor);}catch(_){}
+  }
+  return next;
+}
+function updateStaffInput(event) {
+  if(event.isComposing) return;
+  const id=setNormalizedField($('staffId'));
+  if(!teamsManual) $('teams').value=id;
+}
+function updateTeamsInput(event) {
+  if(event.isComposing) return;
+  const prefix=setNormalizedField($('teams'),true);
+  teamsManual=prefix!==$('staffId').value;
+}
+function updateQueryStaffInput(event) {
+  if(event.isComposing) return;
+  setNormalizedField($('queryStaffId'));
+  clearTable('submitTable');show('queryMsg','');
+}
+
+const PUBLIC_API = 'course-github-v2';
+const API_METHODS=new Set(['getDeadlineConfig','saveCourseRecords','queryStaffRecords','reserveGithubLogin','claimGithubLogin','logoutGithubAdmin','getAdminRecords','updateBatchReview']);
+function gasUrl() {
+  const url=new URL(String(window.COURSE_GAS_URL||'').trim());
+  if(url.protocol!=='https:'||url.hostname!=='script.google.com'||url.port||url.username||url.password||url.search||url.hash||
+    !/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url.pathname)) throw new Error('請管理者設定正確的 Apps Script /exec 網址。');
+  return url;
+}
+let githubSessionTimer=null;
+function clearGithubAdmin(message='') {
+  if(githubSessionTimer!==null){clearTimeout(githubSessionTimer);githubSessionTimer=null;}
+  credentials=null;adminUser=null;adminRecords=[];
+  $('userLabel').textContent='';
+  clearTable('adminTable');
+  show('adminMsg','');hide('adminContent',true);hide('loginPanel',false);
+  show('loginMsg',message,!!message);
+}
+async function rpc(method,...args) {
+  if(!API_METHODS.has(method)) throw new Error('不支援此操作。');
+  let url;
+  try{url=gasUrl();}catch(_){throw new Error('請管理者在 config.js 設定有效的 Apps Script /exec 網址。');}
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),method==='claimGithubLogin'?18000:90000);
+  let result;
+  try {
+    const res=await fetch(url.href,{
+      method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer',
+      headers:{'Content-Type':'text/plain;charset=UTF-8'},
+      body:JSON.stringify({api:PUBLIC_API,method,args}),signal:controller.signal
+    });
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    result=await res.json();
+    if(!result||result.api!==PUBLIC_API||typeof result.ok!=='boolean')throw new Error('API 版本不正確');
+  } catch(_) {
+    if(method==='saveCourseRecords') {
+      $('queryStaffId').value=$('staffId').value.trim();
+      throw new Error('未收到儲存結果，資料可能已寫入。請先查詢紀錄；確認無新增資料後才可重送，以免重複提報。');
+    }
+    if(method==='updateBatchReview')throw new Error('未收到異動結果，請先重新載入全部紀錄確認狀態，不要直接重複儲存。');
+    throw new Error('無法連線至 Apps Script，請確認新版後端已部署並允許指定的存取範圍。');
+  } finally{clearTimeout(timer);}
+  if(!result.ok) {
+    if(result.code==='AUTH_REQUIRED')clearGithubAdmin(result.error||'請重新登入。');
+    if(method==='saveCourseRecords') {
+      $('queryStaffId').value=$('staffId').value.trim();
+      throw new Error((result.error||'儲存失敗')+'。若無法確認是否已儲存，請先查詢提報紀錄再重試。');
+    }
+    throw new Error(result.error||'操作失敗。');
+  }
+  return result.data;
+}
+
+function show(id, message, error = false) {
+  const el = $(id);
+  el.textContent = message;
+  el.classList.toggle('hidden', !message);
+  el.classList.toggle('err', !!error);
+}
+function showBusy(value) {
+  busy = value;
+  document.querySelectorAll('main button').forEach(el => el.disabled = value);
+  $('submitBtn').disabled = value || deadlineBlocking;
+  // 管理表控制項的禁用條件不只 busy；重新套用收件／送審順序。
+  if (adminUser) renderAdmin();
+}
+// 自訂確認視窗：不使用瀏覽器原生 confirm，因此不顯示 Apps Script 嵌入網址。
+let pendingConfirmation = null;
+function askConfirm(message, options = {}) {
+  if (pendingConfirmation) return Promise.resolve(false);
+  const dialog = $('appConfirmDialog');
+  $('appConfirmTitle').textContent = options.title || '操作確認';
+  $('appConfirmMessage').textContent = String(message || '');
+  const copyText = typeof options.copyText === 'string' ? options.copyText : null;
+  $('appConfirmReminder').hidden = copyText === null;
+  $('appConfirmCopy').hidden = copyText === null;
+  $('appConfirmCopyText').value = copyText || '';
+  $('appConfirmCopyStatus').textContent = '';
+  $('appConfirmCopyStatus').classList.remove('copy-error');
+  $('appConfirmOK').disabled = false;
+  $('appConfirmCopy').disabled = false;
+  $('appConfirmOK').textContent = options.confirmLabel || '確定';
+  return new Promise(resolve => {
+    pendingConfirmation = {resolve, onConfirmed:options.onConfirmed, copyText,
+      copying:false};
+    try {
+      dialog.showModal();
+      $('appConfirmCancel').focus();
+    } catch (error) {
+      pendingConfirmation = null;
+      resolve(false);
+      // 不支援自訂對話框時不誤執行操作，也不退回會顯示來源網址的原生提示。
+      show(adminUser ? 'adminMsg' : 'submitMsg', '無法開啟確認視窗，請使用新版 Chrome 或 Edge 後再試。', true);
+    }
+  });
+}
+function finishConfirmation(accepted) {
+  const pending = pendingConfirmation;
+  if (!pending) return;
+  pendingConfirmation = null;
+  const dialog = $('appConfirmDialog');
+  if (dialog.open) dialog.close();
+  // Teams 連結在確定按鈕的真實點擊事件內立即開啟，避免 async 後觸發彈窗阻擋。
+  try {
+    if (accepted && typeof pending.onConfirmed === 'function') pending.onConfirmed();
+  } finally {
+    pending.resolve(!!accepted);
+  }
+}
+// 僅複製預覽中的單一提醒，不把提示說明或重複草稿加入剪貼簿。
+function selectReminderText() {
+  const field = $('appConfirmCopyText');
+  field.focus();
+  field.select();
+  try { field.setSelectionRange(0,field.value.length); } catch (_) {}
+}
+function reminderCopyResult(pending, copied, note) {
+  if (pendingConfirmation !== pending) return;
+  pending.copying = false;
+  $('appConfirmCopyStatus').textContent = note;
+  $('appConfirmCopyStatus').classList.toggle('copy-error', !copied);
+  $('appConfirmOK').disabled = false;
+  $('appConfirmCopy').disabled = false;
+  if (!copied) selectReminderText();
+}
+function copyReminder() {
+  const pending = pendingConfirmation;
+  if (!pending || pending.copyText === null || pending.copying) return;
+  selectReminderText();
+  // 先在當下點擊事件中嘗試選取文字複製，Apps Script iframe 可能限制剪貼簿 API。
+  let copied = false;
+  try { copied = !!document.execCommand && document.execCommand('copy'); } catch (_) {}
+  if (copied) {
+    reminderCopyResult(pending,true,'已複製一份完整提醒。若 Teams 草稿空白或重複，請在聊天室輸入框貼上覆蓋。');
+    return;
+  }
+  // 若同步複製不可用，再嘗試新版剪貼簿 API。複製操作不會開啟聊天室。
+  const fallback = () => reminderCopyResult(pending,false,'無法自動複製，已選取完整文字。請按 Ctrl+C 手動複製，再到 Teams 聊天室貼上。');
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { fallback(); return; }
+    pending.copying = true;
+    $('appConfirmCopyStatus').textContent = '正在複製提醒…';
+    $('appConfirmOK').disabled = true;
+    $('appConfirmCopy').disabled = true;
+    navigator.clipboard.writeText(pending.copyText).then(
+      () => reminderCopyResult(pending,true,'已複製一份完整提醒。若 Teams 草稿空白或重複，請在聊天室輸入框貼上覆蓋。'),
+      fallback
+    );
+  } catch (_) { fallback(); }
+}
+$('appConfirmCopy').addEventListener('click', copyReminder);
+$('appConfirmOK').addEventListener('click', () => finishConfirmation(true));
+$('appConfirmCancel').addEventListener('click', () => finishConfirmation(false));
+$('appConfirmDialog').addEventListener('cancel', event => { event.preventDefault(); finishConfirmation(false); });
+$('appConfirmDialog').addEventListener('close', () => { if (!$('appConfirmDialog').open) finishConfirmation(false); });
+
+function hide(id, value) { $(id).hidden = value; }
+function switchTab(tab) {
+  const submit = tab === 'submit';
+  hide('panelSubmit', !submit);
+  hide('panelAdmin', submit);
+  $('tabSubmit').classList.toggle('active', submit);
+  $('tabAdmin').classList.toggle('active', !submit);
+}
+function errMessage(error) { return error && error.message ? error.message : String(error); }
+function clearTable(id) { $(id).replaceChildren(); }
+function cell(row, value) {
+  const td = document.createElement('td');
+  td.textContent = value == null ? '' : String(value);
+  row.append(td);
+  return td;
+}
+function emptyRow(id, count, message) {
+  const row = document.createElement('tr');
+  const td = cell(row, message);
+  td.colSpan = count;
+  $(id).append(row);
+}
+// Excel 匯入器：僅在使用者瀏覽器內讀取 OOXML，不把原始 Excel 上傳伺服器。
+const XLSX_MAX_BYTES = 5 * 1024 * 1024;
+const XML_MAX_BYTES = 8 * 1024 * 1024;
+const XLSX_FIELDS = {courseDate:'課程日期',courseTime:'課程時間',topic:'講題',speaker:'授課者'};
+const MAX_COURSES = 50;
+
+function openXlsxZip(buffer) {
+  const bytes = new Uint8Array(buffer);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const decoder = new TextDecoder('utf-8');
+  if (bytes.length < 22 || bytes.length > XLSX_MAX_BYTES) throw new Error('檔案大小不符，請選擇 5 MB 以下的 .xlsx。');
+  let end = -1;
+  for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+    if (view.getUint32(i,true) === 0x06054b50 && i + 22 + view.getUint16(i+20,true) === bytes.length) {end=i; break;}
+  }
+  if (end < 0) throw new Error('檔案不是有效的 Excel .xlsx，請另存為 Excel 活頁簿後再上傳。');
+  const total = view.getUint16(end+10,true), centralSize = view.getUint32(end+12,true), offset = view.getUint32(end+16,true);
+  if (view.getUint16(end+4,true)!==0 || view.getUint16(end+6,true)!==0 || total!==view.getUint16(end+8,true) ||
+      total===65535 || total>3000 || centralSize===0xffffffff || offset===0xffffffff || offset+centralSize>end) {
+    throw new Error('不支援此 Excel 壓縮格式，請另存為一般 .xlsx 檔。');
+  }
+  const entries = new Map();
+  let pointer=offset;
+  for (let i=0;i<total;i++) {
+    if(pointer+46>offset+centralSize || view.getUint32(pointer,true)!==0x02014b50) throw new Error('Excel 檔案結構不完整。');
+    const flags=view.getUint16(pointer+8,true), method=view.getUint16(pointer+10,true);
+    const compressed=view.getUint32(pointer+20,true), size=view.getUint32(pointer+24,true);
+    const nameLength=view.getUint16(pointer+28,true), extra=view.getUint16(pointer+30,true), comment=view.getUint16(pointer+32,true);
+    const localOffset=view.getUint32(pointer+42,true), next=pointer+46+nameLength+extra+comment;
+    if(next>offset+centralSize) throw new Error('Excel 檔案結構不完整。');
+    const name=decoder.decode(bytes.subarray(pointer+46,pointer+46+nameLength));
+    if(entries.has(name)) throw new Error('Excel 檔案包含重複項目。');
+    entries.set(name,{flags,method,compressed,size,offset:localOffset});
+    pointer=next;
+  }
+  return {
+    has:path=>entries.has(path),
+    async text(path) {
+      const e=entries.get(path);
+      if(!e) throw new Error('Excel 缺少必要資料：'+path);
+      if(e.flags&1) throw new Error('不可匯入有密碼保護的 Excel 檔。');
+      if(e.size>XML_MAX_BYTES || e.compressed>XLSX_MAX_BYTES) throw new Error('Excel 資料過多，請縮減課程筆數。');
+      const at=e.offset;
+      if(at+30>offset || view.getUint32(at,true)!==0x04034b50) throw new Error('Excel 檔案結構不完整。');
+      const start=at+30+view.getUint16(at+26,true)+view.getUint16(at+28,true);
+      if(start+e.compressed>offset) throw new Error('Excel 檔案內容不完整。');
+      const compressed=bytes.subarray(start,start+e.compressed);
+      let decoded;
+      if(e.method===0) {
+        if(compressed.length!==e.size) throw new Error('Excel 檔案內容不完整。');
+        decoded=compressed;
+      } else if(e.method===8) {
+        let stream;
+        try {stream = new DecompressionStream('deflate-raw');}
+        catch (_) {throw new Error('此瀏覽器不支援 Excel 解壓縮，請使用新版 Chrome、Edge 或 Safari。');}
+        const reader=new Blob([compressed]).stream().pipeThrough(stream).getReader();
+        const chunks=[]; let length=0;
+        while(true) {
+          const {done,value}=await reader.read();
+          if(done) break;
+          length+=value.length;
+          if(length>e.size || length>XML_MAX_BYTES) {await reader.cancel(); throw new Error('Excel 檔案解壓後超過允許大小。');}
+          chunks.push(value);
+        }
+        if(length!==e.size) throw new Error('Excel 檔案內容不完整。');
+        decoded=new Uint8Array(length); let pos=0;
+        for(const chunk of chunks) {decoded.set(chunk,pos);pos+=chunk.length;}
+      } else {throw new Error('不支援此 Excel 壓縮格式。');}
+      const text=decoder.decode(decoded);
+      if(/<!DOCTYPE|<!ENTITY/i.test(text)) throw new Error('Excel 檔案包含不支援的 XML 宣告。');
+      return text;
+    }
+  };
+}
+
+function xmlDoc(text) {
+  const doc=new DOMParser().parseFromString(text,'application/xml');
+  if(doc.getElementsByTagName('parsererror').length || !doc.documentElement) throw new Error('Excel XML 資料格式錯誤。');
+  return doc;
+}
+function nodesByName(node,name) {return Array.from(node.getElementsByTagNameNS('*',name));}
+function childrenByName(node,name) {return Array.from(node.children||[]).filter(child=>child.localName===name);}
+function richText(node) {
+  if(!node) return '';
+  return nodesByName(node,'t').filter(t=>!(t.parentElement && t.parentElement.localName==='rPh')).map(t=>t.textContent).join('');
+}
+function normalizeHeader(value) {return String(value||'').replace(/[\s\u3000]/g,'');}
+function excelDate(value, date1904) {
+  if(value==null || String(value).trim()==='') return '';
+  const text=String(value).trim();
+  let m=text.match(/^(?:西元\s*)?(\d{4})[-\/.年](\d{1,2})[-\/.月](\d{1,2})日?(?:$|[T\s])/);
+  let y,mo,d;
+  if(m) {y=Number(m[1]); mo=Number(m[2]); d=Number(m[3]);}
+  else {
+    m=text.match(/^(?:民國\s*)?(\d{2,3})[-\/.年](\d{1,2})[-\/.月](\d{1,2})日?$/);
+    if(m) {y=Number(m[1])+1911;mo=Number(m[2]);d=Number(m[3]);}
+    else if(/^\d+(?:\.\d+)?$/.test(text)) {
+      const serial=Math.floor(Number(text));
+      if(!Number.isFinite(serial) || serial<1 || serial>2958465 || (!date1904 && serial===60)) return '';
+      const days=date1904?serial+1462:(serial<60?serial+1:serial);
+      const dt=new Date(Date.UTC(1899,11,30)+days*86400000);
+      y=dt.getUTCFullYear();mo=dt.getUTCMonth()+1;d=dt.getUTCDate();
+    } else return '';
+  }
+  if(y<1900 || y>9999 || !Number.isInteger(mo) || !Number.isInteger(d)) return '';
+  const date=new Date(Date.UTC(y,mo-1,d));
+  if(date.getUTCFullYear()!==y || date.getUTCMonth()!==mo-1 || date.getUTCDate()!==d) return '';
+  return String(y).padStart(4,'0')+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+}
+function courseTimeText(value) {
+  const raw=String(value==null?'':value).trim();
+  const stamp=s=>{
+    const m=String(s).match(/^(\d{1,2}):(\d{2})$|^(\d{1,2})(\d{2})$/);
+    if(!m) return null;
+    const h=Number(m[1]||m[3]), min=Number(m[2]||m[4]);
+    if((h>23 && !(h===24 && min===0)) || min>59) return null;
+    return String(h).padStart(2,'0')+':'+String(min).padStart(2,'0');
+  };
+  const pair=raw.match(/^\s*(\d{1,2}:\d{2}|\d{3,4})\s*[-–—~～至]\s*(\d{1,2}:\d{2}|\d{3,4})\s*$/);
+  if(pair) {const a=stamp(pair[1]),b=stamp(pair[2]);if(a&&b)return a+'-'+b;}
+  if(/^\d{3,4}$/.test(raw)) return stamp(raw)||raw;
+  if(/^0\.\d+$/.test(raw)) {
+    const mins=Math.round(Number(raw)*1440);
+    return String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');
+  }
+  return raw;
+}
+
+function readXlsxCell(cell, sharedStrings) {
+  const type=cell.getAttribute('t')||'n';
+  if(type==='inlineStr') return richText(childrenByName(cell,'is')[0]).trim();
+  const value=childrenByName(cell,'v')[0]?.textContent||'';
+  if(type==='s') {const idx=Number(value);return value!=='' && Number.isInteger(idx) && idx>=0 ? String(sharedStrings[idx]||'').trim() : '';}
+  if(type==='e') return '';
+  return value.trim();
+}
+function workbookPath(target) {
+  const raw=String(target||'').replace(/\\/g,'/');
+  if(!raw || raw.includes(':') || raw.includes('..')) return '';
+  const path=raw.startsWith('/')?raw.slice(1):'xl/'+raw;
+  return path.startsWith('xl/worksheets/')&&path.endsWith('.xml')?path:'';
+}
+function sheetCourseRows(doc, sharedStrings, date1904) {
+  const sheetData=nodesByName(doc,'sheetData')[0];
+  if(!sheetData) return null;
+  const data=childrenByName(sheetData,'row');
+  let mapping=null, headerIndex=-1;
+  for(let i=0;i<Math.min(data.length,20);i++) {
+    const found={};
+    for(const c of childrenByName(data[i],'c')) {
+      const column=(c.getAttribute('r')||'').match(/^([A-Z]+)\d+$/i)?.[1].toUpperCase();
+      const header=normalizeHeader(readXlsxCell(c,sharedStrings));
+      for(const [key,name] of Object.entries(XLSX_FIELDS)) if(column&&header===name) found[key]=column;
+    }
+    if(Object.keys(found).length===4) {mapping=found;headerIndex=i;break;}
+  }
+  if(!mapping) return null;
+  const rows=[],warnings=[];
+  for(let i=headerIndex+1;i<data.length;i++) {
+    const values={};
+    const rowNumber=data[i].getAttribute('r')||String(i+1);
+    for(const c of childrenByName(data[i],'c')) {
+      const col=(c.getAttribute('r')||'').match(/^([A-Z]+)\d+$/i)?.[1].toUpperCase();
+      if(col) values[col]=readXlsxCell(c,sharedStrings);
+    }
+    const raw=Object.fromEntries(Object.entries(mapping).map(([key,col])=>[key,values[col]||'']));
+    if(!Object.values(raw).some(value=>String(value).trim())) continue;
+    if(rows.length>=MAX_COURSES) throw new Error('每次最多匯入 50 筆課程，請拆分成多份 Excel。');
+    const row={courseDate:excelDate(raw.courseDate,date1904),courseTime:courseTimeText(raw.courseTime),topic:raw.topic,speaker:raw.speaker};
+    const missing=Object.entries(row).filter(([key,val])=>!String(val).trim()).map(([key])=>XLSX_FIELDS[key]);
+    const tooLong=[['courseTime',80],['topic',300],['speaker',150]].filter(([k,n])=>String(row[k]).length>n).map(([k])=>XLSX_FIELDS[k]);
+    if(missing.length || tooLong.length) warnings.push('Excel 第 '+rowNumber+' 列：'+(missing.length?'缺少或格式錯誤：'+missing.join('、'):'')+(missing.length&&tooLong.length?'；':'')+(tooLong.length?'超出字數：'+tooLong.join('、'):''));
+    rows.push({...row,sourceRow:rowNumber});
+  }
+  return {rows,warnings};
+}
+
+async function parseXlsxCourses(buffer) {
+  const zip=openXlsxZip(buffer);
+  const workbook=xmlDoc(await zip.text('xl/workbook.xml'));
+  const rels=xmlDoc(await zip.text('xl/_rels/workbook.xml.rels'));
+  const properties=nodesByName(workbook,'workbookPr')[0];
+  const date1904=['1','true'].includes(properties?.getAttribute('date1904'));
+  const sharedStrings=zip.has('xl/sharedStrings.xml')
+    ? nodesByName(xmlDoc(await zip.text('xl/sharedStrings.xml')),'si').map(richText) : [];
+  const relationMap=new Map(nodesByName(rels,'Relationship')
+    .filter(r=>r.getAttribute('TargetMode')!=='External' && String(r.getAttribute('Type')).endsWith('/worksheet'))
+    .map(r=>[r.getAttribute('Id'),workbookPath(r.getAttribute('Target'))]));
+  const sheets=nodesByName(workbook,'sheet').filter(s=>!['hidden','veryHidden'].includes(s.getAttribute('state')));
+  const candidates=[];
+  for(const sheet of sheets.slice(0,10)) {
+    const id=sheet.getAttribute('r:id')||sheet.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+    const path=relationMap.get(id);
+    if(!path||!zip.has(path)) continue;
+    const result=sheetCourseRows(xmlDoc(await zip.text(path)),sharedStrings,date1904);
+    if(result&&result.rows.length) candidates.push(result);
+  }
+  if(candidates.length>1) throw new Error('檔案內有多個包含課程資料的工作表，請保留要匯入的單一工作表。');
+  if(!candidates.length) throw new Error('找不到課程資料。請確認範本中有「課程日期、課程時間、講題、授課者」欄位及至少一筆資料。');
+  return candidates[0];
+}
+
+const TEMPLATE_BASE64 = 'UEsDBBQAAAAAAAAAAACkAYS4tQIAALUCAAAaAAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHM8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCIgc3RhbmRhbG9uZT0ieWVzIj8+DQo8UmVsYXRpb25zaGlwcyB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3BhY2thZ2UvMjAwNi9yZWxhdGlvbnNoaXBzIj48UmVsYXRpb25zaGlwIElkPSJySWQxIiBUeXBlPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzL3dvcmtzaGVldCIgVGFyZ2V0PSJ3b3Jrc2hlZXRzL3NoZWV0MS54bWwiLz48UmVsYXRpb25zaGlwIElkPSJySWQyIiBUeXBlPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzL3RoZW1lIiBUYXJnZXQ9InRoZW1lL3RoZW1lMS54bWwiLz48UmVsYXRpb25zaGlwIElkPSJySWQzIiBUeXBlPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzL3N0eWxlcyIgVGFyZ2V0PSJzdHlsZXMueG1sIi8+PFJlbGF0aW9uc2hpcCBJZD0icklkNCIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy9zaGVldE1ldGFkYXRhIiBUYXJnZXQ9Im1ldGFkYXRhLnhtbCIvPjwvUmVsYXRpb25zaGlwcz5QSwMEFAAAAAAAAAAAADAPiGveHQAA3h0AABMAAAB4bC90aGVtZS90aGVtZTEueG1sPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPGE6dGhlbWUgeG1sbnM6YT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL2RyYXdpbmdtbC8yMDA2L21haW4iIG5hbWU9Ik9mZmljZSBUaGVtZSI+PGE6dGhlbWVFbGVtZW50cz48YTpjbHJTY2hlbWUgbmFtZT0iT2ZmaWNlIj48YTpkazE+PGE6c3lzQ2xyIHZhbD0id2luZG93VGV4dCIgbGFzdENscj0iMDAwMDAwIi8+PC9hOmRrMT48YTpsdDE+PGE6c3lzQ2xyIHZhbD0id2luZG93IiBsYXN0Q2xyPSJGRkZGRkYiLz48L2E6bHQxPjxhOmRrMj48YTpzcmdiQ2xyIHZhbD0iMUY0OTdEIi8+PC9hOmRrMj48YTpsdDI+PGE6c3JnYkNsciB2YWw9IkVFRUNFMSIvPjwvYTpsdDI+PGE6YWNjZW50MT48YTpzcmdiQ2xyIHZhbD0iNEY4MUJEIi8+PC9hOmFjY2VudDE+PGE6YWNjZW50Mj48YTpzcmdiQ2xyIHZhbD0iQzA1MDREIi8+PC9hOmFjY2VudDI+PGE6YWNjZW50Mz48YTpzcmdiQ2xyIHZhbD0iOUJCQjU5Ii8+PC9hOmFjY2VudDM+PGE6YWNjZW50ND48YTpzcmdiQ2xyIHZhbD0iODA2NEEyIi8+PC9hOmFjY2VudDQ+PGE6YWNjZW50NT48YTpzcmdiQ2xyIHZhbD0iNEJBQ0M2Ii8+PC9hOmFjY2VudDU+PGE6YWNjZW50Nj48YTpzcmdiQ2xyIHZhbD0iRjc5NjQ2Ii8+PC9hOmFjY2VudDY+PGE6aGxpbms+PGE6c3JnYkNsciB2YWw9IjAwMDBGRiIvPjwvYTpobGluaz48YTpmb2xIbGluaz48YTpzcmdiQ2xyIHZhbD0iODAwMDgwIi8+PC9hOmZvbEhsaW5rPjwvYTpjbHJTY2hlbWU+PGE6Zm9udFNjaGVtZSBuYW1lPSJPZmZpY2UiPjxhOm1ham9yRm9udD48YTpsYXRpbiB0eXBlZmFjZT0iQ2FtYnJpYSIvPjxhOmVhIHR5cGVmYWNlPSIiLz48YTpjcyB0eXBlZmFjZT0iIi8+PGE6Zm9udCBzY3JpcHQ9IkpwYW4iIHR5cGVmYWNlPSLvvK3vvLMg77yw44K044K344OD44KvIi8+PGE6Zm9udCBzY3JpcHQ9IkhhbmciIHR5cGVmYWNlPSLrp5HsnYAg6rOg65SVIi8+PGE6Zm9udCBzY3JpcHQ9IkhhbnMiIHR5cGVmYWNlPSLlrovkvZMiLz48YTpmb250IHNjcmlwdD0iSGFudCIgdHlwZWZhY2U9IuaWsOe0sOaYjumrlCIvPjxhOmZvbnQgc2NyaXB0PSJBcmFiIiB0eXBlZmFjZT0iVGltZXMgTmV3IFJvbWFuIi8+PGE6Zm9udCBzY3JpcHQ9IkhlYnIiIHR5cGVmYWNlPSJUaW1lcyBOZXcgUm9tYW4iLz48YTpmb250IHNjcmlwdD0iVGhhaSIgdHlwZWZhY2U9IlRhaG9tYSIvPjxhOmZvbnQgc2NyaXB0PSJFdGhpIiB0eXBlZmFjZT0iTnlhbGEiLz48YTpmb250IHNjcmlwdD0iQmVuZyIgdHlwZWZhY2U9IlZyaW5kYSIvPjxhOmZvbnQgc2NyaXB0PSJHdWpyIiB0eXBlZmFjZT0iU2hydXRpIi8+PGE6Zm9udCBzY3JpcHQ9IktobXIiIHR5cGVmYWNlPSJNb29sQm9yYW4iLz48YTpmb250IHNjcmlwdD0iS25kYSIgdHlwZWZhY2U9IlR1bmdhIi8+PGE6Zm9udCBzY3JpcHQ9Ikd1cnUiIHR5cGVmYWNlPSJSYWF2aSIvPjxhOmZvbnQgc2NyaXB0PSJDYW5zIiB0eXBlZmFjZT0iRXVwaGVtaWEiLz48YTpmb250IHNjcmlwdD0iQ2hlciIgdHlwZWZhY2U9IlBsYW50YWdlbmV0IENoZXJva2VlIi8+PGE6Zm9udCBzY3JpcHQ9IllpaWkiIHR5cGVmYWNlPSJNaWNyb3NvZnQgWWkgQmFpdGkiLz48YTpmb250IHNjcmlwdD0iVGlidCIgdHlwZWZhY2U9Ik1pY3Jvc29mdCBIaW1hbGF5YSIvPjxhOmZvbnQgc2NyaXB0PSJUaGFhIiB0eXBlZmFjZT0iTVYgQm9saSIvPjxhOmZvbnQgc2NyaXB0PSJEZXZhIiB0eXBlZmFjZT0iTWFuZ2FsIi8+PGE6Zm9udCBzY3JpcHQ9IlRlbHUiIHR5cGVmYWNlPSJHYXV0YW1pIi8+PGE6Zm9udCBzY3JpcHQ9IlRhbWwiIHR5cGVmYWNlPSJMYXRoYSIvPjxhOmZvbnQgc2NyaXB0PSJTeXJjIiB0eXBlZmFjZT0iRXN0cmFuZ2VsbyBFZGVzc2EiLz48YTpmb250IHNjcmlwdD0iT3J5YSIgdHlwZWZhY2U9IkthbGluZ2EiLz48YTpmb250IHNjcmlwdD0iTWx5bSIgdHlwZWZhY2U9IkthcnRpa2EiLz48YTpmb250IHNjcmlwdD0iTGFvbyIgdHlwZWZhY2U9IkRva0NoYW1wYSIvPjxhOmZvbnQgc2NyaXB0PSJTaW5oIiB0eXBlZmFjZT0iSXNrb29sYSBQb3RhIi8+PGE6Zm9udCBzY3JpcHQ9Ik1vbmciIHR5cGVmYWNlPSJNb25nb2xpYW4gQmFpdGkiLz48YTpmb250IHNjcmlwdD0iVmlldCIgdHlwZWZhY2U9IlRpbWVzIE5ldyBSb21hbiIvPjxhOmZvbnQgc2NyaXB0PSJVaWdoIiB0eXBlZmFjZT0iTWljcm9zb2Z0IFVpZ2h1ciIvPjxhOmZvbnQgc2NyaXB0PSJHZW9yIiB0eXBlZmFjZT0iU3lsZmFlbiIvPjwvYTptYWpvckZvbnQ+PGE6bWlub3JGb250PjxhOmxhdGluIHR5cGVmYWNlPSJDYWxpYnJpIi8+PGE6ZWEgdHlwZWZhY2U9IiIvPjxhOmNzIHR5cGVmYWNlPSIiLz48YTpmb250IHNjcmlwdD0iSnBhbiIgdHlwZWZhY2U9Iu+8re+8syDvvLDjgrTjgrfjg4Pjgq8iLz48YTpmb250IHNjcmlwdD0iSGFuZyIgdHlwZWZhY2U9IuunkeydgCDqs6DrlJUiLz48YTpmb250IHNjcmlwdD0iSGFucyIgdHlwZWZhY2U9IuWui+S9kyIvPjxhOmZvbnQgc2NyaXB0PSJIYW50IiB0eXBlZmFjZT0i5paw57Sw5piO6auUIi8+PGE6Zm9udCBzY3JpcHQ9IkFyYWIiIHR5cGVmYWNlPSJBcmlhbCIvPjxhOmZvbnQgc2NyaXB0PSJIZWJyIiB0eXBlZmFjZT0iQXJpYWwiLz48YTpmb250IHNjcmlwdD0iVGhhaSIgdHlwZWZhY2U9IlRhaG9tYSIvPjxhOmZvbnQgc2NyaXB0PSJFdGhpIiB0eXBlZmFjZT0iTnlhbGEiLz48YTpmb250IHNjcmlwdD0iQmVuZyIgdHlwZWZhY2U9IlZyaW5kYSIvPjxhOmZvbnQgc2NyaXB0PSJHdWpyIiB0eXBlZmFjZT0iU2hydXRpIi8+PGE6Zm9udCBzY3JpcHQ9IktobXIiIHR5cGVmYWNlPSJEYXVuUGVuaCIvPjxhOmZvbnQgc2NyaXB0PSJLbmRhIiB0eXBlZmFjZT0iVHVuZ2EiLz48YTpmb250IHNjcmlwdD0iR3VydSIgdHlwZWZhY2U9IlJhYXZpIi8+PGE6Zm9udCBzY3JpcHQ9IkNhbnMiIHR5cGVmYWNlPSJFdXBoZW1pYSIvPjxhOmZvbnQgc2NyaXB0PSJDaGVyIiB0eXBlZmFjZT0iUGxhbnRhZ2VuZXQgQ2hlcm9rZWUiLz48YTpmb250IHNjcmlwdD0iWWlpaSIgdHlwZWZhY2U9Ik1pY3Jvc29mdCBZaSBCYWl0aSIvPjxhOmZvbnQgc2NyaXB0PSJUaWJ0IiB0eXBlZmFjZT0iTWljcm9zb2Z0IEhpbWFsYXlhIi8+PGE6Zm9udCBzY3JpcHQ9IlRoYWEiIHR5cGVmYWNlPSJNViBCb2xpIi8+PGE6Zm9udCBzY3JpcHQ9IkRldmEiIHR5cGVmYWNlPSJNYW5nYWwiLz48YTpmb250IHNjcmlwdD0iVGVsdSIgdHlwZWZhY2U9IkdhdXRhbWkiLz48YTpmb250IHNjcmlwdD0iVGFtbCIgdHlwZWZhY2U9IkxhdGhhIi8+PGE6Zm9udCBzY3JpcHQ9IlN5cmMiIHR5cGVmYWNlPSJFc3RyYW5nZWxvIEVkZXNzYSIvPjxhOmZvbnQgc2NyaXB0PSJPcnlhIiB0eXBlZmFjZT0iS2FsaW5nYSIvPjxhOmZvbnQgc2NyaXB0PSJNbHltIiB0eXBlZmFjZT0iS2FydGlrYSIvPjxhOmZvbnQgc2NyaXB0PSJMYW9vIiB0eXBlZmFjZT0iRG9rQ2hhbXBhIi8+PGE6Zm9udCBzY3JpcHQ9IlNpbmgiIHR5cGVmYWNlPSJJc2tvb2xhIFBvdGEiLz48YTpmb250IHNjcmlwdD0iTW9uZyIgdHlwZWZhY2U9Ik1vbmdvbGlhbiBCYWl0aSIvPjxhOmZvbnQgc2NyaXB0PSJWaWV0IiB0eXBlZmFjZT0iQXJpYWwiLz48YTpmb250IHNjcmlwdD0iVWlnaCIgdHlwZWZhY2U9Ik1pY3Jvc29mdCBVaWdodXIiLz48YTpmb250IHNjcmlwdD0iR2VvciIgdHlwZWZhY2U9IlN5bGZhZW4iLz48L2E6bWlub3JGb250PjwvYTpmb250U2NoZW1lPjxhOmZtdFNjaGVtZSBuYW1lPSJPZmZpY2UiPjxhOmZpbGxTdHlsZUxzdD48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiLz48L2E6c29saWRGaWxsPjxhOmdyYWRGaWxsIHJvdFdpdGhTaGFwZT0iMSI+PGE6Z3NMc3Q+PGE6Z3MgcG9zPSIwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9IjUwMDAwIi8+PGE6c2F0TW9kIHZhbD0iMzAwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSIzNTAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSIzNzAwMCIvPjxhOnNhdE1vZCB2YWw9IjMwMDAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjxhOmdzIHBvcz0iMTAwMDAwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9IjE1MDAwIi8+PGE6c2F0TW9kIHZhbD0iMzUwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PC9hOmdzTHN0PjxhOmxpbiBhbmc9IjE2MjAwMDAwIiBzY2FsZWQ9IjEiLz48L2E6Z3JhZEZpbGw+PGE6Z3JhZEZpbGwgcm90V2l0aFNoYXBlPSIxIj48YTpnc0xzdD48YTpncyBwb3M9IjAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iMTAwMDAwIi8+PGE6c2hhZGUgdmFsPSIxMDAwMDAiLz48YTpzYXRNb2QgdmFsPSIxMzAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI1MDAwMCIvPjxhOnNoYWRlIHZhbD0iMTAwMDAwIi8+PGE6c2F0TW9kIHZhbD0iMzUwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PC9hOmdzTHN0PjxhOmxpbiBhbmc9IjE2MjAwMDAwIiBzY2FsZWQ9IjAiLz48L2E6Z3JhZEZpbGw+PC9hOmZpbGxTdHlsZUxzdD48YTpsblN0eWxlTHN0PjxhOmxuIHc9Ijk1MjUiIGNhcD0iZmxhdCIgY21wZD0ic25nIiBhbGduPSJjdHIiPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6c2hhZGUgdmFsPSI5NTAwMCIvPjxhOnNhdE1vZCB2YWw9IjEwNTAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOnNvbGlkRmlsbD48YTpwcnN0RGFzaCB2YWw9InNvbGlkIi8+PC9hOmxuPjxhOmxuIHc9IjI1NDAwIiBjYXA9ImZsYXQiIGNtcGQ9InNuZyIgYWxnbj0iY3RyIj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiLz48L2E6c29saWRGaWxsPjxhOnByc3REYXNoIHZhbD0ic29saWQiLz48L2E6bG4+PGE6bG4gdz0iMzgxMDAiIGNhcD0iZmxhdCIgY21wZD0ic25nIiBhbGduPSJjdHIiPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciIvPjwvYTpzb2xpZEZpbGw+PGE6cHJzdERhc2ggdmFsPSJzb2xpZCIvPjwvYTpsbj48L2E6bG5TdHlsZUxzdD48YTplZmZlY3RTdHlsZUxzdD48YTplZmZlY3RTdHlsZT48YTplZmZlY3RMc3Q+PGE6b3V0ZXJTaGR3IGJsdXJSYWQ9IjQwMDAwIiBkaXN0PSIyMDAwMCIgZGlyPSI1NDAwMDAwIiByb3RXaXRoU2hhcGU9IjAiPjxhOnNyZ2JDbHIgdmFsPSIwMDAwMDAiPjxhOmFscGhhIHZhbD0iMzgwMDAiLz48L2E6c3JnYkNscj48L2E6b3V0ZXJTaGR3PjwvYTplZmZlY3RMc3Q+PC9hOmVmZmVjdFN0eWxlPjxhOmVmZmVjdFN0eWxlPjxhOmVmZmVjdExzdD48YTpvdXRlclNoZHcgYmx1clJhZD0iNDAwMDAiIGRpc3Q9IjIzMDAwIiBkaXI9IjU0MDAwMDAiIHJvdFdpdGhTaGFwZT0iMCI+PGE6c3JnYkNsciB2YWw9IjAwMDAwMCI+PGE6YWxwaGEgdmFsPSIzNTAwMCIvPjwvYTpzcmdiQ2xyPjwvYTpvdXRlclNoZHc+PC9hOmVmZmVjdExzdD48L2E6ZWZmZWN0U3R5bGU+PGE6ZWZmZWN0U3R5bGU+PGE6ZWZmZWN0THN0PjxhOm91dGVyU2hkdyBibHVyUmFkPSI0MDAwMCIgZGlzdD0iMjMwMDAiIGRpcj0iNTQwMDAwMCIgcm90V2l0aFNoYXBlPSIwIj48YTpzcmdiQ2xyIHZhbD0iMDAwMDAwIj48YTphbHBoYSB2YWw9IjM1MDAwIi8+PC9hOnNyZ2JDbHI+PC9hOm91dGVyU2hkdz48L2E6ZWZmZWN0THN0PjxhOnNjZW5lM2Q+PGE6Y2FtZXJhIHByc3Q9Im9ydGhvZ3JhcGhpY0Zyb250Ij48YTpyb3QgbGF0PSIwIiBsb249IjAiIHJldj0iMCIvPjwvYTpjYW1lcmE+PGE6bGlnaHRSaWcgcmlnPSJ0aHJlZVB0IiBkaXI9InQiPjxhOnJvdCBsYXQ9IjAiIGxvbj0iMCIgcmV2PSIxMjAwMDAwIi8+PC9hOmxpZ2h0UmlnPjwvYTpzY2VuZTNkPjxhOnNwM2Q+PGE6YmV2ZWxUIHc9IjYzNTAwIiBoPSIyNTQwMCIvPjwvYTpzcDNkPjwvYTplZmZlY3RTdHlsZT48L2E6ZWZmZWN0U3R5bGVMc3Q+PGE6YmdGaWxsU3R5bGVMc3Q+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIi8+PC9hOnNvbGlkRmlsbD48YTpncmFkRmlsbCByb3RXaXRoU2hhcGU9IjEiPjxhOmdzTHN0PjxhOmdzIHBvcz0iMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI0MDAwMCIvPjxhOnNhdE1vZCB2YWw9IjM1MDAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjxhOmdzIHBvcz0iNDAwMDAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iNDUwMDAiLz48YTpzaGFkZSB2YWw9Ijk5MDAwIi8+PGE6c2F0TW9kIHZhbD0iMzUwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSIxMDAwMDAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTpzaGFkZSB2YWw9IjIwMDAwIi8+PGE6c2F0TW9kIHZhbD0iMjU1MDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PC9hOmdzTHN0PjxhOnBhdGggcGF0aD0iY2lyY2xlIj48YTpmaWxsVG9SZWN0IGw9IjUwMDAwIiB0PSItODAwMDAiIHI9IjUwMDAwIiBiPSIxODAwMDAiLz48L2E6cGF0aD48L2E6Z3JhZEZpbGw+PGE6Z3JhZEZpbGwgcm90V2l0aFNoYXBlPSIxIj48YTpnc0xzdD48YTpncyBwb3M9IjAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iODAwMDAiLz48YTpzYXRNb2QgdmFsPSIzMDAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnNoYWRlIHZhbD0iMzAwMDAiLz48YTpzYXRNb2QgdmFsPSIyMDAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48L2E6Z3NMc3Q+PGE6cGF0aCBwYXRoPSJjaXJjbGUiPjxhOmZpbGxUb1JlY3QgbD0iNTAwMDAiIHQ9IjUwMDAwIiByPSI1MDAwMCIgYj0iNTAwMDAiLz48L2E6cGF0aD48L2E6Z3JhZEZpbGw+PC9hOmJnRmlsbFN0eWxlTHN0PjwvYTpmbXRTY2hlbWU+PC9hOnRoZW1lRWxlbWVudHM+PGE6b2JqZWN0RGVmYXVsdHM+PGE6c3BEZWY+PGE6c3BQci8+PGE6Ym9keVByLz48YTpsc3RTdHlsZS8+PGE6c3R5bGU+PGE6bG5SZWYgaWR4PSIxIj48YTpzY2hlbWVDbHIgdmFsPSJhY2NlbnQxIi8+PC9hOmxuUmVmPjxhOmZpbGxSZWYgaWR4PSIzIj48YTpzY2hlbWVDbHIgdmFsPSJhY2NlbnQxIi8+PC9hOmZpbGxSZWY+PGE6ZWZmZWN0UmVmIGlkeD0iMiI+PGE6c2NoZW1lQ2xyIHZhbD0iYWNjZW50MSIvPjwvYTplZmZlY3RSZWY+PGE6Zm9udFJlZiBpZHg9Im1pbm9yIj48YTpzY2hlbWVDbHIgdmFsPSJsdDEiLz48L2E6Zm9udFJlZj48L2E6c3R5bGU+PC9hOnNwRGVmPjxhOmxuRGVmPjxhOnNwUHIvPjxhOmJvZHlQci8+PGE6bHN0U3R5bGUvPjxhOnN0eWxlPjxhOmxuUmVmIGlkeD0iMiI+PGE6c2NoZW1lQ2xyIHZhbD0iYWNjZW50MSIvPjwvYTpsblJlZj48YTpmaWxsUmVmIGlkeD0iMCI+PGE6c2NoZW1lQ2xyIHZhbD0iYWNjZW50MSIvPjwvYTpmaWxsUmVmPjxhOmVmZmVjdFJlZiBpZHg9IjEiPjxhOnNjaGVtZUNsciB2YWw9ImFjY2VudDEiLz48L2E6ZWZmZWN0UmVmPjxhOmZvbnRSZWYgaWR4PSJtaW5vciI+PGE6c2NoZW1lQ2xyIHZhbD0idHgxIi8+PC9hOmZvbnRSZWY+PC9hOnN0eWxlPjwvYTpsbkRlZj48L2E6b2JqZWN0RGVmYXVsdHM+PGE6ZXh0cmFDbHJTY2hlbWVMc3QvPjwvYTp0aGVtZT5QSwMEFAAAAAAAAAAAAFX0BJRaBAAAWgQAAA0AAAB4bC9zdHlsZXMueG1sPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPHN0eWxlU2hlZXQgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9zcHJlYWRzaGVldG1sLzIwMDYvbWFpbiIgeG1sbnM6dnQ9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L2RvY1Byb3BzVlR5cGVzIj48bnVtRm10cyBjb3VudD0iMSI+PG51bUZtdCBudW1GbXRJZD0iNTYiIGZvcm1hdENvZGU9IiZxdW90O+S4iuWNiC/kuIvljYggJnF1b3Q7aGgmcXVvdDvmmYImcXVvdDttbSZxdW90O+WIhiZxdW90O3NzJnF1b3Q756eSICZxdW90OyIvPjwvbnVtRm10cz48Zm9udHMgY291bnQ9IjEiPjxmb250PjxzeiB2YWw9IjEyIi8+PGNvbG9yIHRoZW1lPSIxIi8+PG5hbWUgdmFsPSJDYWxpYnJpIi8+PGZhbWlseSB2YWw9IjIiLz48c2NoZW1lIHZhbD0ibWlub3IiLz48L2ZvbnQ+PC9mb250cz48ZmlsbHMgY291bnQ9IjIiPjxmaWxsPjxwYXR0ZXJuRmlsbCBwYXR0ZXJuVHlwZT0ibm9uZSIvPjwvZmlsbD48ZmlsbD48cGF0dGVybkZpbGwgcGF0dGVyblR5cGU9ImdyYXkxMjUiLz48L2ZpbGw+PC9maWxscz48Ym9yZGVycyBjb3VudD0iMSI+PGJvcmRlcj48bGVmdC8+PHJpZ2h0Lz48dG9wLz48Ym90dG9tLz48ZGlhZ29uYWwvPjwvYm9yZGVyPjwvYm9yZGVycz48Y2VsbFN0eWxlWGZzIGNvdW50PSIxIj48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0iMCIgZmlsbElkPSIwIiBib3JkZXJJZD0iMCIvPjwvY2VsbFN0eWxlWGZzPjxjZWxsWGZzIGNvdW50PSIxIj48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0iMCIgZmlsbElkPSIwIiBib3JkZXJJZD0iMCIgeGZJZD0iMCIgYXBwbHlOdW1iZXJGb3JtYXQ9IjEiLz48L2NlbGxYZnM+PGNlbGxTdHlsZXMgY291bnQ9IjEiPjxjZWxsU3R5bGUgbmFtZT0iTm9ybWFsIiB4ZklkPSIwIiBidWlsdGluSWQ9IjAiLz48L2NlbGxTdHlsZXM+PGR4ZnMgY291bnQ9IjAiLz48dGFibGVTdHlsZXMgY291bnQ9IjAiIGRlZmF1bHRUYWJsZVN0eWxlPSJUYWJsZVN0eWxlTWVkaXVtOSIgZGVmYXVsdFBpdm90U3R5bGU9IlBpdm90U3R5bGVNZWRpdW00Ii8+PC9zdHlsZVNoZWV0PlBLAwQUAAAAAAAAAAAAm+Jt50IDAABCAwAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04IiBzdGFuZGFsb25lPSJ5ZXMiPz4NCjx3b3Jrc2hlZXQgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9zcHJlYWRzaGVldG1sLzIwMDYvbWFpbiIgeG1sbnM6cj0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcyI+PGRpbWVuc2lvbiByZWY9IkExOkUyIi8+PHNoZWV0Vmlld3M+PHNoZWV0VmlldyB3b3JrYm9va1ZpZXdJZD0iMCIvPjwvc2hlZXRWaWV3cz48c2hlZXREYXRhPjxyb3cgcj0iMSI+PGMgcj0iQTEiIHQ9InN0ciI+PHY+57eo6JmfPC92PjwvYz48YyByPSJCMSIgdD0ic3RyIj48dj7oqrLnqIvml6XmnJ88L3Y+PC9jPjxjIHI9IkMxIiB0PSJzdHIiPjx2Puiqsueoi+aZgumWkzwvdj48L2M+PGMgcj0iRDEiIHQ9InN0ciI+PHY+6Kyb6aGMPC92PjwvYz48YyByPSJFMSIgdD0ic3RyIj48dj7mjojoqrLogIU8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iMiI+PGMgcj0iQTIiPjx2PjE8L3Y+PC9jPjxjIHI9IkIyIiB0PSJzdHIiPjx2PjIwMjctMDEtMDI8L3Y+PC9jPjxjIHI9IkMyIiB0PSJzdHIiPjx2PjE0MDAtMTUwMDwvdj48L2M+PGMgcj0iRDIiIHQ9InN0ciI+PHY+6IK657WQ5qC46KqN55+l6IiH54Wn6K23PC92PjwvYz48YyByPSJFMiIgdD0ic3RyIj48dj7lpKfnvo7lpbMg6K2355CG5birPC92PjwvYz48L3Jvdz48L3NoZWV0RGF0YT48aWdub3JlZEVycm9ycz48aWdub3JlZEVycm9yIG51bWJlclN0b3JlZEFzVGV4dD0iMSIgc3FyZWY9IkExOkUyIi8+PC9pZ25vcmVkRXJyb3JzPjwvd29ya3NoZWV0PlBLAwQUAAAAAAAAAAAAYIAAgYgDAACIAwAADwAAAHhsL21ldGFkYXRhLnhtbDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04IiBzdGFuZGFsb25lPSJ5ZXMiPz4NCjxtZXRhZGF0YSB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3NwcmVhZHNoZWV0bWwvMjAwNi9tYWluIiB4bWxuczp4bHJkPSJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL29mZmljZS9zcHJlYWRzaGVldG1sLzIwMTcvcmljaGRhdGEiIHhtbG5zOnhkYT0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2Uvc3ByZWFkc2hlZXRtbC8yMDE3L2R5bmFtaWNhcnJheSI+CiAgPG1ldGFkYXRhVHlwZXMgY291bnQ9IjEiPgogICAgPG1ldGFkYXRhVHlwZSBuYW1lPSJYTERBUFIiIG1pblN1cHBvcnRlZFZlcnNpb249IjEyMDAwMCIgY29weT0iMSIgcGFzdGVBbGw9IjEiIHBhc3RlVmFsdWVzPSIxIiBtZXJnZT0iMSIgc3BsaXRGaXJzdD0iMSIgcm93Q29sU2hpZnQ9IjEiIGNsZWFyRm9ybWF0cz0iMSIgY2xlYXJDb21tZW50cz0iMSIgYXNzaWduPSIxIiBjb2VyY2U9IjEiIGNlbGxNZXRhPSIxIi8+CiAgPC9tZXRhZGF0YVR5cGVzPgogIDxmdXR1cmVNZXRhZGF0YSBuYW1lPSJYTERBUFIiIGNvdW50PSIxIj4KICAgIDxiaz4KICAgICAgPGV4dExzdD4KICAgICAgICA8ZXh0IHVyaT0ie2JkYmI4Y2RjLWZhMWUtNDk2ZS1hODU3LTNjM2YzMGMwMjljM30iPgogICAgICAgICAgPHhkYTpkeW5hbWljQXJyYXlQcm9wZXJ0aWVzIGZEeW5hbWljPSIxIiBmQ29sbGFwc2VkPSIwIi8+CiAgICAgICAgPC9leHQ+CiAgICAgIDwvZXh0THN0PgogICAgPC9iaz4KICA8L2Z1dHVyZU1ldGFkYXRhPgogIDxjZWxsTWV0YWRhdGEgY291bnQ9IjEiPgogICAgPGJrPgogICAgICA8cmMgdD0iMSIgdj0iMCIvPgogICAgPC9iaz4KICA8L2NlbGxNZXRhZGF0YT4KPC9tZXRhZGF0YT5QSwMEFAAAAAAAAAAAANmFmE9GAQAARgEAAA8AAAB4bC93b3JrYm9vay54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCIgc3RhbmRhbG9uZT0ieWVzIj8+DQo8d29ya2Jvb2sgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9zcHJlYWRzaGVldG1sLzIwMDYvbWFpbiIgeG1sbnM6cj0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcyI+PHdvcmtib29rUHIgY29kZU5hbWU9IlRoaXNXb3JrYm9vayIvPjxzaGVldHM+PHNoZWV0IG5hbWU9IuW3peS9nOihqDEiIHNoZWV0SWQ9IjEiIHI6aWQ9InJJZDEiLz48L3NoZWV0cz48L3dvcmtib29rPlBLAwQUAAAAAAAAAAAASmoR+UwCAABMAgAACwAAAF9yZWxzLy5yZWxzPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPFJlbGF0aW9uc2hpcHMgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9wYWNrYWdlLzIwMDYvcmVsYXRpb25zaGlwcyI+PFJlbGF0aW9uc2hpcCBJZD0icklkMiIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3BhY2thZ2UvMjAwNi9yZWxhdGlvbnNoaXBzL21ldGFkYXRhL2NvcmUtcHJvcGVydGllcyIgVGFyZ2V0PSJkb2NQcm9wcy9jb3JlLnhtbCIvPjxSZWxhdGlvbnNoaXAgSWQ9InJJZDMiIFR5cGU9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMvZXh0ZW5kZWQtcHJvcGVydGllcyIgVGFyZ2V0PSJkb2NQcm9wcy9hcHAueG1sIi8+PFJlbGF0aW9uc2hpcCBJZD0icklkMSIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy9vZmZpY2VEb2N1bWVudCIgVGFyZ2V0PSJ4bC93b3JrYm9vay54bWwiLz48L1JlbGF0aW9uc2hpcHM+UEsDBBQAAAAAAAAAAAD5bE8dNgIAADYCAAAQAAAAZG9jUHJvcHMvYXBwLnhtbDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04IiBzdGFuZGFsb25lPSJ5ZXMiPz4NCjxQcm9wZXJ0aWVzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9leHRlbmRlZC1wcm9wZXJ0aWVzIiB4bWxuczp2dD0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvZG9jUHJvcHNWVHlwZXMiPjxBcHBsaWNhdGlvbj5TaGVldEpTPC9BcHBsaWNhdGlvbj48SGVhZGluZ1BhaXJzPjx2dDp2ZWN0b3Igc2l6ZT0iMiIgYmFzZVR5cGU9InZhcmlhbnQiPjx2dDp2YXJpYW50Pjx2dDpscHN0cj5Xb3Jrc2hlZXRzPC92dDpscHN0cj48L3Z0OnZhcmlhbnQ+PHZ0OnZhcmlhbnQ+PHZ0Omk0PjE8L3Z0Omk0PjwvdnQ6dmFyaWFudD48L3Z0OnZlY3Rvcj48L0hlYWRpbmdQYWlycz48VGl0bGVzT2ZQYXJ0cz48dnQ6dmVjdG9yIHNpemU9IjEiIGJhc2VUeXBlPSJscHN0ciI+PHZ0Omxwc3RyPuW3peS9nOihqDE8L3Z0Omxwc3RyPjwvdnQ6dmVjdG9yPjwvVGl0bGVzT2ZQYXJ0cz48L1Byb3BlcnRpZXM+UEsDBBQAAAAAAAAAAADWknwRWgEAAFoBAAARAAAAZG9jUHJvcHMvY29yZS54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCIgc3RhbmRhbG9uZT0ieWVzIj8+DQo8Y3A6Y29yZVByb3BlcnRpZXMgeG1sbnM6Y3A9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9wYWNrYWdlLzIwMDYvbWV0YWRhdGEvY29yZS1wcm9wZXJ0aWVzIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOmRjdGVybXM9Imh0dHA6Ly9wdXJsLm9yZy9kYy90ZXJtcy8iIHhtbG5zOmRjbWl0eXBlPSJodHRwOi8vcHVybC5vcmcvZGMvZGNtaXR5cGUvIiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIi8+UEsDBBQAAAAAAAAAAACo12qAFQgAABUIAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04IiBzdGFuZGFsb25lPSJ5ZXMiPz4NCjxUeXBlcyB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3BhY2thZ2UvMjAwNi9jb250ZW50LXR5cGVzIiB4bWxuczp4c2Q9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hIiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIj48RGVmYXVsdCBFeHRlbnNpb249InhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3htbCIvPjxEZWZhdWx0IEV4dGVuc2lvbj0iYmluIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24vdm5kLm1zLWV4Y2VsLnNoZWV0LmJpbmFyeS5tYWNyb0VuYWJsZWQubWFpbiIvPjxEZWZhdWx0IEV4dGVuc2lvbj0idm1sIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LnZtbERyYXdpbmciLz48RGVmYXVsdCBFeHRlbnNpb249ImRhdGEiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQubW9kZWwrZGF0YSIvPjxEZWZhdWx0IEV4dGVuc2lvbj0iYm1wIiBDb250ZW50VHlwZT0iaW1hZ2UvYm1wIi8+PERlZmF1bHQgRXh0ZW5zaW9uPSJwbmciIENvbnRlbnRUeXBlPSJpbWFnZS9wbmciLz48RGVmYXVsdCBFeHRlbnNpb249ImdpZiIgQ29udGVudFR5cGU9ImltYWdlL2dpZiIvPjxEZWZhdWx0IEV4dGVuc2lvbj0iZW1mIiBDb250ZW50VHlwZT0iaW1hZ2UveC1lbWYiLz48RGVmYXVsdCBFeHRlbnNpb249IndtZiIgQ29udGVudFR5cGU9ImltYWdlL3gtd21mIi8+PERlZmF1bHQgRXh0ZW5zaW9uPSJqcGciIENvbnRlbnRUeXBlPSJpbWFnZS9qcGVnIi8+PERlZmF1bHQgRXh0ZW5zaW9uPSJqcGVnIiBDb250ZW50VHlwZT0iaW1hZ2UvanBlZyIvPjxEZWZhdWx0IEV4dGVuc2lvbj0idGlmIiBDb250ZW50VHlwZT0iaW1hZ2UvdGlmZiIvPjxEZWZhdWx0IEV4dGVuc2lvbj0idGlmZiIgQ29udGVudFR5cGU9ImltYWdlL3RpZmYiLz48RGVmYXVsdCBFeHRlbnNpb249InBkZiIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3BkZiIvPjxEZWZhdWx0IEV4dGVuc2lvbj0icmVscyIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1wYWNrYWdlLnJlbGF0aW9uc2hpcHMreG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIveGwvd29ya2Jvb2sueG1sIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LnNwcmVhZHNoZWV0bWwuc2hlZXQubWFpbit4bWwiLz48T3ZlcnJpZGUgUGFydE5hbWU9Ii94bC93b3Jrc2hlZXRzL3NoZWV0MS54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQuc3ByZWFkc2hlZXRtbC53b3Jrc2hlZXQreG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIveGwvdGhlbWUvdGhlbWUxLnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC50aGVtZSt4bWwiLz48T3ZlcnJpZGUgUGFydE5hbWU9Ii94bC9zdHlsZXMueG1sIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LnNwcmVhZHNoZWV0bWwuc3R5bGVzK3htbCIvPjxPdmVycmlkZSBQYXJ0TmFtZT0iL2RvY1Byb3BzL2NvcmUueG1sIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLXBhY2thZ2UuY29yZS1wcm9wZXJ0aWVzK3htbCIvPjxPdmVycmlkZSBQYXJ0TmFtZT0iL2RvY1Byb3BzL2FwcC54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQuZXh0ZW5kZWQtcHJvcGVydGllcyt4bWwiLz48T3ZlcnJpZGUgUGFydE5hbWU9Ii94bC9tZXRhZGF0YS54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQuc3ByZWFkc2hlZXRtbC5zaGVldE1ldGFkYXRhK3htbCIvPjwvVHlwZXM+UEsBAgAAFAAAAAAAAAAAAKQBhLi1AgAAtQIAABoAAAAAAAAAAAAAAAAAAAAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAgAAFAAAAAAAAAAAADAPiGveHQAA3h0AABMAAAAAAAAAAAAAAAAA7QIAAHhsL3RoZW1lL3RoZW1lMS54bWxQSwECAAAUAAAAAAAAAAAAVfQElFoEAABaBAAADQAAAAAAAAAAAAAAAAD8IAAAeGwvc3R5bGVzLnhtbFBLAQIAABQAAAAAAAAAAACb4m3nQgMAAEIDAAAYAAAAAAAAAAAAAAAAAIElAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwECAAAUAAAAAAAAAAAAYIAAgYgDAACIAwAADwAAAAAAAAAAAAAAAAD5KAAAeGwvbWV0YWRhdGEueG1sUEsBAgAAFAAAAAAAAAAAANmFmE9GAQAARgEAAA8AAAAAAAAAAAAAAAAAriwAAHhsL3dvcmtib29rLnhtbFBLAQIAABQAAAAAAAAAAABKahH5TAIAAEwCAAALAAAAAAAAAAAAAAAAACEuAABfcmVscy8ucmVsc1BLAQIAABQAAAAAAAAAAAD5bE8dNgIAADYCAAAQAAAAAAAAAAAAAAAAAJYwAABkb2NQcm9wcy9hcHAueG1sUEsBAgAAFAAAAAAAAAAAANaSfBFaAQAAWgEAABEAAAAAAAAAAAAAAAAA+jIAAGRvY1Byb3BzL2NvcmUueG1sUEsBAgAAFAAAAAAAAAAAAKjXaoAVCAAAFQgAABMAAAAAAAAAAAAAAAAAgzQAAFtDb250ZW50X1R5cGVzXS54bWxQSwUGAAAAAAoACgB7AgAAyTwAAAAA';
+
+function downloadTemplate() {
+  const bytes=Uint8Array.from(atob(TEMPLATE_BASE64),c=>c.charCodeAt(0));
+  const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url; link.download='積分申請課程表_上傳範本.xlsx'; link.target='_blank';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+function dayIndex_(iso) {
+  const parts=String(iso||'').split('-').map(Number);
+  if(parts.length!==3 || parts.some(n=>!Number.isInteger(n))) return NaN;
+  return Date.UTC(parts[0],parts[1]-1,parts[2])/86400000;
+}
+
+function countWorkingDays_(courseDate,config) {
+  const start=dayIndex_(courseDate), end=dayIndex_(config.today);
+  if(!Number.isFinite(start) || !Number.isFinite(end)) throw new Error('日期格式不正確。');
+  const first=start+(config.includeCourseDay?0:1);
+  if(end<first) return {days:0,missingYears:[]};
+  const span=end-first+1;
+  const weekday=n=>((n+4)%7+7)%7;
+  let days=Math.floor(span/7)*5;
+  for(let d=first+Math.floor(span/7)*7;d<=end;d++){
+    const w=weekday(d);
+    if(w>=1 && w<=5) days++;
+  }
+  const holidaySet=new Set(config.holidays||[]);
+  holidaySet.forEach(iso=>{
+    const index=dayIndex_(iso),w=weekday(index);
+    if(index>=first && index<=end && w>=1 && w<=5) days--;
+  });
+  const years=new Set(config.holidayYears||[]);
+  const missingYears=[];
+  if(days>0) {
+    const from=new Date(first*86400000).getUTCFullYear();
+    const to=new Date(end*86400000).getUTCFullYear();
+    for(let y=from;y<=to;y++) if(!years.has(y)) missingYears.push(y);
+  }
+  return {days:Math.max(0,days),missingYears};
+}
+
+function assessDeadline_(courseDate,config) {
+  if(courseDate>config.today) return {days:0,status:'future',note:'符合時效',message:'符合時效（尚未開課，0 工作日）'};
+  const result=countWorkingDays_(courseDate,config);
+  const n=result.days;
+  if(result.missingYears.length) {
+    return {days:n,status:'calendar',note:'假日資料未完整設定',
+      message:'暫估 '+n+' 工作日；缺少 '+result.missingYears.join('、')+' 年國定假日資料，請管理者補齊後再申請。'};
+  }
+  if(n>config.maxDays) return {days:n,status:'blocked',note:'已逾期無法申請',message:'已達 '+n+' 工作日，超過 '+config.maxDays+' 個工作日，已逾期無法申請，請確認輸入的開課日期。'};
+  if(n>config.overdueDays) return {days:n,status:'late',note:'逾期將增加審查費用',message:'已達 '+n+' 工作日，逾期將增加審查費用。'};
+  return {days:n,status:'ok',note:'符合時效',message:n+' 工作日（符合時效）'};
+}
+
+
+function updateDeadlineRows() {
+  const rows=Array.from($('courses').children);
+  const blocked=[],late=[],calendar=[];
+  for(const [index,row] of rows.entries()) {
+    const date=row.querySelector('[data-field="courseDate"]').value;
+    const status=row.querySelector('.deadline-cell');
+    status.className='deadline-cell';
+    status.title='';
+    if(!date) {status.textContent='—';continue;}
+    if(!deadlinePolicy) {
+      status.textContent=deadlineLoadError?'無法確認時效':'讀取國定假日中…';
+      status.classList.add(deadlineLoadError?'error':'pending');continue;
+    }
+    const a=assessDeadline_(date,deadlinePolicy);
+    status.classList.add(a.status);
+    status.title=a.message;
+    if(a.status==='blocked') {
+      status.textContent=a.note;
+      blocked.push('第 '+(index+1)+' 筆：'+a.message);
+    } else if(a.status==='calendar') {
+      status.textContent='假日資料未齊｜暫估 '+a.days+' 日';
+      calendar.push('第 '+(index+1)+' 筆：'+a.message);
+    } else if(a.status==='late') {
+      status.textContent=a.note;
+      late.push('第 '+(index+1)+' 筆');
+    } else {
+      status.textContent=a.note;
+    }
+  }
+  deadlineBlocking=!deadlinePolicy || blocked.length>0 || calendar.length>0;
+  const msg=$('deadlineMsg');
+  msg.classList.remove('warn');
+  if(deadlineLoadError) show('deadlineMsg','無法讀取國定假日：'+deadlineLoadError+'。請聯絡管理者或重新整理網頁。',true);
+  else if(blocked.length || calendar.length) show('deadlineMsg',[...blocked,...calendar].join('\n')+'\n請先確認課程日期或更新國定假日資料；也可移除無法申請的課程後，再送出其餘資料。',true);
+  else if(late.length) {show('deadlineMsg',late.join('、')+' 已達逾期門檻，審查費用將增加。仍可送出。');msg.classList.add('warn');}
+  else show('deadlineMsg','');
+  $('submitBtn').disabled=busy || deadlineBlocking;
+}
+
+async function loadDeadlinePolicy() {
+  try {
+    const policy=await rpc('getDeadlineConfig');
+    if(!policy || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('工作日設定格式不完整');
+    deadlinePolicy=policy;deadlineLoadError='';
+    $('deadlineRule').textContent='自開課'+(policy.includeCourseDay?'當日':'隔日')+'起算，排除週六、週日及國定假日：'+policy.overdueDays+' 工作日以內符合時效；'+(policy.overdueDays+1)+'–'+policy.maxDays+' 工作日逾期將增加審查費用；超過 '+policy.maxDays+' 工作日已逾期無法申請。';
+  } catch(error) {
+    deadlinePolicy=null;
+    deadlineLoadError=errMessage(error);
+  }
+  updateDeadlineRows();
+  return deadlinePolicy;
+}
+
+function deadlineAuditCell(tr,record) {
+  const value=record.workdays==null?'—':record.workdays+' 工作日'+(record.deadlineNote?'｜'+record.deadlineNote:'');
+  const td=cell(tr,value);td.className='deadline-audit';
+  if(record.deadlineNote&&record.deadlineNote.includes('逾期'))td.classList.add('late');
+}
+
+function addCourse(record={}) {
+  if ($('courses').children.length >= MAX_COURSES) return;
+  const item=document.createElement('tr');
+  item.className='course';
+  item.innerHTML='<td class="course-number"></td>'+
+    '<td><input data-field="courseDate" aria-label="課程日期" type="date" required></td>'+
+    '<td><input data-field="courseTime" aria-label="課程時間" placeholder="14:00-15:00" maxlength="80" required></td>'+
+    '<td><input data-field="topic" aria-label="講題" maxlength="300" required></td>'+
+    '<td><input data-field="speaker" aria-label="授課者" maxlength="150" required></td>'+
+    '<td class="deadline-cell">—</td><td><button class="ghost remove-course" type="button">移除</button></td>';
+  item.querySelectorAll('[data-field]').forEach(input=>input.value=record[input.dataset.field]||'');
+  if(record.sourceRow) item.dataset.sourceRow=record.sourceRow;
+  item.querySelector('[data-field="courseDate"]').addEventListener('input',updateDeadlineRows);
+  item.querySelector('[data-field="courseDate"]').addEventListener('change',updateDeadlineRows);
+  item.querySelector('.remove-course').addEventListener('click',()=>{
+    if(busy) return;
+    item.remove();
+    if(!$('courses').children.length) addCourse();
+    updateCourseNumbers();
+  });
+  $('courses').append(item);
+  updateCourseNumbers();
+}
+function updateCourseNumbers() {
+  [...$('courses').children].forEach((item,i)=>{
+    item.querySelector('.course-number').textContent=String(i+1);
+    item.querySelectorAll('[data-field]').forEach(input=>input.setAttribute('aria-label','第 '+(i+1)+' 筆 '+XLSX_FIELDS[input.dataset.field]));
+  });
+  $('courseCount').textContent='目前 '+$('courses').children.length+' 筆課程';
+  updateDeadlineRows();
+}
+function hasCourseData() {return Array.from($('courses').querySelectorAll('[data-field]')).some(input=>!!input.value.trim());}
+function resetCourses() {
+  $('courses').replaceChildren(); addCourse();
+  $('workbookFile').value='';$('importFileName').textContent='';show('importMsg','');
+}
+async function importWorkbook(event) {
+  if(busy) return;
+  const file=event.target.files && event.target.files[0];
+  if(!file) return;
+  if(!/\.xlsx$/i.test(file.name)) {
+    show('importMsg','僅支援 .xlsx，請在 Excel 另存成 .xlsx 後再上傳。',true);
+    event.target.value='';return;
+  }
+  if(file.size>XLSX_MAX_BYTES) {
+    show('importMsg','檔案超過 5 MB，請縮減內容後再試。',true);
+    event.target.value='';return;
+  }
+  showBusy(true);show('importMsg','讀取 Excel 中…');
+  try {
+    const output=await parseXlsxCourses(await file.arrayBuffer());
+    if(hasCourseData() && !(await askConfirm('這次匯入會取代下方原有的課程明細（不影響填報人資料），確定匯入？', {title:'匯入確認'}))) {
+      show('importMsg','已取消匯入，原有課程未變更。');
+      return;
+    }
+    $('courses').replaceChildren();
+    output.rows.forEach(addCourse);
+    $('importFileName').textContent=file.name;
+    const warnings=output.warnings;
+    const sample=output.rows.some(r=>r.courseDate==='2027-01-02' && r.topic==='肺結核認知與照護' && r.speaker==='大美女 護理師');
+    let message='成功轉檔 '+output.rows.length+' 筆課程。請確認或修改明細後，再按「送出填報」。';
+    if(sample) message+='\n檔案包含範本的示範列，請確認是否需要移除或替換。';
+    if(warnings.length) message+='\n'+warnings.join('\n')+'\n請在下方補正後再送出。';
+    show('importMsg',message,!!warnings.length);
+  } catch(error) {
+    show('importMsg',errMessage(error),true);
+  } finally {event.target.value='';showBusy(false);}
+}
+
+let loginAttempt=null;
+function randomHex(bytes=32) {
+  const values=new Uint8Array(bytes);crypto.getRandomValues(values);
+  return Array.from(values,x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function challengeHash(secret) {
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(secret));
+  return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+}
+function closeAuthPopup(attempt){try{if(attempt&&attempt.popup&&!attempt.popup.closed)attempt.popup.close();}catch(_){}}
+function cancelLogin() {
+  const attempt=loginAttempt;
+  if(!attempt)return;
+  attempt.cancelled=true;
+  closeAuthPopup(attempt);
+  if(attempt.secret)rpc('logoutGithubAdmin',attempt.secret).catch(()=>{});
+  show('loginMsg','已取消登入。');
+}
+async function login(event) {
+  event.preventDefault();if(busy||loginAttempt)return;
+  // Open immediately on the user's click. Password entry is served exclusively from GAS.
+  const popup=window.open('about:blank','_blank','popup,width=520,height=690');
+  if(!popup){show('loginMsg','瀏覽器阻擋驗證視窗，請允許彈出式視窗後再登入。',true);return;}
+  try{popup.opener=null;}catch(_){}
+  const attempt={popup,cancelled:false,secret:null};
+  loginAttempt=attempt;
+  showBusy(true);
+  $('cancelLoginBtn').hidden=false;$('cancelLoginBtn').disabled=false;
+  show('loginMsg','正在建立驗證請求…');
+  try {
+    const secret=randomHex();attempt.secret=secret;
+    const challenge=await challengeHash(secret);
+    await rpc('reserveGithubLogin',challenge);
+    if(attempt.cancelled)return;
+    const url=gasUrl();url.searchParams.set('view','github-auth');url.searchParams.set('challenge',challenge);
+    popup.location.replace(url.href);
+    show('loginMsg','請在 Google 驗證視窗登入。請核對驗證碼：'+challenge.slice(0,8).toUpperCase()+'。驗證成功後將自動進入本頁管理功能。');
+    const end=Date.now()+180000;
+    let verified=null;
+    while(!attempt.cancelled&&Date.now()<end) {
+      await new Promise(r=>setTimeout(r,2500));
+      if(attempt.cancelled)break;
+      const status=await rpc('claimGithubLogin',secret);
+      if(attempt.cancelled){rpc('logoutGithubAdmin',secret).catch(()=>{});break;}
+      if(status&&!status.pending&&status.admin){verified=status.admin;break;}
+    }
+    if(attempt.cancelled)return;
+    if(!verified)throw new Error('登入驗證逾時，請重新登入。');
+    credentials=secret;adminUser=verified;
+    githubSessionTimer=setTimeout(()=>{if(credentials===secret){clearGithubAdmin('登入已逾時，請重新登入。');rpc('logoutGithubAdmin',secret).catch(()=>{});}},1800000);
+    $('userLabel').textContent=adminUser.staffId+(adminUser.name?' ／ '+adminUser.name:'')+'（管理者）';
+    hide('loginPanel',true);hide('adminContent',false);show('loginMsg','');
+    closeAuthPopup(attempt);
+    try{await fetchAdmin();}catch(error){if(adminUser)show('adminMsg',errMessage(error),true);}
+  }catch(error){
+    if(!attempt.cancelled)clearGithubAdmin(errMessage(error));
+    if(attempt.secret)rpc('logoutGithubAdmin',attempt.secret).catch(()=>{});
+  }finally{
+    closeAuthPopup(attempt);loginAttempt=null;
+    $('cancelLoginBtn').hidden=true;
+    showBusy(false);
+  }
+}
+async function logout() {
+  if(busy)return;
+  if(adminRecords.some(dirty)&&!(await askConfirm('尚未儲存的變更將被捨棄，確定登出？',{title:'登出確認'})))return;
+  const secret=credentials;
+  clearGithubAdmin();
+  showBusy(true);
+  try{if(secret)await rpc('logoutGithubAdmin',secret);}
+  catch(_){show('loginMsg','已清除本頁登入資料；若伺服器登出未完成，登入憑證會自動到期。',true);}
+  finally{showBusy(false);}
+}
+
+async function submitCourse(event) {
+  event.preventDefault();
+  if (busy) return;
+  showBusy(true); show('submitMsg', '儲存中…');
+  try {
+    const rows = [...$('courses').children].map(item => {
+      const row = {};
+      item.querySelectorAll('[data-field]').forEach(input => row[input.dataset.field] = input.value.trim());
+      return row;
+    });
+    rows.forEach((row,i)=>{
+      if(!row.courseDate || !row.courseTime || !row.topic || !row.speaker) throw new Error('第 '+(i+1)+' 筆課程資料尚未填寫完整。');
+      if(row.courseTime.length>80 || row.topic.length>300 || row.speaker.length>150) throw new Error('第 '+(i+1)+' 筆課程內容超出允許長度，請縮短。');
+    });
+    const policy=await loadDeadlinePolicy();
+    if(!policy) throw new Error(deadlineLoadError||'無法確認國定假日資料，請稍後再試。');
+    const assessed=rows.map((row,i)=>({index:i+1,...assessDeadline_(row.courseDate,policy)}));
+    const blocked=assessed.find(a=>a.status==='blocked'||a.status==='calendar');
+    if(blocked) throw new Error('第 '+blocked.index+' 筆課程：'+blocked.message);
+    const late=assessed.filter(a=>a.status==='late');
+    if(late.length&&!(await askConfirm('有 '+late.length+' 筆課程已超過 '+policy.overdueDays+' 工作日，逾期將增加審查費用，確定仍要送出？', {title:'逾期申請確認'}))) {
+      show('submitMsg','已取消送出，課程明細仍保留。');return;
+    }
+    const payload = {
+      submitterStaffId: $('staffId').value.trim(),
+      submitterName: $('staffName').value.trim(),
+      submitterDept: $('dept').value.trim(),
+      submitterTeamsPrefix: $('teams').value.trim(),
+      rows
+    };
+    const result = await rpc('saveCourseRecords', payload);
+    show('submitMsg', '已成功寫入 ' + result.savedCount + ' 筆（' + result.savedAt + '）'+(result.lateCount?'\n其中 '+result.lateCount+' 筆為逾期申請，審查費用將增加。':''));
+    resetCourses();
+    $('queryStaffId').value = result.staffId || payload.submitterStaffId;
+    await refreshOwn();
+  } catch (error) {
+    show('submitMsg', errMessage(error), true);
+  } finally { showBusy(false); }
+}
+
+async function refreshOwn() {
+  show('queryMsg', '讀取中…');
+  try {
+    const records = await rpc('queryStaffRecords', $('queryStaffId').value.trim());
+    clearTable('submitTable');
+    records.forEach(r => {
+      const tr = document.createElement('tr');
+      [r.uploadTime,r.courseDate,r.topic,r.speaker,r.courseTime].forEach(v => cell(tr, v));
+      deadlineAuditCell(tr,r);
+      [r.receiveStatus,r.reviewStatus].forEach(v => cell(tr,v));
+      $('submitTable').append(tr);
+    });
+    if (!records.length) emptyRow('submitTable', 8, '查無紀錄，請確認完整人事號');
+    show('queryMsg', '共 ' + records.length + ' 筆紀錄');
+  } catch (error) {
+    clearTable('submitTable'); show('queryMsg', errMessage(error), true);
+  }
+}
+
+function dirty(r) {
+  return r.receiveStatus !== r.originalReceive || r.reviewStatus !== r.originalReview;
+}
+async function reloadAdmin() {
+  if (busy || !adminUser || !credentials) return;
+  if (adminRecords.some(dirty) && !(await askConfirm('尚未儲存的變更將被捨棄，確定重新載入？', {title:'重新載入確認'}))) return;
+  showBusy(true); show('adminMsg', '讀取中…');
+  try { await fetchAdmin(); }
+  catch (error) { adminRecords = []; renderAdmin(); show('adminMsg', errMessage(error), true); }
+  finally { showBusy(false); }
+}
+async function fetchAdmin() {
+  const session = credentials;
+  const records = await rpc('getAdminRecords', session);
+  if(!adminUser || credentials!==session) return;
+  adminRecords = records.map(r => ({...r,originalReceive:r.receiveStatus,originalReview:r.reviewStatus}));
+  renderAdmin();
+  show('adminMsg', '共載入 ' + records.length + ' 筆紀錄');
+}
+// 狀態選擇只是草稿；實際收件、送審及 Teams 均依已儲存狀態控制。
+function receiptEditable(r) {
+  return !busy && r.reviewStatus === r.originalReview;
+}
+function reviewEditable(r) {
+  return !busy && r.originalReceive === '已收件' && r.receiveStatus === '已收件';
+}
+function receiptRepairNeeded(r) {
+  return r.originalReceive !== '已收件' && r.originalReview !== '未送審';
+}
+function canConfirmReceipt(r) {
+  return receiptEditable(r) && ['未收件','已收件'].includes(r.receiveStatus) &&
+    (r.receiveStatus !== r.originalReceive || receiptRepairNeeded(r));
+}
+function canConfirmReview(r) {
+  return reviewEditable(r) && ['未送審','已送審','退件補件'].includes(r.reviewStatus) &&
+    r.reviewStatus !== r.originalReview;
+}
+function canOpenTeams(r) {
+  return reviewEditable(r) && !dirty(r) && !!r.teamsAccount &&
+    ['未送審','已送審','退件補件'].includes(r.originalReview);
+}
+function teamsMessage(r) {
+  if (!canOpenTeams(r)) return '';
+  const head = '【積分申請提醒】' + r.courseDate + ' ' + r.topic +
+    '｜收件：已收件、送審：' + r.originalReview + '。';
+  const body = {
+    '未送審':'請於五日內透過 Teams 回傳講師資料表，以利後續積分送審作業，謝謝。',
+    '已送審':'本筆積分申請已送審，後續進度請至積分申請系統查詢，謝謝。',
+    '退件補件':'本筆積分申請需補件，請依管理者通知補正資料後透過 Teams 回傳，以利後續作業，謝謝。'
+  };
+  return head + '\n\n' + body[r.originalReview];
+}
+function statusUpdateItem(r, field) {
+  if (field === 'receiveStatus' && canConfirmReceipt(r)) {
+    // 取消收件、或原本未收件的舊資料，確認後一律回到未送審。
+    return {rowNumber:r.rowNumber, version:r.version, receiveStatus:r.receiveStatus,
+      reviewStatus:r.receiveStatus === '已收件' && r.originalReceive === '已收件'
+        ? r.originalReview : '未送審'};
+  }
+  if (field === 'reviewStatus' && canConfirmReview(r)) {
+    return {rowNumber:r.rowNumber, version:r.version, receiveStatus:r.originalReceive, reviewStatus:r.reviewStatus};
+  }
+  return null;
+}
+function makeSelect(row, record, field, choices) {
+  const td = cell(row, '');
+  td.className = 'admin-status-cell';
+  const isReceive = field === 'receiveStatus';
+  const allowed = isReceive ? receiptEditable(record) : reviewEditable(record);
+  const canConfirm = isReceive ? canConfirmReceipt(record) : canConfirmReview(record);
+  const select = document.createElement('select');
+  select.setAttribute('aria-label', isReceive ? '收件狀態' : '送審狀態');
+  const options = choices.includes(record[field]) ? choices : [record[field], ...choices];
+  options.forEach(value => {
+    const option = document.createElement('option');
+    option.textContent = value; option.value = value; select.append(option);
+  });
+  select.value = record[field];
+  select.disabled = !allowed;
+  select.addEventListener('change', () => {
+    if (!(isReceive ? receiptEditable(record) : reviewEditable(record))) {
+      select.value = record[field]; return;
+    }
+    record[field] = select.value;
+    renderAdmin();
+  });
+  td.append(select);
+  const confirmBtn = document.createElement('button');
+  confirmBtn.type = 'button'; confirmBtn.className = 'secondary confirm-status';
+  confirmBtn.textContent = isReceive && receiptRepairNeeded(record) && record.receiveStatus === record.originalReceive
+    ? '確認修正' : '確認異動';
+  confirmBtn.disabled = !canConfirm;
+  confirmBtn.setAttribute('aria-label', (isReceive?'收件':'送審') + confirmBtn.textContent);
+  confirmBtn.addEventListener('click', () => saveAdminChange(record, field));
+  td.append(confirmBtn);
+  let note = '';
+  let warn = false;
+  if (isReceive && receiptRepairNeeded(record)) { note='原送審狀態異常，確認收件或修正時將改回未送審。'; warn=true; }
+  else if (isReceive && record.receiveStatus !== record.originalReceive) { note='待確認收件異動'; warn=true; }
+  else if (isReceive && !allowed && !busy) { note='請先確認或取消送審異動。'; }
+  else if (!isReceive && !allowed && !busy) { note='須先確認已收件。'; }
+  else if (!isReceive && record.reviewStatus !== record.originalReview) { note='待確認送審異動'; warn=true; }
+  if (note) {
+    const n = document.createElement('div');
+    n.className = 'admin-state-note' + (warn ? ' warn' : '');
+    n.textContent = note;
+    td.append(n);
+  }
+  const by = isReceive ? record.receiveBy : record.reviewBy;
+  const at = isReceive ? record.receiveAt : record.reviewAt;
+  const audit = document.createElement('div');
+  audit.className = 'admin-audit';
+  const who = document.createElement('div');
+  who.textContent = by || '尚無操作紀錄';
+  audit.append(who);
+  if (at) {
+    const time = document.createElement('div');
+    time.className = 'audit-time'; time.textContent = at; audit.append(time);
+  }
+  td.append(audit);
+}
+function renderAdmin() {
+  clearTable('adminTable');
+  adminRecords.forEach(record => {
+    const tr = document.createElement('tr');
+    [record.rowNumber, record.submitterDisplay, record.courseDate, record.topic].forEach(v => cell(tr,v));
+    deadlineAuditCell(tr,record);
+    makeSelect(tr, record, 'receiveStatus', ['未收件','已收件']);
+    makeSelect(tr, record, 'reviewStatus', ['未送審','已送審','退件補件']);
+    const td = cell(tr, '');
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'ghost teams-action'; btn.textContent = '開啟 Teams';
+    btn.disabled = !canOpenTeams(record);
+    btn.title = record.originalReceive !== '已收件' ? '未收件，無法開啟 Teams' :
+      dirty(record) ? '請先確認異動' : !record.teamsAccount ? '此筆沒有 Teams 帳號' : '開啟 Teams 並自動帶入單筆提醒';
+    btn.addEventListener('click', () => {
+      const msg = teamsMessage(record);
+      if (!msg) return;
+      // 正常流程保留 Teams message 深連結；複製文字為獨立備用操作。
+      askConfirm('開啟 Teams 時會嘗試自動帶入下列提醒。若草稿空白或重複，請不要再次開啟聊天室，回本頁按「複製文字」，在 Teams 輸入框內 Ctrl+A、Ctrl+V 貼上覆蓋。', {
+        title:'Teams 提醒',
+        confirmLabel:'開啟 Teams（自動帶入）',
+        copyText:msg,
+        onConfirmed:() => {
+          if (!canOpenTeams(record)) return;
+          const url = 'https://teams.microsoft.com/l/chat/0/0?users=' + encodeURIComponent(record.teamsAccount) + '&message=' + encodeURIComponent(msg);
+          btn.disabled = true;
+          window.open(url, '_blank', 'noopener,noreferrer');
+          setTimeout(() => { btn.disabled = !canOpenTeams(record); }, 2500);
+        }
+      });
+    });
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button'; copyBtn.className = 'teams-copy-action'; copyBtn.textContent = '複製文字';
+    copyBtn.disabled = !canOpenTeams(record);
+    copyBtn.title = '只複製單筆提醒，不開啟 Teams';
+    copyBtn.addEventListener('click', () => {
+      const msg = teamsMessage(record);
+      if (!msg || pendingConfirmation) return;
+      // 不再開啟 Teams 或重複注入草稿；視窗提供成功狀態、預覽及手動複製備援。
+      askConfirm('此操作僅複製文字，不會開啟或發送 Teams。若原聊天室已有草稿，請在輸入框按 Ctrl+A、Ctrl+V 貼上覆蓋。', {
+        title:'複製 Teams 提醒',
+        confirmLabel:'關閉',
+        copyText:msg
+      });
+      copyReminder();
+    });
+    td.append(btn,copyBtn); $('adminTable').append(tr);
+  });
+  if (!adminRecords.length) emptyRow('adminTable', 8, '目前無紀錄，請重新載入');
+}
+async function saveAdminChange(record, field) {
+  if (busy || !adminUser || !credentials) return;
+  const item = statusUpdateItem(record,field);
+  if (!item) return;
+  const lines = ['確認儲存此筆狀態異動？', record.courseDate + ' ' + record.topic];
+  if (item.receiveStatus !== record.originalReceive) lines.push('收件：' + record.originalReceive + ' → ' + item.receiveStatus);
+  if (item.reviewStatus !== record.originalReview) lines.push('送審：' + record.originalReview + ' → ' + item.reviewStatus);
+  if (field === 'receiveStatus' && item.reviewStatus !== record.originalReview) {
+    lines.push('未收件或原收件狀態異常時，送審狀態須回到未送審。');
+  }
+  if (!(await askConfirm(lines.slice(1).join('\n'), {title:lines[0]}))) return;
+  const drafts = new Map(adminRecords.filter(r=>r.rowNumber !== record.rowNumber && dirty(r)).map(r=>[r.rowNumber,r]));
+  showBusy(true); show('adminMsg', '儲存中…');
+  try {
+    const session = credentials;
+    const result = await rpc('updateBatchReview', session, [item]);
+    if(!adminUser || credentials!==session) return;
+    // 已成功寫入，不將其他列尚未確認的草稿一起儲存。
+    adminRecords = [];
+    renderAdmin();
+    try {
+      const latest = await rpc('getAdminRecords', session);
+      if(!adminUser || credentials!==session) return;
+      let lost = 0;
+      adminRecords = latest.map(r=>{
+        const draft = drafts.get(r.rowNumber);
+        if (draft && draft.version === r.version) {
+          drafts.delete(r.rowNumber);
+          return {...r,originalReceive:r.receiveStatus,originalReview:r.reviewStatus,
+            receiveStatus:draft.receiveStatus,reviewStatus:draft.reviewStatus};
+        }
+        if (draft) { drafts.delete(r.rowNumber); lost++; }
+        return {...r,originalReceive:r.receiveStatus,originalReview:r.reviewStatus};
+      });
+      lost += drafts.size;
+      renderAdmin();
+      show('adminMsg', '已確認並更新 ' + result.updatedCount + ' 筆紀錄。' +
+        (lost ? ' 另有 ' + lost + ' 筆未確認草稿因資料版本改變而捨棄，請重新選擇。' : ''), !!lost);
+    } catch (e) {
+      show('adminMsg', '狀態已儲存，但重新載入失敗；請重新載入紀錄。尚未確認的其他草稿未儲存。', true);
+    }
+  } catch (error) { show('adminMsg', errMessage(error), true); }
+  finally { showBusy(false); }
+}
+
+$('staffId').addEventListener('input',updateStaffInput);
+$('staffId').addEventListener('compositionend',updateStaffInput);
+$('teams').addEventListener('input',updateTeamsInput);
+$('teams').addEventListener('compositionend',updateTeamsInput);
+$('loginForm').addEventListener('submit', login);
+$('cancelLoginBtn').addEventListener('click',cancelLogin);
+$('logoutBtn').addEventListener('click', logout);
+$('tabSubmit').addEventListener('click', () => switchTab('submit'));
+$('tabAdmin').addEventListener('click', () => switchTab('admin'));
+$('addCourse').addEventListener('click', () => { if($('courses').children.length>=MAX_COURSES) show('importMsg','每次最多 50 筆課程。',true); else addCourse(); });
+$('downloadTemplate').addEventListener('click', downloadTemplate);
+$('uploadWorkbook').addEventListener('click', ()=> $('workbookFile').click());
+$('workbookFile').addEventListener('change', importWorkbook);
+$('submitForm').addEventListener('submit', submitCourse);
+$('queryStaffId').addEventListener('input',updateQueryStaffInput);
+$('queryStaffId').addEventListener('compositionend',updateQueryStaffInput);
+$('queryForm').addEventListener('submit', async event => {
+  event.preventDefault(); if (busy) return;
+  showBusy(true); try { await refreshOwn(); } finally { showBusy(false); }
+});
+$('loadAdmin').addEventListener('click', reloadAdmin);
+try{$('fallbackLink').href=gasUrl().href;$('fallbackLink').hidden=false;}catch(_){}
+resetCourses();
+renderAdmin();
+loadDeadlinePolicy();
+</script>
 </body>
 </html>
