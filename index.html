@@ -1135,11 +1135,14 @@ function canConfirmReceipt(r) {
 function canConfirmReview(r) {
   return false; // 送審僅由課程包代碼更新
 }
-function canOpenTeams(r) {
-  return !busy&&r.originalReceive==='已收件'&&!dirty(r)&&!!r.teamsAccount&&pkgState.loaded;
+function canOpenTeams(r, view) {
+  return !busy&&r.originalReceive==='已收件'&&!dirty(r)&&!!r.teamsAccount&&(view==='receipt'||pkgState.loaded);
 }
-function teamsMessage(r) {
-  if (!canOpenTeams(r)) return '';
+function teamsMessage(r, view) {
+  if (!canOpenTeams(r,view)) return '';
+  if(view==='receipt'&&!pkgState.loaded){
+    return '【積分申請提醒】'+r.courseDate+' '+r.topic+'｜收件：已收件。\n\n請於五日內透過 Teams 回傳講師資料表，以利後續積分送審作業，謝謝。';
+  }
   const status=courseProgress(r);
   const body={'已收件待送審':'請於五日內透過 Teams 回傳講師資料表，以利後續積分送審作業，謝謝。','送審中':'本堂課程的積分送審作業進行中，請至系統查詢個別積分進度，謝謝。','送審通過':'本堂課程的送審項目已通過，請至系統查詢明細，謝謝。'};
   return '【積分申請提醒】'+r.courseDate+' '+r.topic+'｜'+status+'。\n\n'+(body[status]||'請至系統查詢進度。');
@@ -1217,7 +1220,7 @@ function renderAdmin() {
   renderAdminStats();
   const view=Object.prototype.hasOwnProperty.call(ADMIN_PAGE_INFO,pkgState.tab)?pkgState.tab:'records';
   clearTable('adminTable');
-  const heads=view==='receipt'?['課程日期／時間','講題／授課者','填報人／單位','提報時效','收件狀態／操作人員']:view==='review'?['課程日期／時間','講題／授課者','填報人／單位','收件狀態','提報進度','各代碼送審進度','Teams 提醒']:['課程日期／時間','講題／授課者','填報人／單位','提報時效','提報進度','各代碼送審進度'];
+  const heads=view==='receipt'?['課程日期／時間','講題／授課者','填報人／單位','提報時效','收件狀態／操作人員','Teams 提醒']:view==='review'?['課程日期／時間','講題／授課者','填報人／單位','收件狀態','提報進度','各代碼送審進度','Teams 提醒']:['課程日期／時間','講題／授課者','填報人／單位','提報時效','提報進度','各代碼送審進度'];
   const head=$('adminTableHead');head.replaceChildren();for(const name of heads){const th=document.createElement('th');th.textContent=name;head.append(th);}
   const rows=recordFiltered(view),memberships=recordMemberships();
   $('adminFilterCount').textContent=adminLoaded?'顯示 '+rows.length+' 筆課程'+(view==='review'?'｜僅已收件':''):'載入中…';
@@ -1230,18 +1233,19 @@ function renderAdmin() {
       recordProgressCell(tr,record);recordPackagesCell(tr,record,memberships);$('adminTable').append(tr);return;
     }
     if(view==='receipt'){
-      deadlineAuditCell(tr,record);makeSelect(tr,record,'receiveStatus',['未收件','已收件']);$('adminTable').append(tr);return;
+      deadlineAuditCell(tr,record);makeSelect(tr,record,'receiveStatus',['未收件','已收件']);
+    }else{
+      recordStatusCell(tr,record.originalReceive,record.receiveBy,record.receiveAt);
+      recordProgressCell(tr,record);recordPackagesCell(tr,record,memberships);
     }
-    recordStatusCell(tr,record.originalReceive,record.receiveBy,record.receiveAt);
-    recordProgressCell(tr,record);recordPackagesCell(tr,record,memberships);
     const td = cell(tr, '');
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'ghost teams-action'; btn.textContent = '開啟 Teams';
-    btn.disabled = !canOpenTeams(record);
+    btn.disabled = !canOpenTeams(record,view);
     btn.title = record.originalReceive !== '已收件' ? '未收件，無法開啟 Teams' :
       dirty(record) ? '請先確認異動' : !record.teamsAccount ? '此筆沒有 Teams 帳號' : '開啟 Teams 並自動帶入單筆提醒';
     btn.addEventListener('click', () => {
-      const msg = teamsMessage(record);
+      const msg = teamsMessage(record,view);
       if (!msg) return;
       // 正常流程保留 Teams message 深連結；複製文字為獨立備用操作。
       askConfirm('開啟 Teams 時會嘗試自動帶入下列提醒。若草稿空白或重複，請不要再次開啟聊天室，回本頁按「複製文字」，在 Teams 輸入框內 Ctrl+A、Ctrl+V 貼上覆蓋。', {
@@ -1249,20 +1253,20 @@ function renderAdmin() {
         confirmLabel:'開啟 Teams（自動帶入）',
         copyText:msg,
         onConfirmed:() => {
-          if (!canOpenTeams(record)) return;
+          if (!canOpenTeams(record,view)) return;
           const url = 'https://teams.microsoft.com/l/chat/0/0?users=' + encodeURIComponent(record.teamsAccount) + '&message=' + encodeURIComponent(msg);
           btn.disabled = true;
           window.open(url, '_blank', 'noopener,noreferrer');
-          setTimeout(() => { btn.disabled = !canOpenTeams(record); }, 2500);
+          setTimeout(() => { btn.disabled = !canOpenTeams(record,view); }, 2500);
         }
       });
     });
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button'; copyBtn.className = 'teams-copy-action'; copyBtn.textContent = '複製文字';
-    copyBtn.disabled = !canOpenTeams(record);
+    copyBtn.disabled = !canOpenTeams(record,view);
     copyBtn.title = '只複製單筆提醒，不開啟 Teams';
     copyBtn.addEventListener('click', () => {
-      const msg = teamsMessage(record);
+      const msg = teamsMessage(record,view);
       if (!msg || pendingConfirmation) return;
       // 不再開啟 Teams 或重複注入草稿；視窗提供成功狀態、預覽及手動複製備援。
       askConfirm('此操作僅複製文字，不會開啟或發送 Teams。若原聊天室已有草稿，請在輸入框按 Ctrl+A、Ctrl+V 貼上覆蓋。', {
