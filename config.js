@@ -1,1 +1,1 @@
-window.COURSE_GAS_URL = "https://script.google.com/macros/s/AKfycbzSwDVhHhd7BDlAQiVbVMGxprxnSrw1c8DPtb4HC9IIIkURWftTifM3k8xgAz0SB-Ge/exec";
+window.COURSE_GAS_URL = "https://script.google.com/macros/s/AKfycbyZ-GE_dWp6W1oRxuVn-0ShTDrfaHBM8RhlOhGVbSE_CapS8r5tmyQhzN_TUR5SVTbL/exec";
