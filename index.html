@@ -95,6 +95,29 @@
     .course-count{color:#475569;font-size:13px;font-weight:600}
     .import-file{color:#475569;font-size:13px;overflow-wrap:anywhere}
     @media(max-width:600px){body{padding:12px}.wrap{padding:16px}h1{font-size:21px}.row{grid-template-columns:1fr}.tabs button{padding:9px 12px}.login-box{margin:22px auto 30px}}
+    .pkg-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .pkg-heading h2,.pkg-heading h3{margin-bottom:6px}
+    .pkg-editor{border:1px solid #c9e0de;border-radius:12px;padding:18px;margin-top:22px;background:#f7fbfa;scroll-margin-top:12px}
+    .pkg-editor textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;resize:vertical}
+    .pkg-picker-scroll{max-height:420px;overflow:auto;background:white;border-radius:8px;border:1px solid #e2e8f0}
+    .pkg-picker-scroll th{position:sticky;top:0;z-index:1}
+    #packagePanel table{min-width:850px}
+    #packagePanel .pkg-detail{min-width:1200px}
+    .pkg-detail input[type=date]{min-width:143px}
+    .pkg-detail input[type=text]{min-width:95px}
+    .pkg-detail td:nth-child(4) input{min-width:240px}
+    .pkg-detail td:nth-child(8) input{min-width:155px}
+    .pkg-check{width:20px;height:20px;accent-color:#0f766e;cursor:pointer}
+    .pkg-check-cell{text-align:center}
+    .pkg-history{white-space:pre-line;color:#92400e;font-size:12px}
+    .pkg-row-actions{min-width:150px}
+    .pkg-row-actions button{margin:2px;padding:6px 9px;font-size:12px}
+    .pkg-danger{color:#a43a3a;border-color:#eed0d0;background:#fffafa}
+    .pkg-status{display:inline-block;padding:4px 8px;border-radius:6px;background:#e0f2ef;color:#0f766e;font-size:12px;white-space:nowrap}
+    .pkg-stats{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+    .pkg-stats>div{flex:1;min-width:115px;border:1px solid #d6e6e4;background:white;border-radius:9px;padding:9px 12px}
+    .pkg-stats span{display:block;color:#64748b;font-size:12px}.pkg-stats strong{display:block;font-size:23px;color:#0f766e;margin-top:3px}
+    @media(max-width:600px){.pkg-editor{padding:11px}.pkg-stats>div{min-width:105px}}
   </style>
 </head>
 <body>
@@ -174,6 +197,11 @@
       </section>
       <section id="adminContent" hidden>
       <div class="userbar"><strong id="userLabel"></strong><button id="logoutBtn" class="ghost" type="button">登出管理者</button></div>
+      <nav class="tabs" aria-label="管理者功能">
+        <button id="pkgTabRecords" type="button" class="active">申請紀錄管理</button>
+        <button id="pkgTabManage" type="button">課程包管理</button>
+      </nav>
+      <section id="recordsPanel">
       <h2>申請紀錄管理</h2>
       <div class="actions">
         <button id="loadAdmin" class="primary" type="button">重新載入全部紀錄</button>
@@ -187,6 +215,55 @@
         </table>
       </div>
       <p class="muted">收件與送審分別記錄最後操作人員及時間。開啟 Teams 會嘗試自動帶入提醒；若文字空白或重複，請勿再次開啟，直接按「複製文字」，在既有聊天室輸入框按 Ctrl+A（如有舊草稿）、Ctrl+V 貼上後自行送出。</p>
+      </section>
+      <section id="packagePanel" hidden>
+        <div class="pkg-heading"><div><h2>課程包管理</h2><p class="muted">自由打包、整包送審，同一堂課程可加入不同課程包。</p></div><div class="actions">
+          <button id="pkgRefresh" type="button" class="ghost">重新載入</button>
+          <button id="pkgCreate" type="button" class="primary">＋ 建立課程包</button>
+        </div></div>
+        <div id="pkgMsg" class="msg hidden" role="status" aria-live="polite"></div>
+        <div class="row">
+          <label>搜尋課程包<input id="pkgSearch" placeholder="名稱、學會、課程代碼"></label>
+          <label>送審狀態<select id="pkgFilterStatus"><option value="">全部</option></select></label>
+        </div>
+        <div class="table-scroll">
+          <table class="pkg-list"><thead><tr><th>課程包名稱／學會</th><th>積分類別／代碼</th><th>異動期限</th><th>堂數／登錄進度</th><th>送審狀態</th><th>操作</th></tr></thead><tbody id="pkgList"></tbody></table>
+        </div>
+        <section id="pkgEditor" class="pkg-editor" hidden>
+          <div class="pkg-heading"><h2 id="pkgEditorTitle">建立課程包</h2><button id="pkgClose" class="ghost" type="button">關閉編輯</button></div>
+          <form id="pkgForm">
+            <div class="row">
+              <label>課程包名稱（必填）<input id="pkgName" maxlength="250" required></label>
+              <label>申請學會（必填）<input id="pkgSociety" maxlength="150" required></label>
+              <label>申請積分類別<select id="pkgType"><option>護理師</option><option>專師</option><option>護理師＋專師</option></select></label>
+              <label>送審狀態<select id="pkgStatus"></select></label>
+              <label id="pkgNurseField">護理師課程代碼<input id="pkgNurseCode" maxlength="100" placeholder="核定後填寫"></label>
+              <label id="pkgSpecialField">專師課程代碼<input id="pkgSpecialCode" maxlength="100" placeholder="核定後填寫"></label>
+              <label>異動期限<input id="pkgDeadline" type="date"></label>
+              <label>送審日期<input id="pkgReviewDate" type="date"></label>
+            </div>
+            <label>管理者備註<textarea id="pkgNotes" rows="2" maxlength="2000"></textarea></label>
+            <div class="pkg-heading"><div><h3>選取原始課程</h3><p class="muted">打包不改變原收件或送審狀態；重複打包只提醒，不限制。</p></div><button id="pkgTogglePicker" type="button" class="ghost">收合課程選取</button></div>
+            <div id="pkgPicker">
+              <div class="row">
+                <label>起始日期<input id="pkgFrom" type="date"></label><label>結束日期<input id="pkgTo" type="date"></label>
+                <label>單位<input id="pkgDept" placeholder="輸入單位"></label>
+                <label>關鍵字<input id="pkgKeyword" placeholder="講題、授課者、填報人"></label>
+                <label>收件狀態<select id="pkgReceive"><option value="">全部</option><option>已收件</option><option>未收件</option></select></label>
+                <label>打包狀態<select id="pkgPacked"><option value="">全部</option><option value="yes">已打包</option><option value="no">未打包</option></select></label>
+              </div>
+              <div class="actions"><button id="pkgSelectVisible" type="button" class="ghost">加入篩選結果</button><button id="pkgClearFilters" type="button" class="ghost">清除篩選</button><span id="pkgPickerCount" class="muted"></span></div>
+              <div class="table-scroll pkg-picker-scroll"><table><thead><tr><th>選取</th><th>日期／時間</th><th>講題／授課者</th><th>單位／填報人</th><th>收件狀態</th><th>既有課程包</th></tr></thead><tbody id="pkgPickerRows"></tbody></table></div>
+            </div>
+            <h3>包內課程明細（可編輯）</h3>
+            <div id="pkgProgress" class="pkg-stats"></div>
+            <p class="muted">日期、時間、講題的異動僅限本課程包；移除課堂不會刪除原始紀錄。</p>
+            <div class="table-scroll"><table class="pkg-detail"><thead><tr><th>日期</th><th>開始時間</th><th>結束時間</th><th>課程講題</th><th>簽到單完成</th><th>護理師登錄</th><th>專師登錄</th><th>備註</th><th>操作</th></tr></thead><tbody id="pkgDetails"></tbody></table></div>
+            <div id="pkgEditMsg" class="msg hidden" role="status" aria-live="polite"></div>
+            <div class="actions"><button id="pkgSave" type="submit" class="primary">儲存課程包</button><button id="pkgCancel" type="button" class="ghost">取消編輯</button></div>
+          </form>
+        </section>
+      </section>
       </section>
     </section>
   </div>
@@ -254,7 +331,7 @@ function updateQueryStaffInput(event) {
 }
 
 const PUBLIC_API = 'course-github-v2';
-const API_METHODS=new Set(['getDeadlineConfig','saveCourseRecords','queryStaffRecords','reserveSimpleGithubLogin','loginSimpleGithub','logoutGithubAdmin','getAdminRecords','updateBatchReview']);
+const API_METHODS=new Set(['getDeadlineConfig','saveCourseRecords','queryStaffRecords','reserveSimpleGithubLogin','loginSimpleGithub','logoutGithubAdmin','getAdminRecords','updateBatchReview','getCoursePackages','saveCoursePackage','deleteCoursePackage']);
 function gasUrl() {
   const url=new URL(String(window.COURSE_GAS_URL||'').trim());
   if(url.protocol!=='https:'||url.hostname!=='script.google.com'||url.port||url.username||url.password||url.search||url.hash||
@@ -265,6 +342,7 @@ let githubSessionTimer=null;
 function clearGithubAdmin(message='') {
   if(githubSessionTimer!==null){clearTimeout(githubSessionTimer);githubSessionTimer=null;}
   credentials=null;adminUser=null;adminRecords=[];
+  packageResetUI();
   $('userLabel').textContent='';
   clearTable('adminTable');
   show('adminMsg','');hide('adminContent',true);hide('loginPanel',false);
@@ -292,6 +370,7 @@ async function rpc(method,...args) {
       throw new Error('未收到儲存結果，資料可能已寫入。請先查詢紀錄；確認無新增資料後才可重送，以免重複提報。');
     }
     if(method==='updateBatchReview')throw new Error('未收到異動結果，請先重新載入全部紀錄確認狀態，不要直接重複儲存。');
+    if(['saveCoursePackage','deleteCoursePackage'].includes(method))throw new Error('未收到課程包異動結果，資料可能已寫入。請先重新載入課程包確認結果，不要直接重複儲存。');
     throw new Error('無法連線至 Apps Script，請確認新版後端已部署並允許指定的存取範圍。');
   } finally{clearTimeout(timer);}
   if(!result.ok) {
@@ -317,6 +396,7 @@ function showBusy(value) {
   $('submitBtn').disabled = value || deadlineBlocking;
   // 管理表控制項的禁用條件不只 busy；重新套用收件／送審順序。
   if (adminUser) renderAdmin();
+  pkgApplyBusy();
 }
 // 自訂確認視窗：不使用瀏覽器原生 confirm，因此不顯示 Apps Script 嵌入網址。
 let pendingConfirmation = null;
@@ -864,7 +944,7 @@ async function login(event) {
 
 async function logout() {
   if(busy)return;
-  if(adminRecords.some(dirty)&&!(await askConfirm('尚未儲存的變更將被捨棄，確定登出？',{title:'登出確認'})))return;
+  if((adminRecords.some(dirty)||pkgState.dirty)&&!(await askConfirm('尚未儲存的變更將被捨棄，確定登出？',{title:'登出確認'})))return;
   const secret=credentials;
   clearGithubAdmin();
   $('loginForm').reset();
@@ -1149,6 +1229,263 @@ async function saveAdminChange(record, field) {
   finally { showBusy(false); }
 }
 
+
+// 課程包：僅使用已驗證 GitHub 管理者 API，不另存密碼或憑證。
+const PKG_STATUSES=['待送審','已送審','審查中','待補件','已核定','未通過','已結案'];
+const PKG_FORM={pkgName:'name',pkgSociety:'society',pkgType:'type',pkgStatus:'status',pkgNurseCode:'nurseCode',pkgSpecialCode:'specialCode',pkgDeadline:'deadline',pkgReviewDate:'reviewDate',pkgNotes:'notes'};
+const PKG_FILTERS=['pkgFrom','pkgTo','pkgDept','pkgKeyword','pkgReceive','pkgPacked'];
+let pkgState={courses:[],packages:[],loaded:false,draft:null,dirty:false,tab:'records',loading:false};
+function packageResetUI(){
+  pkgState={courses:[],packages:[],loaded:false,draft:null,dirty:false,tab:'records',loading:false};
+  for(const id of Object.keys(PKG_FORM))$(id).value='';
+  for(const id of [...PKG_FILTERS,'pkgSearch','pkgFilterStatus'])$(id).value='';
+  ['pkgList','pkgPickerRows','pkgDetails','pkgProgress'].forEach(id=>$(id).replaceChildren());
+  ['pkgMsg','pkgEditMsg'].forEach(id=>show(id,''));
+  hide('pkgEditor',true);hide('packagePanel',true);hide('recordsPanel',false);
+  $('pkgTabRecords').classList.add('active');$('pkgTabManage').classList.remove('active');
+}
+function pkgBtn(row,label,fn,cls='ghost') {
+  const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.disabled=busy;b.addEventListener('click',fn);row.append(b);return b;
+}
+function pkgNurse(p){return p.type==='護理師'||p.type==='護理師＋專師';}
+function pkgSpecial(p){return p.type==='專師'||p.type==='護理師＋專師';}
+function pkgNewDraft(){return {id:'',version:'',name:'',society:'',type:'護理師',nurseCode:'',specialCode:'',deadline:'',reviewDate:'',status:'待送審',notes:'',details:[]};}
+function pkgClone(o){return JSON.parse(JSON.stringify(o));}
+function pkgMarkDirty(){pkgState.dirty=true;}
+function pkgCanAct(){return !!adminUser&&!!credentials&&!busy;}
+async function pkgSwitch(tab){
+  if(!adminUser||!credentials||busy)return;
+  pkgState.tab=tab;
+  hide('packagePanel',tab!=='packages');hide('recordsPanel',tab==='packages');
+  $('pkgTabRecords').classList.toggle('active',tab==='records');$('pkgTabManage').classList.toggle('active',tab==='packages');
+  if(tab==='packages'&&!pkgState.loaded)await pkgReload(false);
+}
+async function pkgFetchData(session) {
+  const data=await rpc('getCoursePackages',session);
+  if(!adminUser||credentials!==session)return false;
+  if(!data||!Array.isArray(data.courses)||!Array.isArray(data.packages))throw new Error('課程包資料格式不正確。');
+  pkgState.courses=data.courses;pkgState.packages=data.packages;pkgState.loaded=true;
+  renderPackageList();if(pkgState.draft)renderPackagePicker();
+  return true;
+}
+async function pkgReload(confirmDiscard=true) {
+  if(!pkgCanAct())return;
+  if(confirmDiscard&&pkgState.dirty&&!(await askConfirm('重新載入將捨棄尚未儲存的打包內容，是否繼續？',{title:'重新載入確認'})))return;
+  if(confirmDiscard)pkgCloseEditor();
+  showBusy(true);show('pkgMsg','讀取課程包中…');
+  try{if(await pkgFetchData(credentials))show('pkgMsg','共 '+pkgState.packages.length+' 個課程包、'+pkgState.courses.length+' 堂原始課程。');}
+  catch(e){if(adminUser)show('pkgMsg',errMessage(e),true);}
+  finally{showBusy(false);}
+}
+function pkgProgressText(p){
+  const n=p.details.length;
+  const done=k=>p.details.filter(d=>d[k]).length+'/'+n;
+  return ['簽到 '+done('attendance'),...(pkgNurse(p)?['護理師 '+done('nurseDone')]:[]),...(pkgSpecial(p)?['專師 '+done('specialDone')]:[])].join('｜');
+}
+function renderPackageList(){
+  clearTable('pkgList');
+  if(!pkgState.loaded){emptyRow('pkgList',6,'尚未載入課程包');return;}
+  const q=$('pkgSearch').value.trim().toLowerCase(),status=$('pkgFilterStatus').value;
+  const rows=pkgState.packages.filter(p=>(!status||p.status===status)&&(!q||[p.name,p.society,p.nurseCode,p.specialCode].join(' ').toLowerCase().includes(q))).sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  for(const p of rows){
+    const tr=document.createElement('tr');
+    const name=cell(tr,p.name);const society=document.createElement('div');society.className='muted';society.textContent=p.society;name.append(society);
+    const codes=cell(tr,p.type);for(const [label,value] of [['護理師',p.nurseCode],['專師',p.specialCode]])if(value){const d=document.createElement('div');d.className='muted';d.textContent=label+'：'+value;codes.append(d);}
+    cell(tr,p.deadline||'—');
+    const progress=cell(tr,p.details.length+' 堂');const detail=document.createElement('div');detail.className='muted';detail.textContent=pkgProgressText(p);progress.append(detail);
+    const state=cell(tr,'');const badge=document.createElement('span');badge.className='pkg-status';badge.textContent=p.status;state.append(badge);
+    const actions=cell(tr,'');actions.className='pkg-row-actions';
+    pkgBtn(actions,'編輯',()=>pkgOpenEditor(p),'secondary');
+    pkgBtn(actions,'複製',()=>pkgCopy(p));
+    pkgBtn(actions,'匯出 Excel',()=>pkgExport(p));
+    const del=pkgBtn(actions,'解散',()=>pkgDelete(p));del.classList.add('pkg-danger');
+    $('pkgList').append(tr);
+  }
+  if(!rows.length)emptyRow('pkgList',6,'沒有符合條件的課程包。');
+}
+async function pkgAllowReplace(){return !pkgState.dirty||await askConfirm('目前課程包尚未儲存，是否捨棄編輯內容？',{title:'捨棄變更確認'});}
+async function pkgOpenEditor(p){
+  if(!pkgCanAct()||!pkgState.loaded||!(await pkgAllowReplace()))return;
+  pkgSetDraft(p?pkgClone(p):pkgNewDraft());
+}
+async function pkgCopy(p){
+  if(!pkgCanAct()||!(await pkgAllowReplace()))return;
+  const draft=pkgNewDraft();draft.name=p.name+'（複製）';draft.society=p.society;draft.type=p.type;
+  // 新送審案件不得繼承舊核定代碼、日期、送審或登錄進度；保留課堂快照。
+  draft.details=p.details.filter(d=>pkgState.courses.some(c=>c.courseId===d.courseId)).map(d=>({...d,id:'',packageId:'',attendance:false,nurseDone:false,specialDone:false,notes:''}));
+  pkgSetDraft(draft);pkgMarkDirty();
+  if(draft.details.length<p.details.length)show('pkgEditMsg','部分原始課程已不存在，未複製這些課程，請確認後再儲存。',true);
+}
+function pkgSetDraft(draft){
+  pkgState.draft=draft;pkgState.dirty=false;
+  for(const [id,k] of Object.entries(PKG_FORM))$(id).value=draft[k]||'';
+  for(const id of PKG_FILTERS)$(id).value='';
+  hide('pkgEditor',false);hide('pkgPicker',!!draft.id);$('pkgTogglePicker').textContent=draft.id?'展開課程選取':'收合課程選取';
+  $('pkgEditorTitle').textContent=draft.id?'編輯課程包':'建立課程包';show('pkgEditMsg','');
+  pkgTypeFields();renderPackagePicker();renderPackageDetails();
+  $('pkgEditor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function pkgCloseEditor(){
+  pkgState.draft=null;pkgState.dirty=false;hide('pkgEditor',true);
+  ['pkgPickerRows','pkgDetails','pkgProgress'].forEach(id=>$(id).replaceChildren());
+  show('pkgEditMsg','');
+}
+async function pkgCancel(){if(pkgCanAct()&&await pkgAllowReplace())pkgCloseEditor();}
+function pkgTypeFields(){
+  const p=pkgState.draft;if(!p)return;
+  hide('pkgNurseField',!pkgNurse(p));hide('pkgSpecialField',!pkgSpecial(p));
+}
+function pkgMemberships(){
+  const map=new Map();
+  for(const p of pkgState.packages)for(const d of p.details){
+    if(!map.has(d.courseId))map.set(d.courseId,[]);
+    map.get(d.courseId).push(p.name+'｜'+p.society+'｜'+p.type);
+  }
+  return map;
+}
+function pkgFilteredCourses(){
+  const from=$('pkgFrom').value,to=$('pkgTo').value,dept=$('pkgDept').value.trim().toLowerCase(),q=$('pkgKeyword').value.trim().toLowerCase(),receive=$('pkgReceive').value,packed=$('pkgPacked').value;
+  const memberships=pkgMemberships();
+  return pkgState.courses.filter(c=>{
+    const n=memberships.get(c.courseId)?.length||0;
+    return (!from||c.courseDate>=from)&&(!to||c.courseDate<=to)&&(!dept||c.submitterDept.toLowerCase().includes(dept))&&(!q||[c.topic,c.speaker,c.submitterName].join(' ').toLowerCase().includes(q))&&(!receive||c.receiveStatus===receive)&&(!packed||(packed==='yes'?n>0:n===0));
+  }).sort((a,b)=>a.courseDate.localeCompare(b.courseDate)||a.startTime.localeCompare(b.startTime));
+}
+function pkgAddCourse(c){
+  const p=pkgState.draft;if(!p||p.details.some(d=>d.courseId===c.courseId)||p.details.length>=500)return;
+  p.details.push({courseId:c.courseId,courseDate:c.courseDate,startTime:c.startTime,endTime:c.endTime,topic:c.topic,attendance:false,nurseDone:false,specialDone:false,notes:''});pkgMarkDirty();
+}
+function renderPackagePicker(){
+  const p=pkgState.draft;if(!p)return;
+  clearTable('pkgPickerRows');const rows=pkgFilteredCourses(),memberships=pkgMemberships();
+  const selected=new Set(p.details.map(d=>d.courseId));
+  $('pkgPickerCount').textContent='符合 '+rows.length+' 堂｜已選 '+p.details.length+' 堂';
+  for(const c of rows){
+    const tr=document.createElement('tr');const td=cell(tr,'');const check=document.createElement('input');
+    check.type='checkbox';check.className='pkg-check';check.checked=selected.has(c.courseId);check.disabled=busy;check.setAttribute('aria-label','選取 '+c.topic);
+    check.addEventListener('change',()=>{if(!pkgCanAct())return;if(check.checked){if(p.details.length>=500){check.checked=false;show('pkgEditMsg','每包最多 500 堂。',true);return;}pkgAddCourse(c);}else{p.details=p.details.filter(d=>d.courseId!==c.courseId);pkgMarkDirty();}renderPackagePicker();renderPackageDetails();});
+    td.append(check);cell(tr,c.courseDate+' '+c.courseTime);cell(tr,c.topic+'／'+c.speaker);cell(tr,c.submitterDept+'／'+c.submitterName);cell(tr,c.receiveStatus);
+    const prior=memberships.get(c.courseId)||[];const history=cell(tr,prior.length?prior.join('\n'):'尚未打包');if(prior.length)history.className='pkg-history';
+    $('pkgPickerRows').append(tr);
+  }
+  if(!rows.length)emptyRow('pkgPickerRows',6,'查無符合條件的課程。');
+}
+function pkgDetailInput(tr,d,key,type='text',max=80,disabled=false){
+  const td=cell(tr,'');const input=document.createElement('input');input.type=type;input.value=d[key]||'';if(type==='text')input.maxLength=max;input.disabled=disabled||busy;
+  input.setAttribute('aria-label',({courseDate:'課程日期',startTime:'開始時間',endTime:'結束時間',topic:'課程講題',notes:'備註'})[key]||key);
+  if(['courseDate','startTime','topic'].includes(key))input.required=true;
+  input.addEventListener('input',()=>{d[key]=input.value;pkgMarkDirty();});td.append(input);
+}
+function pkgDetailCheck(tr,d,key,allowed){
+  const td=cell(tr,'');td.className='pkg-check-cell';if(!allowed){td.textContent='—';return;}
+  const input=document.createElement('input');input.type='checkbox';input.className='pkg-check';input.checked=!!d[key];input.disabled=busy;
+  input.setAttribute('aria-label',({attendance:'簽到單完成',nurseDone:'護理師登錄',specialDone:'專師登錄'})[key]);
+  input.addEventListener('change',()=>{d[key]=input.checked;pkgMarkDirty();renderPackageProgress();});td.append(input);
+}
+function renderPackageProgress(){
+  const p=pkgState.draft;if(!p)return;const n=p.details.length;const el=$('pkgProgress');el.replaceChildren();
+  for(const [label,value] of [['課程總數',n],['簽到單',p.details.filter(d=>d.attendance).length+'/'+n],...(pkgNurse(p)?[['護理師登錄',p.details.filter(d=>d.nurseDone).length+'/'+n]]:[]),...(pkgSpecial(p)?[['專師登錄',p.details.filter(d=>d.specialDone).length+'/'+n]]:[])]){
+    const item=document.createElement('div');const title=document.createElement('span');title.textContent=label;const count=document.createElement('strong');count.textContent=value;item.append(title,count);el.append(item);
+  }
+}
+function renderPackageDetails(){
+  const p=pkgState.draft;if(!p)return;
+  clearTable('pkgDetails');renderPackageProgress();
+  for(const d of p.details){
+    const tr=document.createElement('tr');pkgDetailInput(tr,d,'courseDate','date');pkgDetailInput(tr,d,'startTime');pkgDetailInput(tr,d,'endTime');pkgDetailInput(tr,d,'topic','text',300);
+    pkgDetailCheck(tr,d,'attendance',true);pkgDetailCheck(tr,d,'nurseDone',pkgNurse(p));pkgDetailCheck(tr,d,'specialDone',pkgSpecial(p));pkgDetailInput(tr,d,'notes','text',1000);
+    const td=cell(tr,'');pkgBtn(td,'移除',()=>{if(!pkgCanAct())return;p.details=p.details.filter(x=>x!==d);pkgMarkDirty();renderPackageDetails();renderPackagePicker();}).classList.add('pkg-danger');
+    $('pkgDetails').append(tr);
+  }
+  if(!p.details.length)emptyRow('pkgDetails',9,'尚未選取課程，請從上方勾選。');
+}
+async function pkgSave(event){
+  event.preventDefault();if(!pkgCanAct()||!pkgState.draft)return;
+  const p=pkgState.draft;if(!p.details.length){show('pkgEditMsg','請至少選取一堂課程。',true);return;}
+  // 類別以整包為準，提醒取消某類型會清除對應核定資料與登錄。
+  const prior=pkgState.packages.find(x=>x.id===p.id);
+  const removed=prior&&((pkgNurse(prior)&&!pkgNurse(p))||(pkgSpecial(prior)&&!pkgSpecial(p)));
+  let message='確認儲存「'+p.name+'」共 '+p.details.length+' 堂課程？';
+  if(removed)message+='\n取消的積分類別將清除對應課程代碼及登錄狀態。';
+  if(!(await askConfirm(message,{title:'儲存課程包確認'})))return;
+  const session=credentials;showBusy(true);show('pkgEditMsg','儲存中…');
+  try{
+    const result=await rpc('saveCoursePackage',session,p);
+    if(!adminUser||credentials!==session)return;
+    pkgCloseEditor();pkgState.loaded=false;
+    try{await pkgFetchData(session);show('pkgMsg','已儲存課程包，共 '+result.savedCount+' 堂。');}
+    catch(e){if(adminUser)show('pkgMsg','已儲存，但重新載入失敗。請點「重新載入」。',true);}
+  }catch(e){if(adminUser)show('pkgEditMsg',errMessage(e),true);}
+  finally{showBusy(false);}
+}
+async function pkgDelete(p){
+  if(!pkgCanAct()||!(await pkgAllowReplace()))return;
+  if(!(await askConfirm('確定解散「'+p.name+'」？將移除本課程包及其打包明細，但保留全部原始課程申請紀錄。此動作無法在網頁復原。',{title:'解散課程包確認',confirmLabel:'確定解散'})))return;
+  const session=credentials;showBusy(true);show('pkgMsg','處理中…');
+  try{await rpc('deleteCoursePackage',session,p.id,p.version);if(!adminUser||credentials!==session)return;pkgCloseEditor();pkgState.loaded=false;
+    try{await pkgFetchData(session);show('pkgMsg','課程包已解散，原始課程保留。');}catch(e){if(adminUser)show('pkgMsg','已解散，但重新載入失敗，請重新載入。',true);}
+  }catch(e){if(adminUser)show('pkgMsg',errMessage(e),true);}finally{showBusy(false);}
+}
+// 產生真正 OOXML .xlsx，不依賴外部 CDN、不將課程資料傳至第三方。
+function pkgXml(s){return String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function pkgZip(files){
+  const enc=new TextEncoder(),chunks=[],central=[];let offset=0,centralSize=0;
+  const table=Array.from({length:256},(_,i)=>{for(let t=0;t<8;t++)i=(i&1)?(0xedb88320^(i>>>1)):(i>>>1);return i>>>0;});
+  for(const [path,content] of Object.entries(files)){
+    const name=enc.encode(path),data=enc.encode(content);let crc=0xffffffff;for(const b of data)crc=table[(crc^b)&255]^(crc>>>8);crc=(crc^0xffffffff)>>>0;
+    const local=new Uint8Array(30+name.length),v=new DataView(local.buffer);
+    v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,name.length,true);local.set(name,30);
+    const c=new Uint8Array(46+name.length),w=new DataView(c.buffer);
+    w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint32(16,crc,true);w.setUint32(20,data.length,true);w.setUint32(24,data.length,true);w.setUint16(28,name.length,true);w.setUint32(42,offset,true);c.set(name,46);
+    chunks.push(local,data);central.push(c);offset+=local.length+data.length;centralSize+=c.length;
+  }
+  const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,central.length,true);v.setUint16(10,central.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function pkgWorkbook(p){
+  const cols=['日期','開始時間','結束時間','講題','簽到單完成',...(pkgNurse(p)?['護理師學員登錄']:[]),...(pkgSpecial(p)?['專師學員登錄']:[]),'備註'];
+  const rows=[[p.name],['申請學會',p.society,'積分類別',p.type],['護理師代碼',p.nurseCode,'專師代碼',p.specialCode],['異動期限',p.deadline,'送審日期',p.reviewDate,'送審狀態',p.status],['管理者備註',p.notes],cols,...p.details.map(d=>[d.courseDate,d.startTime,d.endTime,d.topic,d.attendance?'✓':'',...(pkgNurse(p)?[d.nurseDone?'✓':'']:[]),...(pkgSpecial(p)?[d.specialDone?'✓':'']:[]),d.notes])];
+  const last=String.fromCharCode(64+cols.length),sheetRows=rows.map((r,i)=>'<row r="'+(i+1)+'" ht="'+(i===0?28:i===5?27:i>5?33:23)+'" customHeight="1">'+r.map((v,j)=>'<c r="'+String.fromCharCode(65+j)+(i+1)+'" t="inlineStr" s="'+(i===0?1:i===5?2:i>5?3:0)+'"><is><t xml:space="preserve">'+pkgXml(v)+'</t></is></c>').join('')+'</row>').join('');
+  const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rels='http://schemas.openxmlformats.org/package/2006/relationships',office='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  return pkgZip({
+    '[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+    '_rels/.rels':'<Relationships xmlns="'+rels+'"><Relationship Id="rId1" Type="'+office+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml':'<workbook xmlns="'+ns+'" xmlns:r="'+office+'"><sheets><sheet name="課程包明細" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':'<Relationships xmlns="'+rels+'"><Relationship Id="rId1" Type="'+office+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+office+'/styles" Target="styles.xml"/></Relationships>',
+    'xl/styles.xml':'<styleSheet xmlns="'+ns+'"><fonts count="2"><font><sz val="11"/><name val="Microsoft JhengHei"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="12"/><name val="Microsoft JhengHei"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F766E"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFE2E8F0"/></left><right style="thin"><color rgb="FFE2E8F0"/></right><top style="thin"><color rgb="FFE2E8F0"/></top><bottom style="thin"><color rgb="FFE2E8F0"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0"><alignment wrapText="1" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0"><alignment wrapText="1" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+    'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+ns+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="6" topLeftCell="A7" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="18" customWidth="1"/><col min="2" max="3" width="19" customWidth="1"/><col min="4" max="4" width="58" customWidth="1"/><col min="5" max="'+(cols.length-1)+'" width="20" customWidth="1"/><col min="'+cols.length+'" max="'+cols.length+'" width="42" customWidth="1"/></cols><sheetData>'+sheetRows+'</sheetData><autoFilter ref="A6:'+last+rows.length+'"/><mergeCells count="1"><mergeCell ref="A1:'+last+'1"/></mergeCells></worksheet>'
+  });
+}
+function pkgExport(p){
+  if(!pkgCanAct())return;
+  try{const blob=pkgWorkbook(p),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(p.name.replace(/[\\/:*?"<>|]/g,'_').slice(0,120)||'課程包')+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+  catch(e){show('pkgMsg','Excel 匯出失敗：'+errMessage(e),true);}
+}
+function pkgInit(){
+  for(const id of ['pkgStatus','pkgFilterStatus'])for(const value of PKG_STATUSES){const o=document.createElement('option');o.value=value;o.textContent=value;$(id).append(o);}
+  $('pkgTabRecords').addEventListener('click',()=>pkgSwitch('records'));
+  $('pkgTabManage').addEventListener('click',()=>pkgSwitch('packages'));
+  $('pkgRefresh').addEventListener('click',()=>pkgReload());
+  $('pkgCreate').addEventListener('click',()=>pkgOpenEditor());
+  $('pkgSearch').addEventListener('input',renderPackageList);$('pkgFilterStatus').addEventListener('change',renderPackageList);
+  $('pkgClose').addEventListener('click',pkgCancel);$('pkgCancel').addEventListener('click',pkgCancel);
+  $('pkgForm').addEventListener('submit',pkgSave);
+  for(const [id,key] of Object.entries(PKG_FORM))$(id).addEventListener('input',()=>{
+    if(!pkgState.draft)return;pkgState.draft[key]=$(id).value;pkgMarkDirty();if(key==='type'){pkgTypeFields();renderPackageDetails();}
+  });
+  for(const id of PKG_FILTERS)$(id).addEventListener('input',renderPackagePicker);
+  $('pkgClearFilters').addEventListener('click',()=>{for(const id of PKG_FILTERS)$(id).value='';renderPackagePicker();});
+  $('pkgTogglePicker').addEventListener('click',()=>{const state=!$('pkgPicker').hidden;hide('pkgPicker',state);$('pkgTogglePicker').textContent=state?'展開課程選取':'收合課程選取';});
+  $('pkgSelectVisible').addEventListener('click',()=>{if(!pkgCanAct()||!pkgState.draft)return;const rows=pkgFilteredCourses();for(const c of rows)pkgAddCourse(c);renderPackageDetails();renderPackagePicker();if(pkgState.draft.details.length>=500)show('pkgEditMsg','每包最多 500 堂，超出部分未加入。',true);});
+}
+function pkgApplyBusy(){
+  if(!adminUser)return;
+  $('pkgCreate').disabled=busy||!pkgState.loaded;
+  for(const el of document.querySelectorAll('#packagePanel input,#packagePanel select,#packagePanel textarea'))el.disabled=busy;
+  renderPackageList();if(pkgState.draft){renderPackagePicker();renderPackageDetails();}
+}
+
+pkgInit();
 $('staffId').addEventListener('input',updateStaffInput);
 $('staffId').addEventListener('compositionend',updateStaffInput);
 $('teams').addEventListener('input',updateTeamsInput);
