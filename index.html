@@ -103,10 +103,11 @@
     .pkg-picker-scroll th{position:sticky;top:0;z-index:1}
     #packagePanel table{min-width:850px}
     #packagePanel .pkg-detail{min-width:1200px}
-    .pkg-detail input[type=date]{min-width:143px}
-    .pkg-detail input[type=text]{min-width:95px}
-    .pkg-detail td:nth-child(4) input{min-width:240px}
-    .pkg-detail td:nth-child(8) input{min-width:155px}
+    .pkg-detail .pkg-readonly{color:#334155;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:middle}
+    .pkg-detail td:nth-child(-n+3){white-space:nowrap;min-width:88px}
+    .pkg-detail td:nth-child(4){min-width:230px}
+    .pkg-detail td:nth-child(8){min-width:120px}
+    .pkg-detail .pkg-readonly-empty{color:#94a3b8}
     .pkg-check{width:20px;height:20px;accent-color:#0f766e;cursor:pointer}
     .pkg-check-cell{text-align:center}
     .pkg-history{white-space:pre-line;color:#92400e;font-size:12px}
@@ -335,9 +336,9 @@
               <div class="actions"><button id="pkgSelectVisible" type="button" class="ghost">加入篩選結果</button><button id="pkgClearFilters" type="button" class="ghost">清除篩選</button><span id="pkgPickerCount" class="muted"></span></div>
               <div class="table-scroll pkg-picker-scroll"><table><thead><tr><th>選取</th><th>日期／時間</th><th>講題／授課者</th><th>單位／填報人</th><th>收件狀態</th><th>既有課程包</th></tr></thead><tbody id="pkgPickerRows"></tbody></table></div>
             </div>
-            </div><div class="work-card"><h3>包內課程明細（可編輯）</h3>
+            </div><div class="work-card"><h3>包內課程明細與登錄進度</h3>
             <div id="pkgProgress" class="pkg-stats"></div>
-            <p class="muted">日期、時間、講題的異動僅限本課程包；移除課堂不會刪除原始紀錄。</p>
+            <p class="muted">課堂資料為唯讀；僅可勾選簽到單、護理師及專師登錄進度。加入或移除課堂不會更改原始紀錄。</p>
             <div class="table-scroll"><table class="pkg-detail"><thead><tr><th>日期</th><th>開始時間</th><th>結束時間</th><th>課程講題</th><th>簽到單完成</th><th>護理師登錄</th><th>專師登錄</th><th>備註</th><th>操作</th></tr></thead><tbody id="pkgDetails"></tbody></table></div>
             </div><div id="pkgEditMsg" class="msg hidden" role="status" aria-live="polite"></div>
             <div class="editor-footer"><button id="pkgCancel" type="button" class="ghost">取消編輯</button><button id="pkgSave" type="submit" class="primary">儲存課程包</button></div>
@@ -1520,8 +1521,12 @@ async function pkgOpenEditor(p){
 async function pkgCopy(p){
   if(!pkgCanAct()||!(await pkgAllowReplace()))return;
   const draft=pkgNewDraft();draft.name=p.name+'（複製）';draft.society=p.society;draft.type=p.type;
-  // 新送審案件不得繼承舊核定代碼、日期、送審或登錄進度；保留課堂快照。
-  draft.details=p.details.filter(d=>pkgState.courses.some(c=>c.courseId===d.courseId&&c.receiveStatus==='已收件')).map(d=>({...d,id:'',packageId:'',attendance:false,nurseDone:false,specialDone:false,notes:''}));
+  // 新送審案件以原始課堂資料建立唯讀明細，不繼承舊核定或登錄進度。
+  const sources=new Map(pkgState.courses.filter(c=>c.receiveStatus==='已收件').map(c=>[c.courseId,c]));
+  draft.details=p.details.filter(d=>sources.has(d.courseId)).map(d=>{
+    const c=sources.get(d.courseId);
+    return {courseId:c.courseId,courseDate:c.courseDate,startTime:c.startTime,endTime:c.endTime,topic:c.topic,attendance:false,nurseDone:false,specialDone:false,notes:''};
+  });
   pkgSetDraft(draft);pkgMarkDirty();
   if(draft.details.length<p.details.length)show('pkgEditMsg','部分原始課程已不存在或未收件，未複製這些課堂，請確認後再儲存。',true);
 }
@@ -1584,11 +1589,10 @@ function renderPackagePicker(){
   }
   if(!rows.length)emptyRow('pkgPickerRows',6,'查無符合條件的課程。');
 }
-function pkgDetailInput(tr,d,key,type='text',max=80,disabled=false){
-  const td=cell(tr,'');const input=document.createElement('input');input.type=type;input.value=d[key]||'';if(type==='text')input.maxLength=max;input.disabled=disabled||busy;
-  input.setAttribute('aria-label',({courseDate:'課程日期',startTime:'開始時間',endTime:'結束時間',topic:'課程講題',notes:'備註'})[key]||key);
-  if(['courseDate','startTime','topic'].includes(key))input.required=true;
-  input.addEventListener('input',()=>{d[key]=input.value;pkgMarkDirty();});td.append(input);
+function pkgDetailReadonly(tr,d,key){
+  const value=d[key];
+  const td=cell(tr,value||'—');td.className='pkg-readonly'+(!value?' pkg-readonly-empty':'');
+  return td;
 }
 function pkgDetailCheck(tr,d,key,allowed){
   const td=cell(tr,'');td.className='pkg-check-cell';if(!allowed){td.textContent='—';return;}
@@ -1606,8 +1610,8 @@ function renderPackageDetails(){
   const p=pkgState.draft;if(!p)return;
   clearTable('pkgDetails');renderPackageProgress();
   for(const d of p.details){
-    const tr=document.createElement('tr');const invalid=!pkgState.courses.some(c=>c.courseId===d.courseId&&c.receiveStatus==='已收件');if(invalid){tr.style.background='#fff0e8';tr.title='此課程未收件或來源不存在，儲存前須先移除。';}pkgDetailInput(tr,d,'courseDate','date');pkgDetailInput(tr,d,'startTime');pkgDetailInput(tr,d,'endTime');pkgDetailInput(tr,d,'topic','text',300);
-    pkgDetailCheck(tr,d,'attendance',true);pkgDetailCheck(tr,d,'nurseDone',pkgNurse(p));pkgDetailCheck(tr,d,'specialDone',pkgSpecial(p));pkgDetailInput(tr,d,'notes','text',1000);
+    const tr=document.createElement('tr');const invalid=!pkgState.courses.some(c=>c.courseId===d.courseId&&c.receiveStatus==='已收件');if(invalid){tr.style.background='#fff0e8';tr.title='此課程未收件或來源不存在，儲存前須先移除。';}pkgDetailReadonly(tr,d,'courseDate');pkgDetailReadonly(tr,d,'startTime');pkgDetailReadonly(tr,d,'endTime');pkgDetailReadonly(tr,d,'topic');
+    pkgDetailCheck(tr,d,'attendance',true);pkgDetailCheck(tr,d,'nurseDone',pkgNurse(p));pkgDetailCheck(tr,d,'specialDone',pkgSpecial(p));pkgDetailReadonly(tr,d,'notes');
     const td=cell(tr,'');if(invalid){appendSub(td,'未收件／來源不存在');}pkgBtn(td,'移除',()=>{if(!pkgCanAct())return;p.details=p.details.filter(x=>x!==d);pkgMarkDirty();renderPackageDetails();renderPackagePicker();}).classList.add('pkg-danger');
     $('pkgDetails').append(tr);
   }
