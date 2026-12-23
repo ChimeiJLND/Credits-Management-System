@@ -59,6 +59,9 @@
     .deadline-cell{font-size:12px;line-height:1.5;white-space:normal}
     .deadline-cell.ok,.deadline-cell.future{color:#047857}
     .deadline-cell.late{background:#fffbeb;color:#92400e;font-weight:600}
+    .deadline-cell.contact{background:#fff1e8;color:#9a3412;font-weight:700}
+    .deadline-audit.contact{color:#9a3412;font-weight:700}
+    .msg.contact{background:#fff1e8;color:#9a3412}
     .deadline-cell.blocked,.deadline-cell.calendar,.deadline-cell.error{background:#fef2f2;color:#991b1b;font-weight:600}
     .deadline-cell.pending{color:#64748b}
     .deadline-audit{font-size:12px;line-height:1.5;white-space:normal}
@@ -214,7 +217,7 @@
             <tbody id="courses"></tbody>
           </table>
         </div>
-        <p class="muted" id="deadlineRule">自開課當日起算，排除週六、週日及國定假日：45 工作日以內符合時效；46–60 工作日逾期將增加審查費用；超過 60 工作日已逾期無法申請。</p>
+        <p class="muted" id="deadlineRule">自提報日後至開課日前計算完整工作日（不含提報日與開課日，排除週六、週日及國定假日）：60 工作日以上正常申請；45–59 工作日審查費用增加；未滿 45 工作日審查費用增加，請與承辦人聯繫。未滿 60 工作日仍可確認送出。</p>
         <p id="courseCount" class="course-count" aria-live="polite"></p>
         <div id="deadlineMsg" class="msg hidden" role="status" aria-live="polite"></div>
         <div class="actions">
@@ -823,91 +826,79 @@ function dayIndex_(iso) {
 }
 
 function countWorkingDays_(courseDate,config) {
-  const start=dayIndex_(courseDate), end=dayIndex_(config.today);
-  if(!Number.isFinite(start) || !Number.isFinite(end)) throw new Error('日期格式不正確。');
-  const first=start+(config.includeCourseDay?0:1);
+  const submit=dayIndex_(config.today), course=dayIndex_(courseDate);
+  if(!Number.isFinite(submit) || !Number.isFinite(course)) throw new Error('日期格式不正確。');
+  // 計算提報日之後、開課日之前的完整工作日；開課當日與提報當日不列入。
+  const first=submit+1,end=course-1;
   if(end<first) return {days:0,missingYears:[]};
   const span=end-first+1;
   const weekday=n=>((n+4)%7+7)%7;
   let days=Math.floor(span/7)*5;
   for(let d=first+Math.floor(span/7)*7;d<=end;d++){
     const w=weekday(d);
-    if(w>=1 && w<=5) days++;
+    if(w>=1 && w<=5)days++;
   }
-  const holidaySet=new Set(config.holidays||[]);
-  holidaySet.forEach(iso=>{
-    const index=dayIndex_(iso),w=weekday(index);
-    if(index>=first && index<=end && w>=1 && w<=5) days--;
-  });
-  const years=new Set(config.holidayYears||[]);
-  const missingYears=[];
-  if(days>0) {
+  const missingYears=[],years=new Set(config.holidayYears||[]);
+  if(days>0){
     const from=new Date(first*86400000).getUTCFullYear();
     const to=new Date(end*86400000).getUTCFullYear();
-    for(let y=from;y<=to;y++) if(!years.has(y)) missingYears.push(y);
+    for(let y=from;y<=to;y++)if(!years.has(y))missingYears.push(y);
+  }
+  for(const iso of new Set(config.holidays||[])){
+    const d=dayIndex_(iso),w=weekday(d);
+    if(d>=first&&d<=end&&w>=1&&w<=5)days--;
   }
   return {days:Math.max(0,days),missingYears};
 }
-
 function assessDeadline_(courseDate,config) {
-  if(courseDate>config.today) return {days:0,status:'future',note:'符合時效',message:'符合時效（尚未開課，0 工作日）'};
-  const result=countWorkingDays_(courseDate,config);
-  const n=result.days;
-  if(result.missingYears.length) {
-    return {days:n,status:'calendar',note:'假日資料未完整設定',
-      message:'暫估 '+n+' 工作日；缺少 '+result.missingYears.join('、')+' 年國定假日資料，請管理者補齊後再申請。'};
-  }
-  if(n>config.maxDays) return {days:n,status:'blocked',note:'已逾期無法申請',message:'已達 '+n+' 工作日，超過 '+config.maxDays+' 個工作日，已逾期無法申請，請確認輸入的開課日期。'};
-  if(n>config.overdueDays) return {days:n,status:'late',note:'逾期將增加審查費用',message:'已達 '+n+' 工作日，逾期將增加審查費用。'};
-  return {days:n,status:'ok',note:'符合時效',message:n+' 工作日（符合時效）'};
+  const result=countWorkingDays_(courseDate,config),n=result.days;
+  if(result.missingYears.length)return {days:n,status:'calendar',note:'假日資料未完整設定',
+    message:'暫估剩餘 '+n+' 工作日；缺少 '+result.missingYears.join('、')+' 年國定假日資料，請管理者補齊後再申請。'};
+  if(n<config.contactDays)return {days:n,status:'contact',note:'逾期：審查費用增加，請與承辦人聯繫',
+    message:'剩餘 '+n+' 工作日，未滿 '+config.contactDays+' 工作日，審查費用增加，請與承辦人聯繫。仍可確認送出。'};
+  if(n<config.normalDays)return {days:n,status:'late',note:'逾期：審查費用增加',
+    message:'剩餘 '+n+' 工作日，未滿 '+config.normalDays+' 工作日，審查費用增加。仍可確認送出。'};
+  return {days:n,status:'ok',note:'符合時效',message:'剩餘 '+n+' 工作日（符合時效）'};
 }
-
 
 function updateDeadlineRows() {
   const rows=Array.from($('courses').children);
-  const blocked=[],late=[],calendar=[];
-  for(const [index,row] of rows.entries()) {
-    const date=row.querySelector('[data-field="courseDate"]').value;
-    const status=row.querySelector('.deadline-cell');
-    status.className='deadline-cell';
-    status.title='';
-    if(!date) {status.textContent='—';continue;}
-    if(!deadlinePolicy) {
-      status.textContent=deadlineLoadError?'無法確認時效':'讀取國定假日中…';
-      status.classList.add(deadlineLoadError?'error':'pending');continue;
-    }
+  const late=[],contact=[],calendar=[];
+  for(const [index,row] of rows.entries()){
+    const date=row.querySelector('[data-field="courseDate"]').value,status=row.querySelector('.deadline-cell');
+    status.className='deadline-cell';status.title='';
+    if(!date){status.textContent='—';continue;}
+    if(!deadlinePolicy){status.textContent=deadlineLoadError?'無法確認時效':'讀取國定假日中…';status.classList.add(deadlineLoadError?'error':'pending');continue;}
     const a=assessDeadline_(date,deadlinePolicy);
-    status.classList.add(a.status);
-    status.title=a.message;
-    if(a.status==='blocked') {
-      status.textContent=a.note;
-      blocked.push('第 '+(index+1)+' 筆：'+a.message);
-    } else if(a.status==='calendar') {
+    status.classList.add(a.status);status.title=a.message;
+    if(a.status==='calendar'){
       status.textContent='假日資料未齊｜暫估 '+a.days+' 日';
       calendar.push('第 '+(index+1)+' 筆：'+a.message);
-    } else if(a.status==='late') {
-      status.textContent=a.note;
-      late.push('第 '+(index+1)+' 筆');
-    } else {
-      status.textContent=a.note;
+    }else{
+      status.textContent='剩餘 '+a.days+' 工作日｜'+a.note;
+      if(a.status==='late')late.push('第 '+(index+1)+' 筆（'+a.days+' 日）');
+      if(a.status==='contact')contact.push('第 '+(index+1)+' 筆（'+a.days+' 日）');
     }
   }
-  deadlineBlocking=!deadlinePolicy || blocked.length>0 || calendar.length>0;
-  const msg=$('deadlineMsg');
-  msg.classList.remove('warn');
-  if(deadlineLoadError) show('deadlineMsg','無法讀取國定假日：'+deadlineLoadError+'。請聯絡管理者或重新整理網頁。',true);
-  else if(blocked.length || calendar.length) show('deadlineMsg',[...blocked,...calendar].join('\n')+'\n請先確認課程日期或更新國定假日資料；也可移除無法申請的課程後，再送出其餘資料。',true);
-  else if(late.length) {show('deadlineMsg',late.join('、')+' 已達逾期門檻，審查費用將增加。仍可送出。');msg.classList.add('warn');}
-  else show('deadlineMsg','');
-  $('submitBtn').disabled=busy || deadlineBlocking;
+  deadlineBlocking=!deadlinePolicy||calendar.length>0;
+  const msg=$('deadlineMsg');msg.classList.remove('warn','contact');
+  if(deadlineLoadError)show('deadlineMsg','無法讀取提報時效：'+deadlineLoadError+'。請聯絡管理者或重新整理網頁。',true);
+  else if(calendar.length)show('deadlineMsg',calendar.join('\n')+'\n請管理者補齊國定假日資料，或移除無法確認時效的課程後送出其餘資料。',true);
+  else if(late.length||contact.length){
+    const hints=[];
+    if(late.length)hints.push(late.join('、')+' 未滿 60 工作日，審查費用增加。');
+    if(contact.length)hints.push(contact.join('、')+' 未滿 45 工作日，審查費用增加，請與承辦人聯繫。');
+    show('deadlineMsg',hints.join('\n')+'\n確認後仍可送出。');msg.classList.add(contact.length?'contact':'warn');
+  }else show('deadlineMsg','');
+  $('submitBtn').disabled=busy||deadlineBlocking;
 }
 
 async function loadDeadlinePolicy() {
   try {
     const policy=await rpc('getDeadlineConfig');
-    if(!policy || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('工作日設定格式不完整');
+    if(!policy || policy.deadlinePolicyVersion!==2 || policy.normalDays!==60 || policy.contactDays!==45 || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('工作日設定版本不符，請管理者同步更新 Google Apps Script 至 V8 並部署');
     deadlinePolicy=policy;deadlineLoadError='';
-    $('deadlineRule').textContent='自開課'+(policy.includeCourseDay?'當日':'隔日')+'起算，排除週六、週日及國定假日：'+policy.overdueDays+' 工作日以內符合時效；'+(policy.overdueDays+1)+'–'+policy.maxDays+' 工作日逾期將增加審查費用；超過 '+policy.maxDays+' 工作日已逾期無法申請。';
+    $('deadlineRule').textContent='自提報日後至開課日前計算完整工作日（不含提報日與開課日，排除週六、週日及國定假日）：60 工作日以上正常申請；45–59 工作日審查費用增加；未滿 45 工作日審查費用增加，請與承辦人聯繫。未滿 60 工作日仍可確認送出。';
   } catch(error) {
     deadlinePolicy=null;
     deadlineLoadError=errMessage(error);
@@ -917,9 +908,10 @@ async function loadDeadlinePolicy() {
 }
 
 function deadlineAuditCell(tr,record) {
-  const value=record.workdays==null?'—':record.workdays+' 工作日'+(record.deadlineNote?'｜'+record.deadlineNote:'');
+  const value=record.workdays==null?(record.deadlineNote||'—'):'剩餘 '+record.workdays+' 工作日'+(record.deadlineNote?'｜'+record.deadlineNote:'');
   const td=cell(tr,value);td.className='deadline-audit';
-  if(record.deadlineNote&&record.deadlineNote.includes('逾期'))td.classList.add('late');
+  if(record.deadlineNote&&record.deadlineNote.includes('承辦人'))td.classList.add('contact');
+  else if(record.deadlineNote&&record.deadlineNote.includes('逾期'))td.classList.add('late');
 }
 
 function addCourse(record={}) {
@@ -1064,21 +1056,26 @@ async function submitCourse(event) {
     const policy=await loadDeadlinePolicy();
     if(!policy) throw new Error(deadlineLoadError||'無法確認國定假日資料，請稍後再試。');
     const assessed=rows.map((row,i)=>({index:i+1,...assessDeadline_(row.courseDate,policy)}));
-    const blocked=assessed.find(a=>a.status==='blocked'||a.status==='calendar');
-    if(blocked) throw new Error('第 '+blocked.index+' 筆課程：'+blocked.message);
-    const late=assessed.filter(a=>a.status==='late');
-    if(late.length&&!(await askConfirm('有 '+late.length+' 筆課程已超過 '+policy.overdueDays+' 工作日，逾期將增加審查費用，確定仍要送出？', {title:'逾期申請確認'}))) {
-      show('submitMsg','已取消送出，課程明細仍保留。');return;
+    const blocked=assessed.find(a=>a.status==='calendar');
+    if(blocked)throw new Error('第 '+blocked.index+' 筆課程：'+blocked.message);
+    const late=assessed.filter(a=>['late','contact'].includes(a.status));
+    const contact=late.filter(a=>a.status==='contact');
+    if(late.length){
+      const text='有 '+late.length+' 筆課程未滿 60 工作日，審查費用增加。'+(contact.length?'\n其中 '+contact.length+' 筆未滿 45 工作日，請與承辦人聯繫。':'')+'\n確認仍要送出？';
+      if(!(await askConfirm(text,{title:'提報時效及費用確認',confirmLabel:'確認送出'}))){
+        show('submitMsg','已取消送出，課程明細仍保留。');return;
+      }
     }
     const payload = {
       submitterStaffId: $('staffId').value.trim(),
       submitterName: $('staffName').value.trim(),
       submitterDept: $('dept').value.trim(),
       submitterTeamsPrefix: $('teams').value.trim(),
+      deadlinePolicyVersion: policy.deadlinePolicyVersion, lateConfirmed:late.length>0,
       rows
     };
     const result = await rpc('saveCourseRecords', payload);
-    show('submitMsg', '已成功寫入 ' + result.savedCount + ' 筆（' + result.savedAt + '）'+(result.lateCount?'\n其中 '+result.lateCount+' 筆為逾期申請，審查費用將增加。':''));
+    show('submitMsg', '已成功寫入 ' + result.savedCount + ' 筆（' + result.savedAt + '）'+(result.lateCount?'\n其中 '+result.lateCount+' 筆未滿 60 工作日，審查費用增加。':'')+(result.contactCount?'\n其中 '+result.contactCount+' 筆未滿 45 工作日，請與承辦人聯繫。':''));
     resetCourses();
     $('queryStaffId').value = result.staffId || payload.submitterStaffId;
     await refreshOwn();
