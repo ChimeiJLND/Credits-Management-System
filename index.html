@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>繼續教育積分課程申請</title>
   <meta name="referrer" content="no-referrer">
-  <!-- V12：Google Apps Script / GitHub Pages 共用版本，不需要外部 config.js。 -->
+  <!-- V13：Google Apps Script / GitHub Pages 共用版本，不需要外部 config.js。 -->
   <style>
     :root {font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;color:#1f2937;background:#f4f7f9;font-size:15px}
     *{box-sizing:border-box}
@@ -175,9 +175,10 @@
     .code-review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}.code-review-card{background:#edf7f6;border:1px solid #c9e5e2;border-radius:13px;padding:15px}.code-review-card.special{background:#f0f5fa;border-color:#d2e2ef}.code-review-card h3{color:#276d73;font-size:16px;margin:0 0 12px}.code-review-card.special h3{color:#416d91}.code-review-card label+label{margin-top:11px}.review-summary{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}.review-summary .table-status{font-size:13px}
     @media(max-width:1100px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:static}.admin-identity{padding:8px}.stat-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.stat-card strong{font-size:27px}}
     @media(max-width:700px){body{padding:0}.wrap{border-radius:0}.top{padding:16px}.admin-layout{gap:12px}#appPanel{padding:12px}.workspace-head{padding:15px}.workspace-head h2{font-size:21px}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card:first-child{grid-column:1/-1;min-height:78px}.admin-nav button{min-width:118px}.stat-card strong{font-size:26px}}
-    /* V12 異動工作台 */
+    /* V13 異動工作台 */
     .rev-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}.rev-kpi{border:1px solid #e3dbef;border-left:4px solid #8b78ae;background:#faf8fd;text-align:left;box-shadow:0 6px 16px #203c4a09;padding:15px 18px;border-radius:13px;color:#62548f;display:flex;justify-content:space-between;align-items:center;gap:10px}.rev-kpi.unread{border-color:#ead5b3;border-left-color:#d1a154;background:#fffbf3;color:#946c30}.rev-kpi b{font-size:29px}.rev-kpi span{display:block;font-weight:700}.rev-kpi small{display:block;color:#77868b;font-weight:400;font-size:12px;margin-top:5px}
-    .rev-callout{background:#edf6f5;border:1px solid #d3e8e5;border-radius:10px;padding:12px;line-height:1.7;margin:12px 0;color:#316a6b}.rev-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.rev-form label{display:grid;gap:6px}.rev-wide{grid-column:1/-1}.rev-cancel{display:flex!important;align-items:center;gap:8px}.rev-cancel input{min-height:0;width:18px}.rev-form textarea,#revReply{width:100%;padding:10px;border:1px solid #cddce0;border-radius:9px;resize:vertical;font:inherit}.rev-comparison{border:1px solid #dce7ea;border-radius:10px;overflow:hidden;width:100%;table-layout:fixed}.rev-comparison th:first-child{width:23%}.rev-comparison td{overflow-wrap:anywhere}.rev-before{color:#ae514a;background:#fdf0ef}.rev-after{color:#19766a;background:#e7f5ef;font-weight:700}.rev-history{border-left:3px solid #86b8b0;padding:13px;margin:14px 0;background:#f7fbfb;border-radius:9px}.rev-error{color:#a23d3a;font-weight:650}.rev-dialog{width:min(760px,calc(100vw - 24px))}.rev-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rev-toolbar input,.rev-toolbar select{max-width:280px}.rev-toolbar label{display:flex;align-items:center;gap:8px}.quarter-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.quarter-tools select{width:auto;min-width:110px}.quarter-tools label{display:flex;align-items:center;gap:6px}.rev-dialog h3{font-size:16px}.rev-dialog .confirm-dialog-actions{position:sticky;bottom:0;background:white}.revision-flag{display:inline-block;margin-top:5px;color:#77649d;background:#f0eafa;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:bold}.table-status.rev-cancelled{color:#a24440;background:#fce8e5}
+    .rev-callout{background:#edf6f5;border:1px solid #d3e8e5;border-radius:10px;padding:12px;line-height:1.7;margin:12px 0;color:#316a6b}.rev-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.rev-form label{display:grid;gap:6px}.rev-wide{grid-column:1/-1}.rev-cancel{display:flex!important;align-items:center;gap:8px}.rev-cancel input{min-height:0;width:18px}.rev-form textarea,#revReply{width:100%;padding:10px;border:1px solid #cddce0;border-radius:9px;resize:vertical;font:inherit}.rev-comparison{border:1px solid #dce7ea;border-radius:10px;overflow:hidden;width:100%;table-layout:fixed}.rev-comparison th:first-child{width:23%}.rev-comparison td{overflow-wrap:anywhere}.rev-before{color:#ae514a;background:#fdf0ef;text-decoration:line-through}.rev-after{color:#19766a;background:#e7f5ef;font-weight:700}.rev-history{border-left:3px solid #86b8b0;padding:13px;margin:14px 0;background:#f7fbfb;border-radius:9px}.rev-error{color:#a23d3a;font-weight:650}.rev-dialog{width:min(760px,calc(100vw - 24px))}.rev-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rev-toolbar input,.rev-toolbar select{max-width:280px}.rev-toolbar label{display:flex;align-items:center;gap:8px}.quarter-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.quarter-tools select{width:auto;min-width:110px}.quarter-tools label{display:flex;align-items:center;gap:6px}.rev-dialog h3{font-size:16px}.rev-dialog .confirm-dialog-actions{position:sticky;bottom:0;background:white}.revision-flag{display:inline-block;margin-top:5px;color:#77649d;background:#f0eafa;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:bold}.table-status.rev-cancelled{color:#a24440;background:#fce8e5}
+    .rev-query-actions{min-width:145px}.rev-query-actions button{display:block;width:100%;margin:3px 0 6px;font-size:13px;white-space:nowrap}.rev-request{background:#fff4dc;border:1px solid #d7b36f;color:#885917;font-weight:700}.rev-request:hover{background:#ffedc4}
     @media(max-width:650px){.rev-summary{grid-template-columns:1fr}.rev-form{grid-template-columns:1fr}.rev-toolbar input,.rev-toolbar select{max-width:100%}.rev-dialog .confirm-dialog-inner{padding:13px}.rev-comparison td,.rev-comparison th{padding:8px;font-size:12px}}
   </style>
 </head>
@@ -191,7 +192,7 @@
       <button id="tabAdmin" type="button">管理者頁面</button>
     </nav>
   </header>
-  <p class="muted fallback-note" style="text-align:right"><span id="deploymentState" role="status" aria-live="polite">V12｜正在確認後端…</span> <a id="fallbackLink" target="_blank" rel="noopener noreferrer" hidden>開啟 Google 版填報頁</a></p>
+  <p class="muted fallback-note" style="text-align:right"><span id="deploymentState" role="status" aria-live="polite">V13｜正在確認後端…</span> <a id="fallbackLink" target="_blank" rel="noopener noreferrer" hidden>開啟 Google 版填報頁</a></p>
 
   <div id="appPanel">
     <section id="panelSubmit">
@@ -234,10 +235,10 @@
       </section>
       <section id="submitQueryPane" class="public-pane" hidden>
       <h2>查詢提報進度</h2>
-      <p class="muted">輸入完整人事號即可查看課程、申請異動及修訂歷程；確認送出時需再次填寫人事號。</p>
+      <p class="muted">輸入人事號即可查詢。未收件可自行編輯；已收件、尚未送審可申請異動，由管理者修改確認。每次送出需再次輸入人事號。</p>
       <form id="queryForm" class="actions">
         <label style="flex:1;min-width:180px">人事號<input id="queryStaffId" class="staff-input" type="text" maxlength="40" pattern="[A-Z0-9]+" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
-        <label id="queryCodeField" style="flex:1;min-width:180px">專屬修改碼（僅異動時需要）<input id="queryEditCode" type="password" autocomplete="off" maxlength="40" placeholder="向承辦人取得修改碼"></label><button id="queryBtn" class="secondary" type="submit">查詢紀錄／異動</button>
+        <button id="queryBtn" class="primary" type="submit">查詢紀錄</button>
       </form>
       <div id="queryMsg" class="msg hidden" role="status" aria-live="polite"></div>
       <div class="table-scroll">
@@ -304,7 +305,6 @@
       <section id="revisionPanel" hidden>
       <div class="workspace-head"><div><h2>異動申請管理</h2><p class="muted">未收件修訂直接生效，已收件修訂須確認；各次異動均留存。</p></div><button id="revRefresh" class="primary" type="button">重新載入</button></div>
       <div id="revMsg" class="msg hidden" role="status"></div>
-      <div class="work-card" id="revCodeCard"><h3>填報人修改權限</h3><p class="muted">確認本人身分後，發放專屬修改碼。原管理者帳號密碼不受影響；新碼會使舊碼失效。</p><div class="rev-toolbar"><select id="revIssueStaff" aria-label="選擇填報人"><option>選擇填報人</option></select><button id="revIssue" class="secondary" type="button">產生／重發修改碼</button></div></div>
       <div class="work-card"><div class="list-heading"><h3>課程異動紀錄</h3><div class="rev-toolbar"><select id="revFilter"><option value="all">全部異動</option><option value="pending">待確認異動</option><option value="unread">未讀修訂</option><option value="history">已處理歷程</option></select><input id="revSearch" placeholder="搜尋講題、人事號、原因"></div></div>
       <div class="table-scroll"><table><thead><tr><th>原課程／日期</th><th>填報人／時間</th><th>異動原因</th><th>處理狀態</th><th>處理時間</th><th>操作</th></tr></thead><tbody id="revRows"></tbody></table></div></div>
       </section>
@@ -436,18 +436,18 @@ function updateTeamsInput(event) {
 function updateQueryStaffInput(event) {
   if(event.isComposing) return;
   setNormalizedField($('queryStaffId'));
-  if($('queryEditCode'))$('queryEditCode').value='';revisionQueryCode='';revisionQueryStaff='';
+  revisionQueryStaff='';
   clearTable('submitTable');show('queryMsg','');
 }
 
 const PUBLIC_API = 'course-github-v2';
-const COURSE_RELEASE = 'V12';
+const COURSE_RELEASE = 'V13';
 // 使用既有部署「編輯」並建立新版本可保留此網址；若改用新部署，僅更新下一行。
-const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycby2YHOtWkTOwm2V-AZ_9RZdY-e2oLB5MZy4QOVvRGMD0yC_nQjNFOUH9wjLJBPscyL4/exec';
+const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbw9wPnJxRdqJz3irorLtswbLzfRisay5HnMtPhRpDyLmEhohT6L-ihMKE-_6eW73Wg3/exec';
 function isNativeGas() {
   return !!(window.google && window.google.script && window.google.script.run);
 }
-const API_METHODS=new Set(['getStaffRevisionRecords','submitCourseRevision','issueRevisionCode','resolveCourseRevision','markCourseRevisionRead','getDeadlineConfig','saveCourseRecords','queryStaffRecords','reserveSimpleGithubLogin','loginSimpleGithub','logoutGithubAdmin','getAdminRecords','updateBatchReview','getCoursePackages','saveCoursePackage','deleteCoursePackage','setCourseArchive']);
+const API_METHODS=new Set(['getStaffRevisionRecords','submitCourseRevision','resolveCourseRevision','markCourseRevisionRead','getDeadlineConfig','saveCourseRecords','queryStaffRecords','reserveSimpleGithubLogin','loginSimpleGithub','logoutGithubAdmin','getAdminRecords','updateBatchReview','getCoursePackages','saveCoursePackage','deleteCoursePackage','setCourseArchive']);
 function gasUrl() {
   const url=new URL(COURSE_GAS_URL);
   if(url.protocol!=='https:'||url.hostname!=='script.google.com'||url.port||url.username||url.password||url.search||url.hash||
@@ -497,7 +497,7 @@ async function rpc(method,...args) {
       throw new Error('未收到儲存結果，資料可能已寫入。請先查詢紀錄；確認無新增資料後才可重送，以免重複提報。');
     }
     if(method==='updateBatchReview')throw new Error('未收到異動結果，請先重新載入全部紀錄確認狀態，不要直接重複儲存。');
-    if(['submitCourseRevision','resolveCourseRevision','markCourseRevisionRead','issueRevisionCode'].includes(method))throw new Error('未收到異動結果。請重新查詢或載入紀錄確認，勿直接重送。');
+    if(['submitCourseRevision','resolveCourseRevision','markCourseRevisionRead'].includes(method))throw new Error('未收到異動結果。請重新查詢或載入紀錄確認，勿直接重送。');
     if(['saveCoursePackage','deleteCoursePackage'].includes(method))throw new Error('未收到課程包異動結果，資料可能已寫入。請先重新載入課程包確認結果，不要直接重複儲存。');
     throw new Error('無法連線至 Apps Script，請確認新版後端已部署並允許指定的存取範圍。');
   } finally{clearTimeout(timer);}
@@ -932,8 +932,8 @@ function updateDeadlineRows() {
 async function loadDeadlinePolicy() {
   try {
     const policy=await rpc('getDeadlineConfig');
-    if(!policy || policy.release!==COURSE_RELEASE || policy.deadlinePolicyVersion!==3 || policy.normalDays!==60 || policy.contactDays!==45 || policy.blockAtOrBelow!==45 || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('後端版本尚未更新至 V12；請管理者重新部署 V12，暫停送出填報。');
-    deadlinePolicy=policy;deadlineLoadError='';syncRevisionAuthUI();
+    if(!policy || policy.release!==COURSE_RELEASE || policy.revisionRequireCode!==false || policy.deadlinePolicyVersion!==3 || policy.normalDays!==60 || policy.contactDays!==45 || policy.blockAtOrBelow!==45 || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('後端版本尚未更新至 V13；請管理者重新部署 V13，暫停送出填報。');
+    deadlinePolicy=policy;deadlineLoadError='';
     $('deploymentState').textContent=COURSE_RELEASE+'｜'+(isNativeGas()?'Google 版':'GitHub 版')+'｜後端連線正常';
     $('deploymentState').style.color='#047857';
     $('deadlineRule').textContent='自提報日後至開課日前計算完整工作日（不含提報日與開課日，排除週六、週日及國定假日）：60 工作日以上正常申請；46–59 工作日審查費用增加，確認後可送出；45 工作日（含）以下無法申請，若有疑問請與承辦聯繫，分機33002。';
@@ -1116,7 +1116,7 @@ async function submitCourse(event) {
     const result = await rpc('saveCourseRecords', payload);
     show('submitMsg', '已成功寫入 ' + result.savedCount + ' 筆（' + result.savedAt + '）'+(result.lateCount?'\n其中 '+result.lateCount+' 筆未滿 60 工作日，審查費用增加。':''));
     resetCourses();
-    $('queryStaffId').value = result.staffId || payload.submitterStaffId;$('queryEditCode').value='';
+    $('queryStaffId').value = result.staffId || payload.submitterStaffId;
     await refreshOwn();
   } catch (error) {
     show('submitMsg', errMessage(error), true);
@@ -1124,26 +1124,34 @@ async function submitCourse(event) {
 }
 
 async function refreshOwn() {
-  show('queryMsg','讀取中…');revisionQueryCode='';revisionQueryStaff='';
+  show('queryMsg','讀取中…');revisionQueryStaff='';clearTable('submitTable');
+  const id=normalizeStaffInput($('queryStaffId').value);
   try{
-    const id=$('queryStaffId').value.trim(),code=$('queryEditCode').value.trim();
-    const verified=!revNeedsCode()||!!code;const records=verified?await rpc('getStaffRevisionRecords',id,code):await rpc('queryStaffRecords',id);
-    if(verified){revisionQueryStaff=id;revisionQueryCode=code;}
-    clearTable('submitTable');
+    if(!id)throw new Error('請輸入完整人事號。');
+    // V13 僅使用人事號異動 API；舊版後端不得默默退回唯讀。
+    if(!deadlinePolicy||deadlinePolicy.release!==COURSE_RELEASE||deadlinePolicy.revisionRequireCode!==false){
+      const p=await loadDeadlinePolicy();
+      if(!p)throw new Error('後端尚未部署 V13，請管理者更新程式碼與 Index.html，重新部署後再查詢。');
+    }
+    const records=await rpc('getStaffRevisionRecords',id);
+    if(id!==normalizeStaffInput($('queryStaffId').value))return false;
+    if(!Array.isArray(records)||records.some(r=>!r.courseId||!r.version||!Array.isArray(r.history)))throw new Error('異動資料版本不符，請確認 V13 後端已部署。');
+    revisionQueryStaff=id;
     records.forEach(r=>{
       const tr=document.createElement('tr');[r.uploadTime,r.courseDate,r.topic,r.speaker,r.courseTime].forEach(v=>cell(tr,v));
       deadlineAuditCell(tr,r);appendStatus(cell(tr,''),r.cancelled?'已取消':r.progressStatus||courseProgress(r));renderReviewItems(cell(tr,''),r.reviewItems||[],true,r.legacyReviewStatus);
-      const act=cell(tr,'');
+      const act=cell(tr,'');act.classList.add('rev-query-actions');
       if(r.revisionPending)act.append(revText('span','異動待確認','revision-flag'));
-      else if(r.cancelled||r.revisionLocked||['送審中','送審通過'].includes(r.progressStatus))appendSub(act,'已鎖定，請洽承辦人');
-      else revButton(act,r.receiveStatus==='已收件'?'申請異動':'編輯課程',()=>{if(verified)revStaffEdit(r);else {show('queryMsg','請先填寫專屬修改碼再按查詢，即可編輯或申請異動。',true);$('queryEditCode').focus();}},'secondary');
-      revButton(act,'修訂歷程（'+(r.revisionCount||0)+'）',()=>revStaffHistory(r));
-      if(r.history?.length){const last=r.history[r.history.length-1];appendSub(act,'最近異動：'+last.status+(last.resolvedAt?'｜'+last.resolvedAt:''));}
+      else if(r.cancelled||r.revisionLocked||['送審中','送審通過'].includes(r.progressStatus))appendSub(act,r.cancelled?'課程已取消':'已打包／送審，請洽承辦人');
+      else revButton(act,r.receiveStatus==='已收件'?'申請異動':'編輯課程',()=>revStaffEdit(r,id),r.receiveStatus==='已收件'?'rev-request':'primary');
+      revButton(act,'修訂歷程（'+(r.revisionCount||0)+'）',()=>revStaffHistory(r),'secondary');
+      if(r.history.length){const last=r.history[r.history.length-1];appendSub(act,'最近異動：'+last.status+(last.resolvedAt?'｜'+last.resolvedAt:''));}
       $('submitTable').append(tr);
     });
     if(!records.length)emptyRow('submitTable',9,'查無紀錄，請確認完整人事號');
-    show('queryMsg','共 '+records.length+' 筆紀錄'+(verified?'｜可依課程狀態編輯或申請異動':'｜可查看修訂歷程'));
-  }catch(e){clearTable('submitTable');show('queryMsg',errMessage(e),true);}
+    show('queryMsg','共 '+records.length+' 筆紀錄｜未收件可編輯，已收件待送審可申請異動');
+    return true;
+  }catch(e){revisionQueryStaff='';clearTable('submitTable');show('queryMsg',errMessage(e),true);return false;}
 }
 
 function dirty(r) {
@@ -1503,7 +1511,7 @@ function renderPackageRead(){
 }
 function pkgView(p){pkgViewId=p.id;renderPackageRead();$('pkgReadPanel').scrollIntoView({behavior:'smooth',block:'start'});}
 
-function packageResetUI(){ revisionRecords=[];revisionLoaded=false;revisionFilter='all';selectedRevisionStaff='';$('revSearch').value='';
+function packageResetUI(){ revisionRecords=[];revisionLoaded=false;revisionFilter='all';$('revSearch').value='';
   pkgState={courses:[],packages:[],loaded:false,draft:null,dirty:false,tab:'records',loading:false,archiveView:'active'};
   for(const id of Object.keys(PKG_FORM))$(id).value='';
   for(const id of [...PKG_FILTERS,'pkgSearch','pkgFilterStatus'])$(id).value='';
@@ -1525,8 +1533,8 @@ function pkgCanAct(){return !!adminUser&&!!credentials&&!busy;}
 async function pkgFetchData(session) {
   const data=await rpc('getCoursePackages',session);
   if(!adminUser||credentials!==session)return false;
-  if(!data||data.workflowVersion!==4||data.archiveVersion!==1||data.revisionVersion!==2||!Array.isArray(data.revisions)||!Array.isArray(data.records)||!Array.isArray(data.courses)||!Array.isArray(data.packages)){pkgState.loaded=false;revisionLoaded=false;revisionRecords=[];throw new Error('請先更新 Google Apps Script 至新版並部署新版本，再重新載入課程包。');}
-  revisionLoaded=data.revisionVersion===2&&Array.isArray(data.revisions);revisionRecords=revisionLoaded?data.revisions:[];
+  if(!data||data.workflowVersion!==4||data.archiveVersion!==1||data.revisionVersion!==3||!Array.isArray(data.revisions)||!Array.isArray(data.records)||!Array.isArray(data.courses)||!Array.isArray(data.packages)){pkgState.loaded=false;revisionLoaded=false;revisionRecords=[];throw new Error('請先更新 Google Apps Script 至新版並部署新版本，再重新載入課程包。');}
+  revisionLoaded=data.revisionVersion===3&&Array.isArray(data.revisions);revisionRecords=revisionLoaded?data.revisions:[];
   pkgState.courses=data.courses;pkgState.packages=data.packages;pkgState.loaded=true;
   const drafts=new Map(adminRecords.filter(dirty).map(r=>[r.rowNumber,r]));adminLoaded=true;
   adminRecords=data.records.map(r=>{const old=drafts.get(r.rowNumber);return {...r,originalReceive:r.receiveStatus,originalReview:r.reviewStatus,...(old&&old.version===r.version?{receiveStatus:old.receiveStatus,reviewStatus:old.reviewStatus}:{})};});
@@ -1817,10 +1825,8 @@ function pkgApplyBusy(){
   renderPackageList();if(pkgState.draft){pkgTypeFields();renderPackagePicker();renderPackageDetails();}
 }
 
-// V12 異動管理：資料只來自正式 API，沒有示範資料。
-let revisionRecords=[],revisionLoaded=false,revisionFilter='all',selectedRevisionStaff='',revisionQueryStaff='',revisionQueryCode='';
-function revNeedsCode(){return !deadlinePolicy||deadlinePolicy.revisionRequireCode!==false;}
-function syncRevisionAuthUI(){hide('queryCodeField',!revNeedsCode());hide('revCodeCard',!revNeedsCode());}
+// V13 異動管理：資料只來自正式 API，沒有示範資料。
+let revisionRecords=[],revisionLoaded=false,revisionFilter='all',revisionQueryStaff='';
 const REV_FIELDS={courseDate:'課程日期',courseTime:'課程時間',topic:'講題',speaker:'授課者'};
 function revText(tag,value,cls){const n=document.createElement(tag);n.textContent=value||'';if(cls)n.className=cls;return n;}
 function revButton(host,label,fn,cls='ghost'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.disabled=busy;b.onclick=fn;host.append(b);return b;}
@@ -1848,28 +1854,12 @@ async function revGo(filter='all'){
 }
 function renderRevisionPanel(){
   const list=$('revRows');list.replaceChildren();
-  if(!revisionLoaded){$('revIssue').disabled=true;emptyRow('revRows',6,'尚未載入 V12 異動紀錄。請確認新版後端已部署後重新載入。');return;}
-  $('revIssue').disabled=busy;
+  if(!revisionLoaded){emptyRow('revRows',6,'尚未載入 V13 異動紀錄。請確認新版後端已部署後重新載入。');return;}
   const records=new Map(adminRecords.map(r=>[r.courseId,r]));
   const q=$('revSearch').value.trim().toLowerCase();
   const rows=revisionRecords.filter(x=>(revisionFilter==='all'||(revisionFilter==='pending'&&['待確認','處理中'].includes(x.status))||(revisionFilter==='unread'&&x.status==='直接生效'&&!x.readAt)||(revisionFilter==='history'&&['直接生效','核准異動','退回'].includes(x.status)))&&(!q||[x.staffId,x.before.topic,x.after.topic,x.reason].join(' ').toLowerCase().includes(q))).slice().reverse();
   for(const x of rows){const tr=document.createElement('tr'),c=records.get(x.courseId);const title=cell(tr,x.before.topic);appendSub(title,x.before.courseDate+' '+x.before.courseTime);const person=cell(tr,c?.submitterDisplay||x.staffId);appendSub(person,x.createdAt);cell(tr,x.reason);const status=cell(tr,'');appendStatus(status,revStatus(x));cell(tr,x.resolvedAt||'—');const action=cell(tr,'');revButton(action,x.status==='待確認'?'修訂／確認':'查看異動',()=>revAdminDetail(x),'secondary');list.append(tr);}
   if(!rows.length)emptyRow('revRows',6,'沒有符合條件的異動紀錄。');
-  const select=$('revIssueStaff'),current=select.value||selectedRevisionStaff;
-  const people=new Map();for(const r of adminRecords){if(r.submitterStaffId&&!people.has(r.submitterStaffId))people.set(r.submitterStaffId,r.submitterDisplay);}
-  select.replaceChildren(new Option('選擇填報人',''));
-  for(const [id,name] of people)select.append(new Option(name,id));select.value=people.has(current)?current:'';select.disabled=busy;
-}
-async function revIssue(){
-  const id=$('revIssueStaff').value;if(!id){show('revMsg','請先選擇填報人。',true);return;}
-  if(!await askConfirm('確認為 '+id+' 發放新的專屬修改碼？舊修改碼會失效。請先確認對方身分，再透過院內 Teams 私訊提供。',{title:'發放填報人修改碼'}))return;
-  showBusy(true);
-  try{
-    const result=await rpc('issueRevisionCode',credentials,id);
-    const message='【課程異動修改碼】人事號：'+id+'\n專屬修改碼：'+result.code+'\n請在提報進度查詢輸入人事號及修改碼，勿轉傳他人。';
-    show('revMsg','修改碼已發放（只顯示本次，請妥善交付本人）。');
-    await askConfirm('請複製下列專屬修改碼並私訊本人。此操作不會自動發送 Teams。',{title:'填報人專屬修改碼',confirmLabel:'關閉',copyText:message});
-  }catch(e){show('revMsg',errMessage(e),true);}finally{showBusy(false);}
 }
 function revAdminDetail(x){
   const host=revOpen('課程異動明細');host.append(revText('p',x.createdAt+' ｜ '+revStatus(x),'muted'));host.append(revText('p','填報人：'+x.staffId+'　原因：'+x.reason,'rev-callout'));revComparison(host,x);
@@ -1917,8 +1907,9 @@ function revAdminCourseHistory(r){
   if(!rows.length)host.append(revText('p','尚無異動紀錄。','muted'));
   for(const x of rows){let section=document.createElement('section');section.className='rev-history';section.append(revText('p',x.createdAt+' ｜ '+revStatus(x),'muted'),revText('h3',x.reason));revComparison(section,x);if(x.reply)section.append(revText('p','承辦人回覆：'+x.reply,'rev-callout'));revButton(section,x.status==='待確認'?'前往審核':'查看明細',()=>{$('revDialog').close();revAdminDetail(x);});host.append(section);}
 }
-function revStaffEdit(r){
-  if(r.revisionLocked||r.revisionPending||(revNeedsCode()&&!revisionQueryCode)||revisionQueryStaff!==$('queryStaffId').value.trim())return;
+function revStaffEdit(r,staff){
+  if(busy||r.revisionLocked||r.revisionPending)return;
+  if(!staff||revisionQueryStaff!==staff||normalizeStaffInput($('queryStaffId').value)!==staff){show('queryMsg','請重新查詢後再進行異動。',true);return;}
   const host=revOpen(r.receiveStatus==='已收件'?'申請課程異動':'編輯課程');
   host.append(revText('p',r.receiveStatus==='已收件'?'已收件課程僅提出異動申請，由管理者修訂並確認後才會生效。':'未收件課程修改後直接生效，保留每次修訂紀錄。','rev-callout'));
   const form=document.createElement('div');form.className='rev-form';const inputs={};
@@ -1926,10 +1917,13 @@ function revStaffEdit(r){
   const reason=revText('label','異動原因（必填）');reason.className='rev-wide';const text=document.createElement('textarea');text.rows=3;text.maxLength=1000;reason.append(text);form.append(reason);
   const cancel=revText('label','取消課程（保留原始及修訂紀錄）');cancel.className='rev-wide rev-cancel';const check=document.createElement('input');check.type='checkbox';cancel.prepend(check);check.onchange=()=>Object.values(inputs).forEach(i=>i.disabled=check.checked);form.append(cancel);
   const confirmLabel=revText('label','再次輸入填報人事號（必填）');confirmLabel.className='rev-wide';const confirmId=document.createElement('input');confirmId.type='text';confirmId.maxLength=40;confirmId.placeholder='請重新輸入原填報人事號';confirmId.autocomplete='off';confirmLabel.append(confirmId);form.append(confirmLabel);host.append(form);
-  revButton($('revDialogActions'),r.receiveStatus==='已收件'?'送出異動申請':'確認修訂',()=>revStaffSave(r,inputs,text,check,confirmId),'primary');
+  revButton($('revDialogActions'),r.receiveStatus==='已收件'?'送出異動申請':'確認修訂',()=>revStaffSave(r,staff,inputs,text,check,confirmId),'primary');
 }
-async function revStaffSave(r,inputs,text,check,confirmId){
-  if(busy)return;const confirmed=normalizeStaffInput(confirmId.value);if(!confirmed||confirmed!==revisionQueryStaff){revMessage('再次輸入的人事號與原填報人不符。');return;}const p={courseId:r.courseId,version:r.version,reason:text.value.trim(),cancelled:check.checked,lateConfirmed:false,confirmStaffId:confirmed};
+async function revStaffSave(r,staff,inputs,text,check,confirmId){
+  if(busy)return;
+  const confirmed=String(confirmId.value||'').normalize('NFKC').trim().toUpperCase();
+  if(!staff||revisionQueryStaff!==staff||normalizeStaffInput($('queryStaffId').value)!==staff){revMessage('查詢人事號已變更，請關閉視窗並重新查詢。');return;}
+  if(!confirmed||confirmed!==staff){revMessage('再次輸入的人事號與原填報人不符。');return;}const p={courseId:r.courseId,version:r.version,reason:text.value.trim(),cancelled:check.checked,lateConfirmed:false,confirmStaffId:confirmed};
   for(const [k,i] of Object.entries(inputs))p[k]=i.value.trim();
   if(!p.reason||(!p.cancelled&&Object.keys(REV_FIELDS).some(k=>!p[k]))){revMessage('請填寫異動原因及完整課程資料。');return;}
   if(!p.cancelled&&p.courseDate!==r.courseDate){
@@ -1939,8 +1933,10 @@ async function revStaffSave(r,inputs,text,check,confirmId){
   if(!await askConfirm(p.cancelled?'確定提出取消課程？原紀錄將保留。':'確定送出修訂？系統保留前後資料。',{title:'課程異動確認'}))return;
   const buttons=[...$('revDialog').querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);showBusy(true);
   try{
-    const result=await rpc('submitCourseRevision',revisionQueryStaff,revisionQueryCode,p);
-    $('revDialog').close();await refreshOwn();show('queryMsg',result.status==='直接生效'?'修訂已生效，異動歷程已保留。':'異動申請已送出，待管理者確認後生效。');
+    const result=await rpc('submitCourseRevision',staff,p);
+    $('revDialog').close();
+    if(await refreshOwn())show('queryMsg',result.status==='直接生效'?'修訂已生效，異動歷程已保留。':'異動申請已送出，待管理者確認後生效。');
+    else show('queryMsg','異動已儲存，請重新查詢查看結果。',true);
   }catch(e){revMessage(errMessage(e));}finally{showBusy(false);buttons.forEach(b=>b.disabled=false);}
 }
 function revQuarter(yearEl,quarterEl,from,to,render){
@@ -1948,10 +1944,9 @@ function revQuarter(yearEl,quarterEl,from,to,render){
   const m=q?(q-1)*3+1:1,last=q?q*3:12;from.value=y+'-'+String(m).padStart(2,'0')+'-01';
   const d=new Date(Number(y),last,0).getDate();to.value=y+'-'+String(last).padStart(2,'0')+'-'+String(d).padStart(2,'0');render();
 }
-function revInit(){syncRevisionAuthUI();
+function revInit(){
   $('revFilter').onchange=()=>{revisionFilter=$('revFilter').value;renderRevisionPanel();};$('revSearch').oninput=renderRevisionPanel;
-  $('revRefresh').onclick=async()=>{await reloadAdmin();renderRevisionPanel();};$('revIssue').onclick=revIssue;
-  $('revIssueStaff').onchange=()=>selectedRevisionStaff=$('revIssueStaff').value;
+  $('revRefresh').onclick=async()=>{await reloadAdmin();renderRevisionPanel();};
   for(const [a,b,f,t,r] of [['adminYear','adminQuarter','adminFrom','adminTo',renderAdmin],['pkgYear','pkgQuarter','pkgFrom','pkgTo',renderPackagePicker]]){
     const year=$(a),q=$(b);const current=Number(new Date().getFullYear());for(let y=current-3;y<=current+5;y++)year.append(new Option(y,y));
     year.onchange=q.onchange=()=>revQuarter(year,q,$(f),$(t),r);
@@ -1960,7 +1955,6 @@ function revInit(){syncRevisionAuthUI();
 
 revInit();
 $('revKpiPending').onclick=()=>revGo('pending');$('revKpiUnread').onclick=()=>revGo('unread');
-$('queryEditCode').addEventListener('input',()=>{revisionQueryCode='';revisionQueryStaff='';clearTable('submitTable');});
 pkgInit();
 $('staffId').addEventListener('input',updateStaffInput);
 $('staffId').addEventListener('compositionend',updateStaffInput);
