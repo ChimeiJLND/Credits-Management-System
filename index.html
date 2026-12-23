@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>繼續教育積分課程申請</title>
   <meta name="referrer" content="no-referrer">
-  <script src="config.js"></script>
+  <!-- V10：Google Apps Script / GitHub Pages 共用版本，不需要外部 config.js。 -->
   <style>
     :root {font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;color:#1f2937;background:#f4f7f9;font-size:15px}
     *{box-sizing:border-box}
@@ -187,7 +187,7 @@
       <button id="tabAdmin" type="button">管理者頁面</button>
     </nav>
   </header>
-  <p class="muted fallback-note" style="text-align:right"><a id="fallbackLink" target="_blank" rel="noopener noreferrer" hidden>連線異常時使用原填報頁</a></p>
+  <p class="muted fallback-note" style="text-align:right"><span id="deploymentState" role="status" aria-live="polite">V10｜正在確認後端…</span> <a id="fallbackLink" target="_blank" rel="noopener noreferrer" hidden>開啟 Google 版填報頁</a></p>
 
   <div id="appPanel">
     <section id="panelSubmit">
@@ -217,12 +217,12 @@
             <tbody id="courses"></tbody>
           </table>
         </div>
-        <p class="muted" id="deadlineRule">自提報日後至開課日前計算完整工作日（不含提報日與開課日，排除週六、週日及國定假日）：60 工作日以上正常申請；45–59 工作日審查費用增加；未滿 45 工作日審查費用增加，請與承辦人聯繫。未滿 60 工作日仍可確認送出。</p>
+        <p class="muted" id="deadlineRule">自提報日後至開課日前計算完整工作日（不含提報日與開課日，排除週六、週日及國定假日）：60 工作日以上正常申請；46–59 工作日審查費用增加，確認後可送出；45 工作日（含）以下無法申請，若有疑問請與承辦聯繫，分機33002。</p>
         <p id="courseCount" class="course-count" aria-live="polite"></p>
         <div id="deadlineMsg" class="msg hidden" role="status" aria-live="polite"></div>
         <div class="actions">
           <button id="addCourse" class="ghost" type="button">＋ 新增課程</button>
-          <button id="submitBtn" class="primary" type="submit">送出填報</button>
+          <button id="submitBtn" class="primary" type="submit" disabled>送出填報</button>
         </div>
       </form>
       <div id="submitMsg" class="msg hidden" role="status" aria-live="polite"></div>
@@ -426,9 +426,15 @@ function updateQueryStaffInput(event) {
 }
 
 const PUBLIC_API = 'course-github-v2';
+const COURSE_RELEASE = 'V10';
+// 使用既有部署「編輯」並建立新版本可保留此網址；若改用新部署，僅更新下一行。
+const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbzWL2vbQWf5QDZF4oYywln-TE-egReQwipLaO1Hlvn3PKE2jLdS15Itfb_Uf28XY2Wt/exec';
+function isNativeGas() {
+  return !!(window.google && window.google.script && window.google.script.run);
+}
 const API_METHODS=new Set(['getDeadlineConfig','saveCourseRecords','queryStaffRecords','reserveSimpleGithubLogin','loginSimpleGithub','logoutGithubAdmin','getAdminRecords','updateBatchReview','getCoursePackages','saveCoursePackage','deleteCoursePackage','setCourseArchive']);
 function gasUrl() {
-  const url=new URL(String(window.COURSE_GAS_URL||'').trim());
+  const url=new URL(COURSE_GAS_URL);
   if(url.protocol!=='https:'||url.hostname!=='script.google.com'||url.port||url.username||url.password||url.search||url.hash||
     !/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url.pathname)) throw new Error('請管理者設定正確的 Apps Script /exec 網址。');
   return url;
@@ -445,19 +451,30 @@ function clearGithubAdmin(message='') {
 }
 async function rpc(method,...args) {
   if(!API_METHODS.has(method)) throw new Error('不支援此操作。');
-  let url;
-  try{url=gasUrl();}catch(_){throw new Error('請管理者在 config.js 設定有效的 Apps Script /exec 網址。');}
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),method==='claimGithubLogin'?18000:90000);
-  let result;
+  let timer, result;
   try {
-    const res=await fetch(url.href,{
-      method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer',
-      headers:{'Content-Type':'text/plain;charset=UTF-8'},
-      body:JSON.stringify({api:PUBLIC_API,method,args}),signal:controller.signal
-    });
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    result=await res.json();
+    const raw=JSON.stringify({api:PUBLIC_API,method,args});
+    // Google 原填報頁採原生橋接，GitHub 採 HTTPS；不依賴 config.js。
+    if(isNativeGas()){
+      result=await new Promise((resolve,reject)=>{
+        timer=setTimeout(()=>reject(new Error('Google Apps Script 回應逾時')),90000);
+        window.google.script.run
+          .withSuccessHandler(value=>{try{resolve(JSON.parse(value));}catch(error){reject(error);}})
+          .withFailureHandler(error=>reject(error))
+          .callCourseApi(raw);
+      });
+    }else{
+      const url=gasUrl();
+      timer=setTimeout(()=>controller.abort(),90000);
+      const res=await fetch(url.href,{
+        method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'text/plain;charset=UTF-8'},
+        body:raw,signal:controller.signal
+      });
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      result=await res.json();
+    }
     if(!result||result.api!==PUBLIC_API||typeof result.ok!=='boolean')throw new Error('API 版本不正確');
   } catch(_) {
     if(method==='saveCourseRecords') {
@@ -852,10 +869,10 @@ function countWorkingDays_(courseDate,config) {
 }
 function assessDeadline_(courseDate,config) {
   const result=countWorkingDays_(courseDate,config),n=result.days;
+  if(n<=config.contactDays)return {days:n,status:'blocked',note:'課堂申請已逾時，無法申請',
+    message:'課堂申請已逾時，無法申請，若有疑問請與承辦聯繫，分機33002。'};
   if(result.missingYears.length)return {days:n,status:'calendar',note:'假日資料未完整設定',
     message:'暫估剩餘 '+n+' 工作日；缺少 '+result.missingYears.join('、')+' 年國定假日資料，請管理者補齊後再申請。'};
-  if(n<config.contactDays)return {days:n,status:'contact',note:'逾期：審查費用增加，請與承辦人聯繫',
-    message:'剩餘 '+n+' 工作日，未滿 '+config.contactDays+' 工作日，審查費用增加，請與承辦人聯繫。仍可確認送出。'};
   if(n<config.normalDays)return {days:n,status:'late',note:'逾期：審查費用增加',
     message:'剩餘 '+n+' 工作日，未滿 '+config.normalDays+' 工作日，審查費用增加。仍可確認送出。'};
   return {days:n,status:'ok',note:'符合時效',message:'剩餘 '+n+' 工作日（符合時效）'};
@@ -863,7 +880,7 @@ function assessDeadline_(courseDate,config) {
 
 function updateDeadlineRows() {
   const rows=Array.from($('courses').children);
-  const late=[],contact=[],calendar=[];
+  const late=[],blocked=[],calendar=[];
   for(const [index,row] of rows.entries()){
     const date=row.querySelector('[data-field="courseDate"]').value,status=row.querySelector('.deadline-cell');
     status.className='deadline-cell';status.title='';
@@ -877,31 +894,38 @@ function updateDeadlineRows() {
     }else{
       status.textContent='剩餘 '+a.days+' 工作日｜'+a.note;
       if(a.status==='late')late.push('第 '+(index+1)+' 筆（'+a.days+' 日）');
-      if(a.status==='contact')contact.push('第 '+(index+1)+' 筆（'+a.days+' 日）');
+      if(a.status==='blocked')blocked.push('第 '+(index+1)+' 筆（剩餘 '+a.days+' 工作日）：'+a.message);
     }
   }
-  deadlineBlocking=!deadlinePolicy||calendar.length>0;
+  deadlineBlocking=!deadlinePolicy||calendar.length>0||blocked.length>0;
   const msg=$('deadlineMsg');msg.classList.remove('warn','contact');
   if(deadlineLoadError)show('deadlineMsg','無法讀取提報時效：'+deadlineLoadError+'。請聯絡管理者或重新整理網頁。',true);
-  else if(calendar.length)show('deadlineMsg',calendar.join('\n')+'\n請管理者補齊國定假日資料，或移除無法確認時效的課程後送出其餘資料。',true);
-  else if(late.length||contact.length){
-    const hints=[];
-    if(late.length)hints.push(late.join('、')+' 未滿 60 工作日，審查費用增加。');
-    if(contact.length)hints.push(contact.join('、')+' 未滿 45 工作日，審查費用增加，請與承辦人聯繫。');
-    show('deadlineMsg',hints.join('\n')+'\n確認後仍可送出。');msg.classList.add(contact.length?'contact':'warn');
+  else if(blocked.length||calendar.length){
+    const hints=[...blocked,...calendar];
+    if(calendar.length)hints.push('請管理者補齊國定假日資料。');
+    if(blocked.length)hints.push('請移除逾時課程後，再送出其餘符合申請時效的課程。');
+    else hints.push('或移除無法確認時效的課程後送出其餘資料。');
+    show('deadlineMsg',hints.join('\n'),true);
+  }else if(late.length){
+    show('deadlineMsg',late.join('、')+' 剩餘 46–59 工作日，審查費用增加。確認後仍可送出。');msg.classList.add('warn');
   }else show('deadlineMsg','');
   $('submitBtn').disabled=busy||deadlineBlocking;
+  $('submitBtn').textContent=blocked.length?'逾時，無法送出':!deadlinePolicy?'等待時效驗證':calendar.length?'時效資料未齊':'送出填報';
 }
 
 async function loadDeadlinePolicy() {
   try {
     const policy=await rpc('getDeadlineConfig');
-    if(!policy || policy.deadlinePolicyVersion!==2 || policy.normalDays!==60 || policy.contactDays!==45 || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('工作日設定版本不符，請管理者同步更新 Google Apps Script 至 V8 並部署');
+    if(!policy || policy.release!==COURSE_RELEASE || policy.deadlinePolicyVersion!==3 || policy.normalDays!==60 || policy.contactDays!==45 || policy.blockAtOrBelow!==45 || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('後端版本尚未更新至 V10；請管理者重新部署 V10，暫停送出填報。');
     deadlinePolicy=policy;deadlineLoadError='';
-    $('deadlineRule').textContent='自提報日後至開課日前計算完整工作日（不含提報日與開課日，排除週六、週日及國定假日）：60 工作日以上正常申請；45–59 工作日審查費用增加；未滿 45 工作日審查費用增加，請與承辦人聯繫。未滿 60 工作日仍可確認送出。';
+    $('deploymentState').textContent=COURSE_RELEASE+'｜'+(isNativeGas()?'Google 版':'GitHub 版')+'｜後端連線正常';
+    $('deploymentState').style.color='#047857';
+    $('deadlineRule').textContent='自提報日後至開課日前計算完整工作日（不含提報日與開課日，排除週六、週日及國定假日）：60 工作日以上正常申請；46–59 工作日審查費用增加，確認後可送出；45 工作日（含）以下無法申請，若有疑問請與承辦聯繫，分機33002。';
   } catch(error) {
     deadlinePolicy=null;
     deadlineLoadError=errMessage(error);
+    $('deploymentState').textContent=COURSE_RELEASE+'｜後端未確認，已鎖定填報';
+    $('deploymentState').style.color='#991b1b';
   }
   updateDeadlineRows();
   return deadlinePolicy;
@@ -1056,12 +1080,11 @@ async function submitCourse(event) {
     const policy=await loadDeadlinePolicy();
     if(!policy) throw new Error(deadlineLoadError||'無法確認國定假日資料，請稍後再試。');
     const assessed=rows.map((row,i)=>({index:i+1,...assessDeadline_(row.courseDate,policy)}));
-    const blocked=assessed.find(a=>a.status==='calendar');
+    const blocked=assessed.find(a=>a.status==='blocked'||a.status==='calendar');
     if(blocked)throw new Error('第 '+blocked.index+' 筆課程：'+blocked.message);
-    const late=assessed.filter(a=>['late','contact'].includes(a.status));
-    const contact=late.filter(a=>a.status==='contact');
+    const late=assessed.filter(a=>a.status==='late');
     if(late.length){
-      const text='有 '+late.length+' 筆課程未滿 60 工作日，審查費用增加。'+(contact.length?'\n其中 '+contact.length+' 筆未滿 45 工作日，請與承辦人聯繫。':'')+'\n確認仍要送出？';
+      const text='有 '+late.length+' 筆課程剩餘 46–59 工作日，審查費用增加。\n確認仍要送出？';
       if(!(await askConfirm(text,{title:'提報時效及費用確認',confirmLabel:'確認送出'}))){
         show('submitMsg','已取消送出，課程明細仍保留。');return;
       }
@@ -1075,7 +1098,7 @@ async function submitCourse(event) {
       rows
     };
     const result = await rpc('saveCourseRecords', payload);
-    show('submitMsg', '已成功寫入 ' + result.savedCount + ' 筆（' + result.savedAt + '）'+(result.lateCount?'\n其中 '+result.lateCount+' 筆未滿 60 工作日，審查費用增加。':'')+(result.contactCount?'\n其中 '+result.contactCount+' 筆未滿 45 工作日，請與承辦人聯繫。':''));
+    show('submitMsg', '已成功寫入 ' + result.savedCount + ' 筆（' + result.savedAt + '）'+(result.lateCount?'\n其中 '+result.lateCount+' 筆未滿 60 工作日，審查費用增加。':''));
     resetCourses();
     $('queryStaffId').value = result.staffId || payload.submitterStaffId;
     await refreshOwn();
@@ -1792,7 +1815,7 @@ $('queryForm').addEventListener('submit', async event => {
   showBusy(true); try { await refreshOwn(); } finally { showBusy(false); }
 });
 $('loadAdmin').addEventListener('click', reloadAdmin);
-try{$('fallbackLink').href=gasUrl().href;$('fallbackLink').hidden=false;}catch(_){}
+try{if(!isNativeGas()){$('fallbackLink').href=gasUrl().href;$('fallbackLink').hidden=false;}}catch(_){}
 resetCourses();
 renderAdmin();
 loadDeadlinePolicy();
