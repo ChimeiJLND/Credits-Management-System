@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>繼續教育積分課程申請</title>
   <meta name="referrer" content="no-referrer">
-  <!-- V10：Google Apps Script / GitHub Pages 共用版本，不需要外部 config.js。 -->
+  <!-- V11：Google Apps Script / GitHub Pages 共用版本，不需要外部 config.js。 -->
   <style>
     :root {font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;color:#1f2937;background:#f4f7f9;font-size:15px}
     *{box-sizing:border-box}
@@ -175,6 +175,10 @@
     .code-review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}.code-review-card{background:#edf7f6;border:1px solid #c9e5e2;border-radius:13px;padding:15px}.code-review-card.special{background:#f0f5fa;border-color:#d2e2ef}.code-review-card h3{color:#276d73;font-size:16px;margin:0 0 12px}.code-review-card.special h3{color:#416d91}.code-review-card label+label{margin-top:11px}.review-summary{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}.review-summary .table-status{font-size:13px}
     @media(max-width:1100px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:static}.admin-identity{padding:8px}.stat-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.stat-card strong{font-size:27px}}
     @media(max-width:700px){body{padding:0}.wrap{border-radius:0}.top{padding:16px}.admin-layout{gap:12px}#appPanel{padding:12px}.workspace-head{padding:15px}.workspace-head h2{font-size:21px}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card:first-child{grid-column:1/-1;min-height:78px}.admin-nav button{min-width:118px}.stat-card strong{font-size:26px}}
+    /* V11 異動工作台 */
+    .rev-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}.rev-kpi{border:1px solid #e3dbef;border-left:4px solid #8b78ae;background:#faf8fd;text-align:left;box-shadow:0 6px 16px #203c4a09;padding:15px 18px;border-radius:13px;color:#62548f;display:flex;justify-content:space-between;align-items:center;gap:10px}.rev-kpi.unread{border-color:#ead5b3;border-left-color:#d1a154;background:#fffbf3;color:#946c30}.rev-kpi b{font-size:29px}.rev-kpi span{display:block;font-weight:700}.rev-kpi small{display:block;color:#77868b;font-weight:400;font-size:12px;margin-top:5px}
+    .rev-callout{background:#edf6f5;border:1px solid #d3e8e5;border-radius:10px;padding:12px;line-height:1.7;margin:12px 0;color:#316a6b}.rev-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.rev-form label{display:grid;gap:6px}.rev-wide{grid-column:1/-1}.rev-cancel{display:flex!important;align-items:center;gap:8px}.rev-cancel input{min-height:0;width:18px}.rev-form textarea,#revReply{width:100%;padding:10px;border:1px solid #cddce0;border-radius:9px;resize:vertical;font:inherit}.rev-comparison{border:1px solid #dce7ea;border-radius:10px;overflow:hidden;width:100%;table-layout:fixed}.rev-comparison th:first-child{width:23%}.rev-comparison td{overflow-wrap:anywhere}.rev-before{color:#ae514a;background:#fdf0ef}.rev-after{color:#19766a;background:#e7f5ef;font-weight:700}.rev-history{border-left:3px solid #86b8b0;padding:13px;margin:14px 0;background:#f7fbfb;border-radius:9px}.rev-error{color:#a23d3a;font-weight:650}.rev-dialog{width:min(760px,calc(100vw - 24px))}.rev-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rev-toolbar input,.rev-toolbar select{max-width:280px}.rev-toolbar label{display:flex;align-items:center;gap:8px}.quarter-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.quarter-tools select{width:auto;min-width:110px}.quarter-tools label{display:flex;align-items:center;gap:6px}.rev-dialog h3{font-size:16px}.rev-dialog .confirm-dialog-actions{position:sticky;bottom:0;background:white}.revision-flag{display:inline-block;margin-top:5px;color:#77649d;background:#f0eafa;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:bold}.table-status.rev-cancelled{color:#a24440;background:#fce8e5}
+    @media(max-width:650px){.rev-summary{grid-template-columns:1fr}.rev-form{grid-template-columns:1fr}.rev-toolbar input,.rev-toolbar select{max-width:100%}.rev-dialog .confirm-dialog-inner{padding:13px}.rev-comparison td,.rev-comparison th{padding:8px;font-size:12px}}
   </style>
 </head>
 <body>
@@ -187,7 +191,7 @@
       <button id="tabAdmin" type="button">管理者頁面</button>
     </nav>
   </header>
-  <p class="muted fallback-note" style="text-align:right"><span id="deploymentState" role="status" aria-live="polite">V10｜正在確認後端…</span> <a id="fallbackLink" target="_blank" rel="noopener noreferrer" hidden>開啟 Google 版填報頁</a></p>
+  <p class="muted fallback-note" style="text-align:right"><span id="deploymentState" role="status" aria-live="polite">V11｜正在確認後端…</span> <a id="fallbackLink" target="_blank" rel="noopener noreferrer" hidden>開啟 Google 版填報頁</a></p>
 
   <div id="appPanel">
     <section id="panelSubmit">
@@ -230,15 +234,15 @@
       </section>
       <section id="submitQueryPane" class="public-pane" hidden>
       <h2>查詢提報進度</h2>
-      <p class="muted">輸入完整人事號，即可查詢該人事號的提報紀錄及收件、送審狀態。</p>
+      <p class="muted">輸入完整人事號即可查詢；如需修改課程及查閱修訂歷程，請向承辦人取得專屬修改碼。</p>
       <form id="queryForm" class="actions">
         <label style="flex:1;min-width:180px">人事號<input id="queryStaffId" class="staff-input" type="text" maxlength="40" pattern="[A-Z0-9]+" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
-        <button id="queryBtn" class="secondary" type="submit">查詢紀錄</button>
+        <label style="flex:1;min-width:180px">專屬修改碼（僅異動時需要）<input id="queryEditCode" type="password" autocomplete="off" maxlength="40" placeholder="向承辦人取得修改碼"></label><button id="queryBtn" class="secondary" type="submit">查詢紀錄／異動</button>
       </form>
       <div id="queryMsg" class="msg hidden" role="status" aria-live="polite"></div>
       <div class="table-scroll">
         <table>
-          <thead><tr><th>填報時間</th><th>課程日期</th><th>講題</th><th>授課者</th><th>課程時間</th><th>提報時效</th><th>提報進度</th><th>各積分送審結果</th></tr></thead>
+          <thead><tr><th>填報時間</th><th>課程日期</th><th>講題</th><th>授課者</th><th>課程時間</th><th>提報時效</th><th>提報進度</th><th>各積分送審結果</th><th>課程異動／歷程</th></tr></thead>
           <tbody id="submitTable"></tbody>
         </table>
       </div>
@@ -264,6 +268,7 @@
           <nav class="admin-nav" aria-label="管理者功能">
             <button id="pkgTabRecords" type="button" class="active"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>全部課程動向</span><b id="navTotal" class="nav-count">—</b></button>
             <button id="pkgTabReceipt" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l2 9v5H2v-5z"/><path d="M2 14h5l2 3h6l2-3h5"/></svg><span>收件管理</span><b id="navPending" class="nav-count">—</b></button>
+            <button id="pkgTabRevisions" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/></svg><span>異動申請管理</span><b id="navRevision" class="nav-count">—</b></button>
             <button id="pkgTabReview" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 7 17M22 2l-5 20-5-10-10-5z"/></svg><span>送審清單</span><b id="navReady" class="nav-count">—</b></button>
             <button id="pkgTabManage" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7 5l10 4"/></svg><span>課程包查詢</span><b id="navPackages" class="nav-count">—</b></button>
             <button id="pkgTabEditor" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4L20 1l3 3-10 10z"/></svg><span>課程包編輯</span></button>
@@ -273,14 +278,15 @@
           <section id="recordsPanel">
             <div class="workspace-head"><div><h2 id="adminPageTitle">全部課程動向</h2><p id="adminPageDesc" class="muted">追蹤所有申請課程的收件、送審及課程包歸屬。</p></div><button id="loadAdmin" class="primary" type="button">重新載入</button></div>
             <div id="adminStats" class="stat-grid"></div>
+            <div class="rev-summary"><button type="button" class="rev-kpi" id="revKpiPending"><div><span>待確認異動申請</span><small>尚未生效・暫停送審</small></div><b id="revPendingCount">—</b></button><button type="button" class="rev-kpi unread" id="revKpiUnread"><div><span>未讀課程異動</span><small>已直接生效・待管理者查看</small></div><b id="revUnreadCount">—</b></button></div>
             <div id="overviewProgress" class="overview-progress"><h3>課程進度分布</h3><div id="progressTrack" class="progress-track"></div><div id="progressLegend" class="progress-legend"></div></div>
             <div id="adminMsg" class="msg hidden" role="status" aria-live="polite"></div>
-            <details id="adminFilters" class="filter-disclosure"><summary>進階篩選（選用）</summary><div class="work-card">
+            <div class="quarter-tools"><label>年度<select id="adminYear"><option value="">全部年度</option></select></label><label>季度<select id="adminQuarter"><option value="">全年</option><option value="1">第一季</option><option value="2">第二季</option><option value="3">第三季</option><option value="4">第四季</option></select></label></div><details id="adminFilters" class="filter-disclosure"><summary>進階篩選（選用）</summary><div class="work-card">
               <div class="row filter-bar">
                 <label>起始日期<input id="adminFrom" type="date"></label><label>結束日期<input id="adminTo" type="date"></label><label>單位<input id="adminDept" placeholder="輸入單位"></label>
                 <label>搜尋課程<input id="adminKeyword" placeholder="講題、講師、填報人、人事號"></label>
                 <label id="adminReceiveField">收件狀態<select id="adminReceive"><option value="">全部</option><option>未收件</option><option>已收件</option></select></label>
-                <label id="adminReviewField">送審狀態<select id="adminReview"><option value="">全部</option><option>已收件待送審</option><option>送審中</option><option>送審通過</option></select></label>
+                <label id="adminReviewField">送審狀態<select id="adminReview"><option value="">全部</option><option>已收件待送審</option><option>送審中</option><option>送審通過</option><option>已取消</option></select></label>
                 <label id="adminPackedField">打包狀態<select id="adminPacked"><option value="">全部</option><option value="yes">已打包</option><option value="no">未打包</option></select></label>
               </div>
               <div class="filter-actions"><button id="adminClearFilters" type="button" class="ghost">清除篩選</button></div>
@@ -295,6 +301,13 @@
               <p id="adminListNote" class="muted"></p>
             </div>
           </section>
+      <section id="revisionPanel" hidden>
+      <div class="workspace-head"><div><h2>異動申請管理</h2><p class="muted">未收件修訂直接生效，已收件修訂須確認；各次異動均留存。</p></div><button id="revRefresh" class="primary" type="button">重新載入</button></div>
+      <div id="revMsg" class="msg hidden" role="status"></div>
+      <div class="work-card"><h3>填報人修改權限</h3><p class="muted">確認本人身分後，發放專屬修改碼。原管理者帳號密碼不受影響；新碼會使舊碼失效。</p><div class="rev-toolbar"><select id="revIssueStaff" aria-label="選擇填報人"><option>選擇填報人</option></select><button id="revIssue" class="secondary" type="button">產生／重發修改碼</button></div></div>
+      <div class="work-card"><div class="list-heading"><h3>課程異動紀錄</h3><div class="rev-toolbar"><select id="revFilter"><option value="all">全部異動</option><option value="pending">待確認異動</option><option value="unread">未讀修訂</option><option value="history">已處理歷程</option></select><input id="revSearch" placeholder="搜尋講題、人事號、原因"></div></div>
+      <div class="table-scroll"><table><thead><tr><th>原課程／日期</th><th>填報人／時間</th><th>異動原因</th><th>處理狀態</th><th>處理時間</th><th>操作</th></tr></thead><tbody id="revRows"></tbody></table></div></div>
+      </section>
       <section id="packagePanel" hidden>
       <section id="pkgQueryPane">
         <div class="workspace-head"><div><h2>課程包查詢</h2><p class="muted">查詢既有課程包、學會、代碼及登錄進度。</p></div><div class="actions">
@@ -333,7 +346,7 @@
             </div>
             <div class="review-summary"><strong>整包送審進度</strong><span id="pkgAggregate" class="table-status"></span><span id="pkgLegacyNote" class="muted"></span></div>
             <label>管理者備註<textarea id="pkgNotes" rows="2" maxlength="2000"></textarea></label>
-            </div><div class="work-card"><div class="pkg-heading"><div><h3>選取原始課程</h3><p class="muted">已收件的課程可跨包重複打包。確定不再打包時，可將課程移入歷史；既有課程包及送審進度不受影響。</p></div><button id="pkgTogglePicker" type="button" class="ghost">收合課程選取</button></div>
+            </div><div class="work-card"><div class="pkg-heading"><div><h3>選取原始課程</h3><p class="muted">已收件且無待確認異動的課程可跨包重複打包。確定不再打包時，可將課程移入歷史；既有課程包及送審進度不受影響。</p></div><button id="pkgTogglePicker" type="button" class="ghost">收合課程選取</button></div>
             <div id="pkgPicker">
               <div class="pkg-archive-tabs" role="group" aria-label="原始課程清單">
                 <button id="pkgActiveTab" type="button" aria-pressed="true">可繼續打包</button>
@@ -341,7 +354,7 @@
               </div>
               <div id="pkgPickerMsg" class="msg hidden" role="status" aria-live="polite"></div>
               <div class="row">
-                <label>起始日期<input id="pkgFrom" type="date"></label><label>結束日期<input id="pkgTo" type="date"></label>
+                <label>年度<select id="pkgYear"><option value="">全部年度</option></select></label><label>季度<select id="pkgQuarter"><option value="">全年</option><option value="1">第一季</option><option value="2">第二季</option><option value="3">第三季</option><option value="4">第四季</option></select></label><label>起始日期<input id="pkgFrom" type="date"></label><label>結束日期<input id="pkgTo" type="date"></label>
                 <label>單位<input id="pkgDept" placeholder="輸入單位"></label>
                 <label>關鍵字<input id="pkgKeyword" placeholder="講題、授課者、填報人"></label>
                 <label>打包狀態<select id="pkgPacked"><option value="">全部</option><option value="yes">已打包</option><option value="no">未打包</option></select></label>
@@ -364,6 +377,7 @@
   </div>
 </main>
 
+<dialog id="revDialog" class="confirm-dialog rev-dialog" aria-labelledby="revDialogTitle"><div class="confirm-dialog-inner"><h2 id="revDialogTitle">課程異動</h2><div id="revDialogBody"></div><p id="revDialogMsg" class="rev-error" role="alert"></p><div id="revDialogActions" class="confirm-dialog-actions"></div></div></dialog>
 <dialog id="appConfirmDialog" class="confirm-dialog" aria-labelledby="appConfirmTitle" aria-describedby="appConfirmMessage">
   <div class="confirm-dialog-inner">
     <h2 id="appConfirmTitle">操作確認</h2>
@@ -422,17 +436,18 @@ function updateTeamsInput(event) {
 function updateQueryStaffInput(event) {
   if(event.isComposing) return;
   setNormalizedField($('queryStaffId'));
+  if($('queryEditCode'))$('queryEditCode').value='';revisionQueryCode='';revisionQueryStaff='';
   clearTable('submitTable');show('queryMsg','');
 }
 
 const PUBLIC_API = 'course-github-v2';
-const COURSE_RELEASE = 'V10';
+const COURSE_RELEASE = 'V11';
 // 使用既有部署「編輯」並建立新版本可保留此網址；若改用新部署，僅更新下一行。
-const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbwM11rNwhWqkAFIIJ1NWqGnA9yHwSTgr3xahS9AkbX2Mj9r49d4WaR4tmvl8EvmNokq/exec';
+const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbw39Bh_H2CWWtPYHGHwKQBniCip21e6zoTcmGLu58XD7pg9Ix6lAr6M-C0XqvH80w0R/exec';
 function isNativeGas() {
   return !!(window.google && window.google.script && window.google.script.run);
 }
-const API_METHODS=new Set(['getDeadlineConfig','saveCourseRecords','queryStaffRecords','reserveSimpleGithubLogin','loginSimpleGithub','logoutGithubAdmin','getAdminRecords','updateBatchReview','getCoursePackages','saveCoursePackage','deleteCoursePackage','setCourseArchive']);
+const API_METHODS=new Set(['getStaffRevisionRecords','submitCourseRevision','issueRevisionCode','resolveCourseRevision','markCourseRevisionRead','getDeadlineConfig','saveCourseRecords','queryStaffRecords','reserveSimpleGithubLogin','loginSimpleGithub','logoutGithubAdmin','getAdminRecords','updateBatchReview','getCoursePackages','saveCoursePackage','deleteCoursePackage','setCourseArchive']);
 function gasUrl() {
   const url=new URL(COURSE_GAS_URL);
   if(url.protocol!=='https:'||url.hostname!=='script.google.com'||url.port||url.username||url.password||url.search||url.hash||
@@ -482,6 +497,7 @@ async function rpc(method,...args) {
       throw new Error('未收到儲存結果，資料可能已寫入。請先查詢紀錄；確認無新增資料後才可重送，以免重複提報。');
     }
     if(method==='updateBatchReview')throw new Error('未收到異動結果，請先重新載入全部紀錄確認狀態，不要直接重複儲存。');
+    if(['submitCourseRevision','resolveCourseRevision','markCourseRevisionRead','issueRevisionCode'].includes(method))throw new Error('未收到異動結果。請重新查詢或載入紀錄確認，勿直接重送。');
     if(['saveCoursePackage','deleteCoursePackage'].includes(method))throw new Error('未收到課程包異動結果，資料可能已寫入。請先重新載入課程包確認結果，不要直接重複儲存。');
     throw new Error('無法連線至 Apps Script，請確認新版後端已部署並允許指定的存取範圍。');
   } finally{clearTimeout(timer);}
@@ -916,7 +932,7 @@ function updateDeadlineRows() {
 async function loadDeadlinePolicy() {
   try {
     const policy=await rpc('getDeadlineConfig');
-    if(!policy || policy.release!==COURSE_RELEASE || policy.deadlinePolicyVersion!==3 || policy.normalDays!==60 || policy.contactDays!==45 || policy.blockAtOrBelow!==45 || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('後端版本尚未更新至 V10；請管理者重新部署 V10，暫停送出填報。');
+    if(!policy || policy.release!==COURSE_RELEASE || policy.deadlinePolicyVersion!==3 || policy.normalDays!==60 || policy.contactDays!==45 || policy.blockAtOrBelow!==45 || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('後端版本尚未更新至 V11；請管理者重新部署 V11，暫停送出填報。');
     deadlinePolicy=policy;deadlineLoadError='';
     $('deploymentState').textContent=COURSE_RELEASE+'｜'+(isNativeGas()?'Google 版':'GitHub 版')+'｜後端連線正常';
     $('deploymentState').style.color='#047857';
@@ -1100,7 +1116,7 @@ async function submitCourse(event) {
     const result = await rpc('saveCourseRecords', payload);
     show('submitMsg', '已成功寫入 ' + result.savedCount + ' 筆（' + result.savedAt + '）'+(result.lateCount?'\n其中 '+result.lateCount+' 筆未滿 60 工作日，審查費用增加。':''));
     resetCourses();
-    $('queryStaffId').value = result.staffId || payload.submitterStaffId;
+    $('queryStaffId').value = result.staffId || payload.submitterStaffId;$('queryEditCode').value='';
     await refreshOwn();
   } catch (error) {
     show('submitMsg', errMessage(error), true);
@@ -1108,23 +1124,27 @@ async function submitCourse(event) {
 }
 
 async function refreshOwn() {
-  show('queryMsg', '讀取中…');
-  try {
-    const records = await rpc('queryStaffRecords', $('queryStaffId').value.trim());
+  show('queryMsg','讀取中…');revisionQueryCode='';revisionQueryStaff='';
+  try{
+    const id=$('queryStaffId').value.trim(),code=$('queryEditCode').value.trim();
+    const records=code?await rpc('getStaffRevisionRecords',id,code):await rpc('queryStaffRecords',id);
+    if(code){revisionQueryStaff=id;revisionQueryCode=code;}
     clearTable('submitTable');
-    records.forEach(r => {
-      const tr = document.createElement('tr');
-      [r.uploadTime,r.courseDate,r.topic,r.speaker,r.courseTime].forEach(v => cell(tr, v));
-      deadlineAuditCell(tr,r);
-      appendStatus(cell(tr,''),r.progressStatus||courseProgress(r));
-      renderReviewItems(cell(tr,''),r.reviewItems||[],true,r.legacyReviewStatus);
+    records.forEach(r=>{
+      const tr=document.createElement('tr');[r.uploadTime,r.courseDate,r.topic,r.speaker,r.courseTime].forEach(v=>cell(tr,v));
+      deadlineAuditCell(tr,r);appendStatus(cell(tr,''),r.cancelled?'已取消':r.progressStatus||courseProgress(r));renderReviewItems(cell(tr,''),r.reviewItems||[],true,r.legacyReviewStatus);
+      const act=cell(tr,'');
+      if(r.revisionPending)act.append(revText('span','異動待確認','revision-flag'));
+      else if(r.cancelled||r.revisionLocked||['送審中','送審通過'].includes(r.progressStatus))appendSub(act,'已鎖定，請洽承辦人');
+      else if(code)revButton(act,r.receiveStatus==='已收件'?'申請異動':'編輯課程',()=>revStaffEdit(r),'secondary');
+      else appendSub(act,'輸入修改碼後可異動');
+      if(code)revButton(act,'歷程（'+(r.revisionCount||0)+'）',()=>revStaffHistory(r));
+      else if(r.revisionCount)appendSub(act,'已異動 '+r.revisionCount+' 次');
       $('submitTable').append(tr);
     });
-    if (!records.length) emptyRow('submitTable', 8, '查無紀錄，請確認完整人事號');
-    show('queryMsg', '共 ' + records.length + ' 筆紀錄');
-  } catch (error) {
-    clearTable('submitTable'); show('queryMsg', errMessage(error), true);
-  }
+    if(!records.length)emptyRow('submitTable',9,'查無紀錄，請確認完整人事號');
+    show('queryMsg','共 '+records.length+' 筆紀錄'+(code?'｜已完成修改碼驗證':'｜唯讀查詢'));
+  }catch(e){clearTable('submitTable');show('queryMsg',errMessage(e),true);}
 }
 
 function dirty(r) {
@@ -1141,7 +1161,7 @@ async function reloadAdmin() {
 async function fetchAdmin() {
   const session = credentials;
   let data=null,warning='';
-  try{data=await pkgFetchData(session);}catch(e){pkgState.loaded=false;warning='；課程包暫無法載入：'+errMessage(e);}
+  try{data=await pkgFetchData(session);}catch(e){pkgState.loaded=false;revisionLoaded=false;revisionRecords=[];warning='；課程包暫無法載入：'+errMessage(e);}
   if(!adminUser||credentials!==session)return;
   const records=data&&Array.isArray(data.records)?data.records:await rpc('getAdminRecords',session);
   if(!adminUser||credentials!==session)return;
@@ -1151,7 +1171,7 @@ async function fetchAdmin() {
 }
 // 狀態選擇只是草稿；實際收件、送審及 Teams 均依已儲存狀態控制。
 function receiptEditable(r) {
-  return !busy && r.reviewStatus === r.originalReview;
+  return !busy && !r.cancelled && !r.revisionPending && r.reviewStatus === r.originalReview;
 }
 function reviewEditable(r) {
   return !busy && r.originalReceive === '已收件' && r.receiveStatus === '已收件';
@@ -1167,7 +1187,7 @@ function canConfirmReview(r) {
   return false; // 送審僅由課程包代碼更新
 }
 function canOpenTeams(r, view) {
-  return !busy&&r.originalReceive==='已收件'&&!dirty(r)&&!!r.teamsAccount&&(view==='receipt'||pkgState.loaded);
+  return !busy&&!r.cancelled&&r.originalReceive==='已收件'&&!dirty(r)&&!!r.teamsAccount&&(view==='receipt'||pkgState.loaded);
 }
 function teamsMessage(r, view) {
   if (!canOpenTeams(r,view)) return '';
@@ -1249,9 +1269,11 @@ function makeSelect(row, record, field, choices) {
 }
 function renderAdmin() {
   renderAdminStats();
+  if(pkgState.tab==='revisions'){renderRevisionPanel();return;}
   const view=Object.prototype.hasOwnProperty.call(ADMIN_PAGE_INFO,pkgState.tab)?pkgState.tab:'records';
   clearTable('adminTable');
   const heads=view==='receipt'?['課程日期／時間','講題／授課者','填報人／單位','提報時效','收件狀態／操作人員','Teams 提醒']:view==='review'?['課程日期／時間','講題／授課者','填報人／單位','收件狀態','提報進度','各代碼送審進度','Teams 提醒']:['課程日期／時間','講題／授課者','填報人／單位','提報時效','提報進度','各代碼送審進度'];
+  if(view==='records')heads.push('課程異動／歷程');
   const head=$('adminTableHead');head.replaceChildren();for(const name of heads){const th=document.createElement('th');th.textContent=name;head.append(th);}
   const rows=recordFiltered(view),memberships=recordMemberships();
   $('adminFilterCount').textContent=adminLoaded?'顯示 '+rows.length+' 筆課程'+(view==='review'?'｜僅已收件':''):'載入中…';
@@ -1261,7 +1283,7 @@ function renderAdmin() {
     recordDateCell(tr,record);recordTopicCell(tr,record);cell(tr,record.submitterDisplay);
     if(view==='records'){
       deadlineAuditCell(tr,record);
-      recordProgressCell(tr,record);recordPackagesCell(tr,record,memberships);$('adminTable').append(tr);return;
+      recordProgressCell(tr,record);recordPackagesCell(tr,record,memberships);const action=cell(tr,'');if(record.revisionPending)action.append(revText('span','異動待確認','revision-flag'));if(record.revisionUnread)action.append(revText('span','未讀 '+record.revisionUnread+' 筆','revision-flag'));revButton(action,'歷程（'+(record.revisionCount||0)+'）',()=>revAdminCourseHistory(record));$('adminTable').append(tr);return;
     }
     if(view==='receipt'){
       deadlineAuditCell(tr,record);makeSelect(tr,record,'receiveStatus',['未收件','已收件']);
@@ -1367,7 +1389,7 @@ const PKG_FILTERS=['pkgFrom','pkgTo','pkgDept','pkgKeyword','pkgPacked'];
 let pkgState={courses:[],packages:[],loaded:false,draft:null,dirty:false,tab:'records',loading:false,archiveView:'active'};
 // 管理者工作台：原始課程一份資料，依不同工作頁呈現唯讀或可操作欄位。
 const ADMIN_FILTERS=['adminFrom','adminTo','adminDept','adminKeyword','adminReceive','adminReview','adminPacked'];
-const ADMIN_TABS={records:'pkgTabRecords',receipt:'pkgTabReceipt',review:'pkgTabReview',packages:'pkgTabManage',editor:'pkgTabEditor'};
+const ADMIN_TABS={revisions:'pkgTabRevisions',records:'pkgTabRecords',receipt:'pkgTabReceipt',review:'pkgTabReview',packages:'pkgTabManage',editor:'pkgTabEditor'};
 const ADMIN_PAGE_INFO={
   records:['全部課程動向','追蹤所有申請課程的收件、送審及課程包歸屬。','本頁唯讀查詢；請至收件管理、送審清單或課程包編輯進行異動。'],
   receipt:['收件管理','確認課程資料是否收件。儲存已收件後，該堂課程才會出現在送審清單。','先選擇收件狀態，再確認異動；已打包的課程須先自所有課程包移除，才能取消收件。'],
@@ -1379,12 +1401,13 @@ function statusTone(value){
   if(['已收件','送審通過','完成'].includes(value))return 'good';
   if(['未收件','已收件待送審','未送審'].includes(value))return 'warn';
   if(value==='送審中')return 'info';
-  if(['未通過'].includes(value))return 'danger';
+  if(['未通過','已取消','退回'].includes(value))return 'danger';
   return '';
 }
 function displayReview(v){return v==='未送審'||!v?'已收件待送審':v;}
 function packageReviewEntries(p){const entries=[];if(pkgNurse(p))entries.push({category:'護理師',code:p.nurseCode,status:p.nurseReviewStatus||'未送審'});if(pkgSpecial(p))entries.push({category:'專師',code:p.specialCode,status:p.specialReviewStatus||'未送審'});return entries;}
 function courseProgress(r){
+  if(r.cancelled)return '已取消';
   const receive=r.originalReceive||r.receiveStatus;if(receive!=='已收件')return '未收件';
   if(r.originalReceive&&!pkgState.loaded)return '待確認';
   if(r.progressStatus)return r.progressStatus;
@@ -1404,7 +1427,7 @@ function recordProgressCell(tr,r){const td=cell(tr,'');appendStatus(td,coursePro
 function renderReviewQueue(){
   clearTable('reviewQueueRows');if(pkgState.tab!=='review')return;
   if(!pkgState.loaded){emptyRow('reviewQueueRows',6,'課程包資料尚未載入。');return;}
-  const eligible=new Set(pkgState.courses.filter(c=>c.receiveStatus==='已收件').map(c=>c.courseId));let count=0;
+  const eligible=new Set(pkgState.courses.filter(c=>c.receiveStatus==='已收件'&&!c.cancelled&&!c.revisionPending).map(c=>c.courseId));let count=0;
   for(const p of pkgState.packages){if(!p.details.length||p.details.some(d=>!eligible.has(d.courseId)))continue;for(const entry of packageReviewEntries(p)){
     const tr=document.createElement('tr');const name=cell(tr,p.name);appendSub(name,p.society);cell(tr,entry.category);cell(tr,entry.code||'尚未取得');cell(tr,p.details.length+' 堂');const status=cell(tr,'');appendStatus(status,displayReview(entry.status));const action=cell(tr,'');pkgBtn(action,'審查／編輯',()=>pkgOpenEditor(p),'secondary');$('reviewQueueRows').append(tr);count++;
   }}if(!count)emptyRow('reviewQueueRows',6,'尚無可送審課程包；請先完成收件及打包。');
@@ -1422,7 +1445,7 @@ function recordFiltered(view){
   const membership=recordMemberships();
   return adminRecords.filter(r=>{
     const linked=(membership.get(r.courseId)||[]).length;
-    return (view!=='review'||r.originalReceive==='已收件')&&(!from||r.courseDate>=from)&&(!to||r.courseDate<=to)&&(!dept||String(r.submitterDept||'').toLowerCase().includes(dept))&&(!q||[r.topic,r.speaker,r.submitterDisplay,r.submitterStaffId].join(' ').toLowerCase().includes(q))&&
+    return (view==='records'||!r.cancelled)&&(view!=='review'||(r.originalReceive==='已收件'&&!r.revisionPending))&&(!from||r.courseDate>=from)&&(!to||r.courseDate<=to)&&(!dept||String(r.submitterDept||'').toLowerCase().includes(dept))&&(!q||[r.topic,r.speaker,r.submitterDisplay,r.submitterStaffId].join(' ').toLowerCase().includes(q))&&
       (view==='review'||!receive||r.originalReceive===receive)&&(view==='receipt'||!review||courseProgress(r)===review)&&(view==='receipt'||!pkgState.loaded||!packed||(packed==='yes'?linked>0:linked===0));
   }).sort((a,b)=>view==='receipt'&&a.originalReceive!==b.originalReceive?(a.originalReceive==='未收件'?-1:1):String(a.courseDate).localeCompare(String(b.courseDate))||a.rowNumber-b.rowNumber);
 }
@@ -1433,12 +1456,15 @@ function renderAdminStats(){
   const host=$('adminStats');host.replaceChildren();
   for(const [name,n,css] of stats){const item=document.createElement('div');item.className='stat-card '+css;const label=document.createElement('span');label.textContent=name;const value=document.createElement('strong');value.textContent=adminLoaded?n:'—';item.append(label,value);host.append(item);}
   $('navTotal').textContent=adminLoaded?stats[0][1]:'—';$('navPending').textContent=adminLoaded?totals[0]:'—';$('navReady').textContent=adminLoaded?adminRecords.filter(r=>r.originalReceive==='已收件').length:'—';$('navPackages').textContent=pkgState.loaded?pkgState.packages.length:'—';
+  $('revPendingCount').textContent=revisionLoaded?revCount('pending'):'—';$('revUnreadCount').textContent=revisionLoaded?revCount('unread'):'—';$('navRevision').textContent=revisionLoaded?revCount('pending')+revCount('unread'):'—';
   const track=$('progressTrack'),legend=$('progressLegend');track.replaceChildren();legend.replaceChildren();
   statuses.forEach((v,i)=>{const bar=document.createElement('span');bar.style.width=(adminRecords.length?100*totals[i]/adminRecords.length:0)+'%';bar.style.background=colors[i];bar.title=v+' '+totals[i]+' 堂';track.append(bar);const t=document.createElement('span');t.style.setProperty('--dot',colors[i]);t.textContent=v+' '+totals[i];legend.append(t);});
   if(!pkgState.loaded){const warning=document.createElement('span');warning.textContent='送審資料待確認';legend.append(warning);}
 }
 function setAdminView(tab,scroll=false){
   pkgState.tab=tab;
+  hide('revisionPanel',tab!=='revisions');
+  if(tab==='revisions'){hide('recordsPanel',true);hide('packagePanel',true);for(const [name,id] of Object.entries(ADMIN_TABS))$(id).classList.toggle('active',name===tab);renderRevisionPanel();if(scroll)window.scrollTo({top:0,behavior:'smooth'});return;}
   const workflow=Object.prototype.hasOwnProperty.call(ADMIN_PAGE_INFO,tab);
   hide('recordsPanel',!workflow);hide('packagePanel',workflow);hide('pkgQueryPane',tab!=='packages');hide('pkgEditor',tab!=='editor'||!pkgState.draft);
   for(const [name,id] of Object.entries(ADMIN_TABS)){const el=$(id);el.classList.toggle('active',tab===name);if(tab===name)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');}
@@ -1450,9 +1476,10 @@ function setAdminView(tab,scroll=false){
   }else{renderPackageList();renderAdminStats();}
   if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
-function resetAdminFilters(){for(const id of ADMIN_FILTERS)$(id).value='';$('adminFilters').open=false;}
+function resetAdminFilters(){ $('adminYear').value='';$('adminQuarter').value='';for(const id of ADMIN_FILTERS)$(id).value='';$('adminFilters').open=false;}
 async function pkgSwitch(tab){
   if(!pkgCanAct())return;
+  if(tab==='revisions'){await revGo();return;}
   if(tab==='editor'){
     if(!pkgState.loaded){setAdminView('packages',true);await pkgReload(false);if(!pkgState.loaded||!pkgCanAct())return;}
     if(pkgState.draft)setAdminView('editor',true);else pkgSetDraft(pkgNewDraft());
@@ -1477,7 +1504,7 @@ function renderPackageRead(){
 }
 function pkgView(p){pkgViewId=p.id;renderPackageRead();$('pkgReadPanel').scrollIntoView({behavior:'smooth',block:'start'});}
 
-function packageResetUI(){
+function packageResetUI(){ revisionRecords=[];revisionLoaded=false;revisionFilter='all';selectedRevisionStaff='';$('revSearch').value='';
   pkgState={courses:[],packages:[],loaded:false,draft:null,dirty:false,tab:'records',loading:false,archiveView:'active'};
   for(const id of Object.keys(PKG_FORM))$(id).value='';
   for(const id of [...PKG_FILTERS,'pkgSearch','pkgFilterStatus'])$(id).value='';
@@ -1499,7 +1526,8 @@ function pkgCanAct(){return !!adminUser&&!!credentials&&!busy;}
 async function pkgFetchData(session) {
   const data=await rpc('getCoursePackages',session);
   if(!adminUser||credentials!==session)return false;
-  if(!data||data.workflowVersion!==4||data.archiveVersion!==1||!Array.isArray(data.records)||!Array.isArray(data.courses)||!Array.isArray(data.packages)){pkgState.loaded=false;throw new Error('請先更新 Google Apps Script 至新版並部署新版本，再重新載入課程包。');}
+  if(!data||data.workflowVersion!==4||data.archiveVersion!==1||data.revisionVersion!==1||!Array.isArray(data.revisions)||!Array.isArray(data.records)||!Array.isArray(data.courses)||!Array.isArray(data.packages)){pkgState.loaded=false;revisionLoaded=false;revisionRecords=[];throw new Error('請先更新 Google Apps Script 至新版並部署新版本，再重新載入課程包。');}
+  revisionLoaded=data.revisionVersion===1&&Array.isArray(data.revisions);revisionRecords=revisionLoaded?data.revisions:[];
   pkgState.courses=data.courses;pkgState.packages=data.packages;pkgState.loaded=true;
   const drafts=new Map(adminRecords.filter(dirty).map(r=>[r.rowNumber,r]));adminLoaded=true;
   adminRecords=data.records.map(r=>{const old=drafts.get(r.rowNumber);return {...r,originalReceive:r.receiveStatus,originalReview:r.reviewStatus,...(old&&old.version===r.version?{receiveStatus:old.receiveStatus,reviewStatus:old.reviewStatus}:{})};});
@@ -1512,7 +1540,7 @@ async function pkgReload(confirmDiscard=true) {
   if(confirmDiscard)pkgCloseEditor();
   showBusy(true);show('pkgMsg','讀取課程包中…');
   try{const data=await pkgFetchData(credentials);if(data){if(Array.isArray(data.records)&&!adminRecords.some(dirty)){adminLoaded=true;adminRecords=data.records.map(r=>({...r,originalReceive:r.receiveStatus,originalReview:r.reviewStatus}));renderAdmin();}
-    show('pkgMsg','共 '+pkgState.packages.length+' 個課程包；'+pkgState.courses.filter(c=>c.receiveStatus==='已收件'&&!c.archived).length+' 堂可選取；'+pkgState.courses.filter(c=>c.archived).length+' 堂歷史課程。');}}
+    show('pkgMsg','共 '+pkgState.packages.length+' 個課程包；'+pkgState.courses.filter(c=>c.receiveStatus==='已收件'&&!c.archived&&!c.cancelled&&!c.revisionPending).length+' 堂可選取；'+pkgState.courses.filter(c=>c.archived).length+' 堂歷史課程。');}}
   catch(e){if(adminUser){pkgState.loaded=false;renderPackageList();renderAdminStats();show('pkgMsg',errMessage(e),true);}}
   finally{showBusy(false);}
 }
@@ -1552,7 +1580,7 @@ async function pkgCopy(p){
   if(!pkgCanAct()||!(await pkgAllowReplace()))return;
   const draft=pkgNewDraft();draft.name=p.name+'（複製）';draft.society=p.society;draft.type=p.type;
   // 新送審案件以原始課堂資料建立唯讀明細，不繼承舊核定或登錄進度。
-  const sources=new Map(pkgState.courses.filter(c=>c.receiveStatus==='已收件'&&!c.archived).map(c=>[c.courseId,c]));
+  const sources=new Map(pkgState.courses.filter(c=>c.receiveStatus==='已收件'&&!c.archived&&!c.cancelled&&!c.revisionPending).map(c=>[c.courseId,c]));
   draft.details=p.details.filter(d=>sources.has(d.courseId)).map(d=>{
     const c=sources.get(d.courseId);
     return {courseId:c.courseId,courseDate:c.courseDate,startTime:c.startTime,endTime:c.endTime,topic:c.topic,attendance:false,nurseDone:false,specialDone:false,notes:''};
@@ -1563,7 +1591,7 @@ async function pkgCopy(p){
 function pkgSetDraft(draft){
   pkgState.draft=draft;pkgState.dirty=false;pkgState.archiveView='active';show('pkgPickerMsg','');
   for(const [id,k] of Object.entries(PKG_FORM))$(id).value=(k.endsWith('ReviewStatus')&&!PKG_STATUSES.includes(draft[k]))?'':draft[k]||'';
-  for(const id of PKG_FILTERS)$(id).value='';
+  for(const id of PKG_FILTERS)$(id).value='';$('pkgYear').value='';$('pkgQuarter').value='';
   setAdminView('editor',true);hide('pkgPicker',!!draft.id);$('pkgTogglePicker').textContent=draft.id?'展開課程選取':'收合課程選取';
   $('pkgEditorTitle').textContent=draft.id?'編輯課程包':'建立課程包';show('pkgEditMsg','');
   pkgTypeFields();renderPackagePicker();renderPackageDetails();
@@ -1597,11 +1625,11 @@ function pkgFilteredCourses(){
   const memberships=pkgMemberships();
   return pkgState.courses.filter(c=>{
     const n=memberships.get(c.courseId)?.length||0;
-    return (!from||c.courseDate>=from)&&(!to||c.courseDate<=to)&&(!dept||c.submitterDept.toLowerCase().includes(dept))&&(!q||[c.topic,c.speaker,c.submitterName].join(' ').toLowerCase().includes(q))&&(pkgState.archiveView==='history'?c.archived===true:c.receiveStatus==='已收件'&&!c.archived)&&(!packed||(packed==='yes'?n>0:n===0));
+    return (!from||c.courseDate>=from)&&(!to||c.courseDate<=to)&&(!dept||c.submitterDept.toLowerCase().includes(dept))&&(!q||[c.topic,c.speaker,c.submitterName].join(' ').toLowerCase().includes(q))&&(pkgState.archiveView==='history'?c.archived===true:c.receiveStatus==='已收件'&&!c.archived&&!c.cancelled&&!c.revisionPending)&&(!packed||(packed==='yes'?n>0:n===0));
   }).sort((a,b)=>a.courseDate.localeCompare(b.courseDate)||a.startTime.localeCompare(b.startTime));
 }
 function pkgAddCourse(c){
-  const p=pkgState.draft;if(!p||c.archived||c.receiveStatus!=='已收件'||p.details.some(d=>d.courseId===c.courseId)||p.details.length>=500)return;
+  const p=pkgState.draft;if(!p||c.archived||c.cancelled||c.revisionPending||c.receiveStatus!=='已收件'||p.details.some(d=>d.courseId===c.courseId)||p.details.length>=500)return;
   p.details.push({courseId:c.courseId,courseDate:c.courseDate,startTime:c.startTime,endTime:c.endTime,topic:c.topic,attendance:false,nurseDone:false,specialDone:false,notes:''});pkgMarkDirty();
 }
 function pkgOriginalMember(p,cid){
@@ -1637,7 +1665,7 @@ function renderPackagePicker(){
   clearTable('pkgPickerRows');const rows=pkgFilteredCourses(),memberships=pkgMemberships();
   const selected=new Set(p.details.map(d=>d.courseId));
   const historyMode=pkgState.archiveView==='history';
-  const activeCount=pkgState.courses.filter(c=>c.receiveStatus==='已收件'&&!c.archived).length;
+  const activeCount=pkgState.courses.filter(c=>c.receiveStatus==='已收件'&&!c.archived&&!c.cancelled&&!c.revisionPending).length;
   const historyCount=pkgState.courses.filter(c=>c.archived).length;
   $('pkgActiveTab').textContent='可繼續打包（'+activeCount+'）';
   $('pkgHistoryTab').textContent='歷史課程（'+historyCount+'）';
@@ -1777,7 +1805,7 @@ function pkgInit(){
   for(const id of PKG_FILTERS)$(id).addEventListener('input',renderPackagePicker);
   $('pkgActiveTab').addEventListener('click',()=>setPkgArchiveView('active'));
   $('pkgHistoryTab').addEventListener('click',()=>setPkgArchiveView('history'));
-  $('pkgClearFilters').addEventListener('click',()=>{for(const id of PKG_FILTERS)$(id).value='';renderPackagePicker();});
+  $('pkgClearFilters').addEventListener('click',()=>{$('pkgYear').value='';$('pkgQuarter').value='';for(const id of PKG_FILTERS)$(id).value='';renderPackagePicker();});
   $('pkgTogglePicker').addEventListener('click',()=>{const state=!$('pkgPicker').hidden;hide('pkgPicker',state);$('pkgTogglePicker').textContent=state?'展開課程選取':'收合課程選取';});
   $('pkgSelectVisible').addEventListener('click',()=>{if(!pkgCanAct()||!pkgState.draft||pkgState.archiveView==='history')return;const rows=pkgFilteredCourses();for(const c of rows)pkgAddCourse(c);renderPackageDetails();renderPackagePicker();if(pkgState.draft.details.length>=500)show('pkgEditMsg','每包最多 500 堂，超出部分未加入。',true);});
 }
@@ -1790,6 +1818,134 @@ function pkgApplyBusy(){
   renderPackageList();if(pkgState.draft){pkgTypeFields();renderPackagePicker();renderPackageDetails();}
 }
 
+// V11 異動管理：資料只來自正式 API，沒有示範資料。
+let revisionRecords=[],revisionLoaded=false,revisionFilter='all',selectedRevisionStaff='',revisionQueryStaff='',revisionQueryCode='';
+const REV_FIELDS={courseDate:'課程日期',courseTime:'課程時間',topic:'講題',speaker:'授課者'};
+function revText(tag,value,cls){const n=document.createElement(tag);n.textContent=value||'';if(cls)n.className=cls;return n;}
+function revButton(host,label,fn,cls='ghost'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.disabled=busy;b.onclick=fn;host.append(b);return b;}
+function revCount(kind){return revisionRecords.filter(x=>kind==='pending'?['待確認','處理中'].includes(x.status):x.status==='直接生效'&&!x.readAt).length;}
+function revStatus(x){return x.status==='直接生效'?(x.readAt?'直接生效／已讀':'直接生效／未讀'):x.status;}
+function revOpen(title){const dlg=$('revDialog');$('revDialogTitle').textContent=title;$('revDialogBody').replaceChildren();$('revDialogActions').replaceChildren();$('revDialogMsg').textContent='';revButton($('revDialogActions'),'關閉',()=>dlg.close());dlg.showModal();return $('revDialogBody');}
+function revMessage(s){$('revDialogMsg').textContent=s;}
+function revComparison(host,x){
+  const h=document.createElement('table');h.className='rev-comparison';const head=document.createElement('thead'),tr=document.createElement('tr');['欄位','原資料','修訂後'].forEach(v=>tr.append(revText('th',v)));head.append(tr);h.append(head);const body=document.createElement('tbody');
+  for(const k of Object.keys(REV_FIELDS)){const row=document.createElement('tr');cell(row,REV_FIELDS[k]);const old=cell(row,x.before[k]),next=cell(row,x.after[k]);if(x.before[k]!==x.after[k]){old.className='rev-before';next.className='rev-after';}body.append(row);}
+  if(x.after.cancelled){const r=document.createElement('tr');cell(r,'課程狀態');cell(r,'有效');cell(r,'取消').className='rev-before';body.append(r);}
+  h.append(body);host.append(h);
+}
+async function revGo(filter='all'){
+  if(!pkgCanAct())return;
+  if(pkgState.dirty&&!(await pkgAllowReplace()))return;
+  revisionFilter=filter;$('revFilter').value=filter;setAdminView('revisions',true);
+  if(!revisionLoaded){showBusy(true);try{await fetchAdmin();}catch(e){show('revMsg',errMessage(e),true);}finally{showBusy(false);}}
+  renderRevisionPanel();
+}
+function renderRevisionPanel(){
+  const list=$('revRows');list.replaceChildren();
+  if(!revisionLoaded){$('revIssue').disabled=true;emptyRow('revRows',6,'尚未載入 V11 異動紀錄。請確認新版後端已部署後重新載入。');return;}
+  $('revIssue').disabled=busy;
+  const records=new Map(adminRecords.map(r=>[r.courseId,r]));
+  const q=$('revSearch').value.trim().toLowerCase();
+  const rows=revisionRecords.filter(x=>(revisionFilter==='all'||(revisionFilter==='pending'&&['待確認','處理中'].includes(x.status))||(revisionFilter==='unread'&&x.status==='直接生效'&&!x.readAt)||(revisionFilter==='history'&&['直接生效','核准異動','退回'].includes(x.status)))&&(!q||[x.staffId,x.before.topic,x.after.topic,x.reason].join(' ').toLowerCase().includes(q))).slice().reverse();
+  for(const x of rows){const tr=document.createElement('tr'),c=records.get(x.courseId);const title=cell(tr,x.before.topic);appendSub(title,x.before.courseDate+' '+x.before.courseTime);const person=cell(tr,c?.submitterDisplay||x.staffId);appendSub(person,x.createdAt);cell(tr,x.reason);const status=cell(tr,'');appendStatus(status,revStatus(x));cell(tr,x.resolvedAt||'—');const action=cell(tr,'');revButton(action,x.status==='待確認'?'檢視／審核':'查看異動',()=>revAdminDetail(x),'secondary');list.append(tr);}
+  if(!rows.length)emptyRow('revRows',6,'沒有符合條件的異動紀錄。');
+  const select=$('revIssueStaff'),current=select.value||selectedRevisionStaff;
+  const people=new Map();for(const r of adminRecords){if(r.submitterStaffId&&!people.has(r.submitterStaffId))people.set(r.submitterStaffId,r.submitterDisplay);}
+  select.replaceChildren(new Option('選擇填報人',''));
+  for(const [id,name] of people)select.append(new Option(name,id));select.value=people.has(current)?current:'';select.disabled=busy;
+}
+async function revIssue(){
+  const id=$('revIssueStaff').value;if(!id){show('revMsg','請先選擇填報人。',true);return;}
+  if(!await askConfirm('確認為 '+id+' 發放新的專屬修改碼？舊修改碼會失效。請先確認對方身分，再透過院內 Teams 私訊提供。',{title:'發放填報人修改碼'}))return;
+  showBusy(true);
+  try{
+    const result=await rpc('issueRevisionCode',credentials,id);
+    const message='【課程異動修改碼】人事號：'+id+'\n專屬修改碼：'+result.code+'\n請在提報進度查詢輸入人事號及修改碼，勿轉傳他人。';
+    show('revMsg','修改碼已發放（只顯示本次，請妥善交付本人）。');
+    await askConfirm('請複製下列專屬修改碼並私訊本人。此操作不會自動發送 Teams。',{title:'填報人專屬修改碼',confirmLabel:'關閉',copyText:message});
+  }catch(e){show('revMsg',errMessage(e),true);}finally{showBusy(false);}
+}
+function revAdminDetail(x){
+  const host=revOpen('課程異動明細');host.append(revText('p',x.createdAt+' ｜ '+revStatus(x),'muted'));host.append(revText('p','填報人：'+x.staffId+'　原因：'+x.reason,'rev-callout'));revComparison(host,x);
+  if(x.reply)host.append(revText('p','承辦人回覆：'+x.reply,'rev-callout'));
+  if(x.status==='處理中')host.append(revText('p','此筆曾中斷處理，請核對試算表原始資料及異動紀錄，確認前保持鎖定。','rev-error'));
+  if(x.status==='待確認'){
+    const label=revText('label','審核回覆（退回時必填）');const note=document.createElement('textarea');note.id='revReply';note.rows=3;note.maxLength=1000;label.append(note);host.append(label);
+    revButton($('revDialogActions'),'退回異動',()=>revResolve(x,false,note.value),'pkg-danger');
+    revButton($('revDialogActions'),'核准異動',()=>revResolve(x,true,note.value),'primary');
+  }else if(x.status==='直接生效'&&!x.readAt)revButton($('revDialogActions'),'標記已讀',()=>revMark(x),'primary');
+}
+async function revAction(fn){
+  if(busy)return;
+  const dlg=$('revDialog');const buttons=[...dlg.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);showBusy(true);
+  try{await fn();dlg.close();try{await fetchAdmin();show('revMsg','異動紀錄已更新。');}catch(e){show('revMsg','已儲存，但重新載入失敗；請重新載入確認。',true);}}
+  catch(e){revMessage(errMessage(e));}
+  finally{showBusy(false);buttons.forEach(b=>b.disabled=false);}
+}
+async function revResolve(x,approve,reply){
+  if(!approve&&!reply.trim()){revMessage('請填寫退回原因。');return;}
+  let late=false;
+  if(approve&&!x.after.cancelled&&x.before.courseDate!==x.after.courseDate){
+    try{const p=await rpc('getDeadlineConfig');const a=assessDeadline_(x.after.courseDate,p);if(['calendar','blocked'].includes(a.status)){revMessage(a.message);return;}if(a.status==='late'){if(!await askConfirm(a.message,{title:'異動時效確認'}))return;late=true;}}
+    catch(e){revMessage(errMessage(e));return;}
+  }
+  if(!await askConfirm(approve?'核准後原始課程資料將更新，並保留前後紀錄。':'確定退回此異動？原始課程維持不變。',{title:'異動審核確認'}))return;
+  await revAction(()=>rpc('resolveCourseRevision',credentials,x.id,approve,reply,late));
+}
+async function revMark(x){await revAction(()=>rpc('markCourseRevisionRead',credentials,x.id));}
+function revStaffHistory(r){
+  const host=revOpen('課程修訂歷程');host.append(revText('h3',r.topic));const histories=(r.history||[]).slice().reverse();
+  if(!histories.length)host.append(revText('p','尚無異動紀錄。','muted'));
+  for(const x of histories){let section=document.createElement('section');section.className='rev-history';section.append(revText('p',x.createdAt+' ｜ '+x.status,'muted'),revText('h3',x.reason));revComparison(section,x);if(x.reply)section.append(revText('p','承辦人回覆：'+x.reply,'rev-callout'));host.append(section);}
+}
+function revAdminCourseHistory(r){
+  const rows=revisionRecords.filter(x=>x.courseId===r.courseId).slice().reverse(),host=revOpen('課程修訂歷程');host.append(revText('h3',r.topic));
+  if(!rows.length)host.append(revText('p','尚無異動紀錄。','muted'));
+  for(const x of rows){let section=document.createElement('section');section.className='rev-history';section.append(revText('p',x.createdAt+' ｜ '+revStatus(x),'muted'),revText('h3',x.reason));revComparison(section,x);if(x.reply)section.append(revText('p','承辦人回覆：'+x.reply,'rev-callout'));revButton(section,x.status==='待確認'?'前往審核':'查看明細',()=>{$('revDialog').close();revAdminDetail(x);});host.append(section);}
+}
+function revStaffEdit(r){
+  if(r.revisionLocked||r.revisionPending||!revisionQueryCode||revisionQueryStaff!==$('queryStaffId').value.trim())return;
+  const host=revOpen(r.receiveStatus==='已收件'?'申請課程異動':'編輯課程');
+  host.append(revText('p',r.receiveStatus==='已收件'?'已收件課程須由管理者確認，核准前原資料不變。':'未收件課程修改後直接生效，保留每次修訂紀錄。','rev-callout'));
+  const form=document.createElement('div');form.className='rev-form';const inputs={};
+  for(const [k,label] of Object.entries(REV_FIELDS)){const l=revText('label',label),i=document.createElement('input');i.type=k==='courseDate'?'date':'text';i.value=r[k];i.maxLength=k==='topic'?300:k==='speaker'?150:80;inputs[k]=i;l.append(i);form.append(l);}
+  const reason=revText('label','異動原因（必填）');reason.className='rev-wide';const text=document.createElement('textarea');text.rows=3;text.maxLength=1000;reason.append(text);form.append(reason);
+  const cancel=revText('label','取消課程（保留原始及修訂紀錄）');cancel.className='rev-wide rev-cancel';const check=document.createElement('input');check.type='checkbox';cancel.prepend(check);check.onchange=()=>Object.values(inputs).forEach(i=>i.disabled=check.checked);form.append(cancel);host.append(form);
+  revButton($('revDialogActions'),r.receiveStatus==='已收件'?'送出異動申請':'儲存修訂',()=>revStaffSave(r,inputs,text,check),'primary');
+}
+async function revStaffSave(r,inputs,text,check){
+  if(busy)return;const p={courseId:r.courseId,version:r.version,reason:text.value.trim(),cancelled:check.checked,lateConfirmed:false};
+  for(const [k,i] of Object.entries(inputs))p[k]=i.value.trim();
+  if(!p.reason||(!p.cancelled&&Object.keys(REV_FIELDS).some(k=>!p[k]))){revMessage('請填寫異動原因及完整課程資料。');return;}
+  if(!p.cancelled&&p.courseDate!==r.courseDate){
+    try{const policy=await rpc('getDeadlineConfig');const a=assessDeadline_(p.courseDate,policy);if(['blocked','calendar'].includes(a.status)){revMessage(a.message);return;}if(a.status==='late'){if(!await askConfirm(a.message,{title:'日期異動時效確認'}))return;p.lateConfirmed=true;}}
+    catch(e){revMessage(errMessage(e));return;}
+  }
+  if(!await askConfirm(p.cancelled?'確定提出取消課程？原紀錄將保留。':'確定送出修訂？系統保留前後資料。',{title:'課程異動確認'}))return;
+  const buttons=[...$('revDialog').querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);showBusy(true);
+  try{
+    const result=await rpc('submitCourseRevision',revisionQueryStaff,revisionQueryCode,p);
+    $('revDialog').close();await refreshOwn();show('queryMsg',result.status==='直接生效'?'修訂已生效，異動歷程已保留。':'異動申請已送出，待管理者確認後生效。');
+  }catch(e){revMessage(errMessage(e));}finally{showBusy(false);buttons.forEach(b=>b.disabled=false);}
+}
+function revQuarter(yearEl,quarterEl,from,to,render){
+  let y=yearEl.value;const q=Number(quarterEl.value);if(!/^\d{4}$/.test(y)&&q){const now=deadlinePolicy?.today||new Date().toISOString().slice(0,10);const upcoming=adminRecords.map(r=>r.courseDate).filter(d=>d>=now).sort()[0];y=(upcoming||now).slice(0,4);yearEl.value=y;}if(!/^\d{4}$/.test(y)){from.value='';to.value='';render();return;}
+  const m=q?(q-1)*3+1:1,last=q?q*3:12;from.value=y+'-'+String(m).padStart(2,'0')+'-01';
+  const d=new Date(Number(y),last,0).getDate();to.value=y+'-'+String(last).padStart(2,'0')+'-'+String(d).padStart(2,'0');render();
+}
+function revInit(){
+  $('revFilter').onchange=()=>{revisionFilter=$('revFilter').value;renderRevisionPanel();};$('revSearch').oninput=renderRevisionPanel;
+  $('revRefresh').onclick=async()=>{await reloadAdmin();renderRevisionPanel();};$('revIssue').onclick=revIssue;
+  $('revIssueStaff').onchange=()=>selectedRevisionStaff=$('revIssueStaff').value;
+  for(const [a,b,f,t,r] of [['adminYear','adminQuarter','adminFrom','adminTo',renderAdmin],['pkgYear','pkgQuarter','pkgFrom','pkgTo',renderPackagePicker]]){
+    const year=$(a),q=$(b);const current=Number(new Date().getFullYear());for(let y=current-3;y<=current+5;y++)year.append(new Option(y,y));
+    year.onchange=q.onchange=()=>revQuarter(year,q,$(f),$(t),r);
+  }
+}
+
+revInit();
+$('revKpiPending').onclick=()=>revGo('pending');$('revKpiUnread').onclick=()=>revGo('unread');
+$('queryEditCode').addEventListener('input',()=>{revisionQueryCode='';revisionQueryStaff='';clearTable('submitTable');});
 pkgInit();
 $('staffId').addEventListener('input',updateStaffInput);
 $('staffId').addEventListener('compositionend',updateStaffInput);
