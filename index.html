@@ -175,6 +175,10 @@
     .code-review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}.code-review-card{background:#edf7f6;border:1px solid #c9e5e2;border-radius:13px;padding:15px}.code-review-card.special{background:#f0f5fa;border-color:#d2e2ef}.code-review-card h3{color:#276d73;font-size:16px;margin:0 0 12px}.code-review-card.special h3{color:#416d91}.code-review-card label+label{margin-top:11px}.review-summary{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}.review-summary .table-status{font-size:13px}
     @media(max-width:1100px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:static}.admin-identity{padding:8px}.stat-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.stat-card strong{font-size:27px}}
     @media(max-width:700px){body{padding:0}.wrap{border-radius:0}.top{padding:16px}.admin-layout{gap:12px}#appPanel{padding:12px}.workspace-head{padding:15px}.workspace-head h2{font-size:21px}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card:first-child{grid-column:1/-1;min-height:78px}.admin-nav button{min-width:118px}.stat-card strong{font-size:26px}}
+    .privacy-notice{display:flex;gap:13px;align-items:flex-start;padding:15px 17px;margin:0 0 20px;border:1px solid #c9e1dc;border-left:4px solid #297f7c;border-radius:12px;background:#edf7f5;color:#284d50}
+    .privacy-notice-icon{flex:0 0 27px;width:27px;height:27px;margin-top:1px;color:#267972}
+    .privacy-notice strong{display:block;font-size:15px;color:#175b5b;margin-bottom:5px}
+    .privacy-notice p{margin:0;font-size:14px;line-height:1.8}
     /* V13 異動工作台 */
     .rev-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}.rev-kpi{border:1px solid #e3dbef;border-left:4px solid #8b78ae;background:#faf8fd;text-align:left;box-shadow:0 6px 16px #203c4a09;padding:15px 18px;border-radius:13px;color:#62548f;display:flex;justify-content:space-between;align-items:center;gap:10px}.rev-kpi.unread{border-color:#ead5b3;border-left-color:#d1a154;background:#fffbf3;color:#946c30}.rev-kpi b{font-size:29px}.rev-kpi span{display:block;font-weight:700}.rev-kpi small{display:block;color:#77868b;font-weight:400;font-size:12px;margin-top:5px}
     .rev-callout{background:#edf6f5;border:1px solid #d3e8e5;border-radius:10px;padding:12px;line-height:1.7;margin:12px 0;color:#316a6b}.rev-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.rev-form label{display:grid;gap:6px}.rev-wide{grid-column:1/-1}.rev-cancel{display:flex!important;align-items:center;gap:8px}.rev-cancel input{min-height:0;width:18px}.rev-form textarea,#revReply{width:100%;padding:10px;border:1px solid #cddce0;border-radius:9px;resize:vertical;font:inherit}.rev-comparison{border:1px solid #dce7ea;border-radius:10px;overflow:hidden;width:100%;table-layout:fixed}.rev-comparison th:first-child{width:23%}.rev-comparison td{overflow-wrap:anywhere}.rev-before{color:#ae514a;background:#fdf0ef;text-decoration:line-through}.rev-after{color:#19766a;background:#e7f5ef;font-weight:700}.rev-history{border-left:3px solid #86b8b0;padding:13px;margin:14px 0;background:#f7fbfb;border-radius:9px}.rev-error{color:#a23d3a;font-weight:650}.rev-dialog{width:min(760px,calc(100vw - 24px))}.rev-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rev-toolbar input,.rev-toolbar select{max-width:280px}.rev-toolbar label{display:flex;align-items:center;gap:8px}.quarter-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.quarter-tools select{width:auto;min-width:110px}.quarter-tools label{display:flex;align-items:center;gap:6px}.rev-dialog h3{font-size:16px}.rev-dialog .confirm-dialog-actions{position:sticky;bottom:0;background:white}.revision-flag{display:inline-block;margin-top:5px;color:#77649d;background:#f0eafa;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:bold}.table-status.rev-cancelled{color:#a24440;background:#fce8e5}
@@ -198,6 +202,13 @@
     <section id="panelSubmit">
       <section id="submitWork" class="public-pane">
       <form id="submitForm">
+        <aside class="privacy-notice" aria-labelledby="privacyNoticeTitle">
+          <svg class="privacy-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6l8-4z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+          <div>
+            <strong id="privacyNoticeTitle">講師資料表回傳說明｜個人資料保護</strong>
+            <p>因講師資料表涉及個人資料，為維護講師隱私及資料安全，本系統僅受理課程基本資料。完成線上提報後，請於收到承辦人 Teams 收件通知後 <b>5 日內</b>，透過院內 Teams 私人聊天室回傳講師資料表。採分流方式辦理，兼顧課程進度管理與個資保護，感謝您的理解與配合。</p>
+          </div>
+        </aside>
         <h2>填報資料</h2>
         <div class="row">
           <label><span>人事號 <b class="required-mark">必填</b></span><input id="staffId" class="staff-input" type="text" required maxlength="40" pattern="[A-Z0-9]+" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
@@ -443,7 +454,7 @@ function updateQueryStaffInput(event) {
 const PUBLIC_API = 'course-github-v2';
 const COURSE_RELEASE = 'V13';
 // 使用既有部署「編輯」並建立新版本可保留此網址；若改用新部署，僅更新下一行。
-const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbw9wPnJxRdqJz3irorLtswbLzfRisay5HnMtPhRpDyLmEhohT6L-ihMKE-_6eW73Wg3/exec';
+const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbybMMst6pRe5aY1e-uSaV9qMaTVlRcw1HonrZ5FYFM6pWX30NqwUksKOHAUxJg_Ey_g/exec';
 function isNativeGas() {
   return !!(window.google && window.google.script && window.google.script.run);
 }
