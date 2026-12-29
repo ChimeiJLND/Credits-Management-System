@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>繼續教育積分課程申請</title>
   <meta name="referrer" content="no-referrer">
-  <!-- V16：Google Apps Script / GitHub Pages 共用版本，不需要外部 config.js。 -->
+  <!-- V17：Google Apps Script / GitHub Pages 共用版本，不需要外部 config.js。 -->
   <style>
     :root {font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;color:#1f2937;background:#f4f7f9;font-size:15px}
     *{box-sizing:border-box}
@@ -187,7 +187,7 @@
     .trauma-file{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 12px;background:white;border:1px solid #d5e5e1;border-radius:8px}.trauma-file span{overflow-wrap:anywhere;min-width:0}.trauma-file small{display:block;color:#657d80}
     .course-category{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700;color:#1d6767;background:#e2f1ef}.course-category.trauma{color:#9c5b2b;background:#fff0de}.course-category.legacy{background:#edf0f2;color:#687881}
     .trauma-downloads{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.trauma-downloads button{font-size:12px;padding:5px 8px;white-space:normal;overflow-wrap:anywhere;text-align:left}
-    /* V16 異動工作台 */
+    /* V17 異動工作台 */
     .rev-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}.rev-kpi{border:1px solid #e3dbef;border-left:4px solid #8b78ae;background:#faf8fd;text-align:left;box-shadow:0 6px 16px #203c4a09;padding:15px 18px;border-radius:13px;color:#62548f;display:flex;justify-content:space-between;align-items:center;gap:10px}.rev-kpi.unread{border-color:#ead5b3;border-left-color:#d1a154;background:#fffbf3;color:#946c30}.rev-kpi b{font-size:29px}.rev-kpi span{display:block;font-weight:700}.rev-kpi small{display:block;color:#77868b;font-weight:400;font-size:12px;margin-top:5px}
     .rev-callout{background:#edf6f5;border:1px solid #d3e8e5;border-radius:10px;padding:12px;line-height:1.7;margin:12px 0;color:#316a6b}.rev-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.rev-form label{display:grid;gap:6px}.rev-wide{grid-column:1/-1}.rev-cancel{display:flex!important;align-items:center;gap:8px}.rev-cancel input{min-height:0;width:18px}.rev-form textarea,#revReply{width:100%;padding:10px;border:1px solid #cddce0;border-radius:9px;resize:vertical;font:inherit}.rev-comparison{border:1px solid #dce7ea;border-radius:10px;overflow:hidden;width:100%;table-layout:fixed}.rev-comparison th:first-child{width:23%}.rev-comparison td{overflow-wrap:anywhere}.rev-before{color:#ae514a;background:#fdf0ef;text-decoration:line-through}.rev-after{color:#19766a;background:#e7f5ef;font-weight:700}.rev-history{border-left:3px solid #86b8b0;padding:13px;margin:14px 0;background:#f7fbfb;border-radius:9px}.rev-error{color:#a23d3a;font-weight:650}.rev-dialog{width:min(760px,calc(100vw - 24px))}.rev-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rev-toolbar input,.rev-toolbar select{max-width:280px}.rev-toolbar label{display:flex;align-items:center;gap:8px}.quarter-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.quarter-tools select{width:auto;min-width:110px}.quarter-tools label{display:flex;align-items:center;gap:6px}.rev-dialog h3{font-size:16px}.rev-dialog .confirm-dialog-actions{position:sticky;bottom:0;background:white}.revision-flag{display:inline-block;margin-top:5px;color:#77649d;background:#f0eafa;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:bold}.table-status.rev-cancelled{color:#a24440;background:#fce8e5}
     .rev-query-actions{min-width:145px}.rev-query-actions button{display:block;width:100%;margin:3px 0 6px;font-size:13px;white-space:nowrap}.rev-request{background:#fff4dc;border:1px solid #d7b36f;color:#885917;font-weight:700}.rev-request:hover{background:#ffedc4}
@@ -204,7 +204,7 @@
       <button id="tabAdmin" type="button">管理者頁面</button>
     </nav>
   </header>
-  <p class="muted fallback-note" style="text-align:right"><span id="deploymentState" role="status" aria-live="polite">V16｜正在確認後端…</span> <a id="fallbackLink" target="_blank" rel="noopener noreferrer" hidden>開啟 Google 版填報頁</a></p>
+  <p class="muted fallback-note" style="text-align:right"><span id="deploymentState" role="status" aria-live="polite">V17｜正在確認後端…</span> <a id="fallbackLink" target="_blank" rel="noopener noreferrer" hidden>開啟 Google 版填報頁</a></p>
 
   <div id="appPanel">
     <section id="panelSubmit">
@@ -255,8 +255,8 @@
             <div><strong>講師資料表繳交提醒</strong><p>待承辦人確認收件後，將透過 Teams 通知提交講師資料表。為維護個人資料安全，請依通知回傳，無須於本系統上傳。</p></div>
           </div>
           <div id="traumaPanel" class="trauma-panel" hidden>
-            <h3>外傷護理繼續教育申請表（選填）</h3>
-            <p class="trauma-template-note">請先下載指定範本，填寫完畢後以原 .xlsx 格式上傳；不支援 PDF、Word 或其他格式。</p>
+            <h3>外傷護理繼續教育申請表 <b class="required-mark">必填</b></h3>
+            <p class="trauma-template-note">外傷課程必須至少上傳一份申請表才可送出。請先下載指定範本，填寫後以原 .xlsx 格式上傳；不支援 PDF、Word 或其他格式。</p>
             <div class="actions"><button id="downloadTraumaTemplate" class="secondary" type="button">↓ 下載外傷護理繼續教育申請表（114年版）</button></div>
             <p class="muted">單檔 5 MB，合計 10 MB，最多 10 份。按「送出填報」才正式上傳；附件僅供管理者下載。請勿上傳講師資料表或其他不必要的個人資料。</p>
             <div class="actions"><button id="traumaChoose" type="button" class="secondary" disabled>選擇外傷申請表</button><input id="traumaFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden disabled></div>
@@ -482,9 +482,9 @@ function updateQueryStaffInput(event) {
 }
 
 const PUBLIC_API = 'course-github-v2';
-const COURSE_RELEASE = 'V16';
+const COURSE_RELEASE = 'V17';
 // 使用既有部署「編輯」並建立新版本可保留此網址；若改用新部署，僅更新下一行。
-const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbzQ7ywL6ItHitj34xBY7d13Zr3lBoCOPfXvITz0dbhXxwAVJQPIecNzjejDGz9RDVrf/exec';
+const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbzbJ99KT8xJRJgeytGrQlb3TKSEuJJg847PmeXXFHxHDtWYTD1NwuZ_jmnMJw0H2mpw/exec';
 function isNativeGas() {
   return !!(window.google && window.google.script && window.google.script.run);
 }
@@ -979,7 +979,7 @@ function updateDeadlineRows() {
 async function loadDeadlinePolicy() {
   try {
     const policy=await rpc('getDeadlineConfig');
-    if(!policy || policy.release!==COURSE_RELEASE || policy.revisionRequireCode!==false || policy.traumaFeatureVersion!==2 || policy.traumaUploadExt!=="xlsx" || policy.traumaMaxFileBytes!==TRAUMA_MAX_FILE_BYTES || policy.traumaMaxTotalBytes!==TRAUMA_MAX_TOTAL_BYTES || policy.traumaMaxFiles!==TRAUMA_MAX_FILES || policy.deadlinePolicyVersion!==3 || policy.normalDays!==60 || policy.contactDays!==45 || policy.blockAtOrBelow!==45 || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('後端版本尚未更新至 V16；請管理者重新部署 V16，暫停送出填報。');
+    if(!policy || policy.release!==COURSE_RELEASE || policy.revisionRequireCode!==false || policy.traumaFeatureVersion!==3 || policy.traumaRequired!==true || policy.traumaUploadExt!=="xlsx" || policy.traumaMaxFileBytes!==TRAUMA_MAX_FILE_BYTES || policy.traumaMaxTotalBytes!==TRAUMA_MAX_TOTAL_BYTES || policy.traumaMaxFiles!==TRAUMA_MAX_FILES || policy.deadlinePolicyVersion!==3 || policy.normalDays!==60 || policy.contactDays!==45 || policy.blockAtOrBelow!==45 || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('後端版本尚未更新至 V17；請管理者重新部署 V17，暫停送出填報。');
     deadlinePolicy=policy;deadlineLoadError='';
     $('deploymentState').textContent=COURSE_RELEASE+'｜'+(isNativeGas()?'Google 版':'GitHub 版')+'｜後端連線正常';
     $('deploymentState').style.color='#047857';
@@ -1031,8 +1031,12 @@ function refreshTraumaUI(){
   $('traumaChoose').disabled=busy||!eligible.ok;
   $('traumaFile').disabled=busy||!eligible.ok;
   const total=traumaSelection.reduce((n,f)=>n+f.size,0);
-  $('traumaState').textContent=eligible.text+' 已選 '+traumaSelection.length+' 份（'+(total/1024/1024).toFixed(2)+' MB）。';
-  $('traumaState').classList.toggle('blocked',!eligible.ok);
+  const needsAttachment=trauma&&!traumaSelection.length;
+  $('traumaState').textContent=(needsAttachment?'必填：請至少選取一份外傷申請表，否則無法送出填報。':'')+(eligible.ok&&needsAttachment?'':eligible.text)+' 已選 '+traumaSelection.length+' 份（'+(total/1024/1024).toFixed(2)+' MB）。';
+  $('traumaState').classList.toggle('blocked',!eligible.ok||needsAttachment);
+  // 集中套用送出鎖定：選取、移除最後一份、切換分類、異動日期及 busy 狀態皆會重算。
+  $('submitBtn').disabled=busy||deadlineBlocking||!COURSE_CATEGORIES.includes($('courseCategory').value)||(trauma&&(!eligible.ok||needsAttachment));
+  if(!deadlineBlocking)$('submitBtn').textContent=needsAttachment?'請先上傳外傷申請表':trauma&&!eligible.ok?'請先完成課程日期':'送出填報';
   const list=$('traumaFiles');list.replaceChildren();
   traumaSelection.forEach(f=>{
     const item=document.createElement('div');item.className='trauma-file';
@@ -1073,7 +1077,10 @@ function traumaBase64(file){
   });
 }
 async function traumaPayload(){
-  if(!traumaSelection.length)return [];
+  if(!traumaSelection.length){
+    if($('courseCategory').value==='外傷')throw new Error('外傷課程必須上傳外傷護理繼續教育申請表（.xlsx），未附申請表不得送出填報。');
+    return [];
+  }
   if(!traumaEligibility().ok)throw new Error('課程分類或時效不符，附件未上傳。');
   const result=[];for(const f of traumaSelection)result.push({name:f.name,base64:await traumaBase64(f)});
   return result;
@@ -1207,6 +1214,7 @@ async function logout() {
 async function submitCourse(event) {
   event.preventDefault();
   if (busy) return;
+  if($('courseCategory').value==='外傷'&&!traumaSelection.length){show('submitMsg','外傷課程必須上傳外傷護理繼續教育申請表（.xlsx）。',true);refreshTraumaUI();return;}
   showBusy(true); show('submitMsg', '儲存中…');
   try {
     const rows = [...$('courses').children].map(item => {
@@ -1258,14 +1266,14 @@ async function refreshOwn() {
   const id=normalizeStaffInput($('queryStaffId').value);
   try{
     if(!id)throw new Error('請輸入完整人事號。');
-    // V16 僅使用人事號異動 API；舊版後端不得默默退回唯讀。
+    // V17 僅使用人事號異動 API；舊版後端不得默默退回唯讀。
     if(!deadlinePolicy||deadlinePolicy.release!==COURSE_RELEASE||deadlinePolicy.revisionRequireCode!==false){
       const p=await loadDeadlinePolicy();
-      if(!p)throw new Error('後端尚未部署 V16，請管理者更新程式碼與 Index.html，重新部署後再查詢。');
+      if(!p)throw new Error('後端尚未部署 V17，請管理者更新程式碼與 Index.html，重新部署後再查詢。');
     }
     const records=await rpc('getStaffRevisionRecords',id);
     if(id!==normalizeStaffInput($('queryStaffId').value))return false;
-    if(!Array.isArray(records)||records.some(r=>!r.courseId||!r.version||!Array.isArray(r.history)))throw new Error('異動資料版本不符，請確認 V16 後端已部署。');
+    if(!Array.isArray(records)||records.some(r=>!r.courseId||!r.version||!Array.isArray(r.history)))throw new Error('異動資料版本不符，請確認 V17 後端已部署。');
     revisionQueryStaff=id;
     records.forEach(r=>{
       const tr=document.createElement('tr');[r.uploadTime,r.courseDate,r.topic,r.speaker,r.courseTime].forEach(v=>cell(tr,v));
@@ -1988,7 +1996,7 @@ function pkgApplyBusy(){
   renderPackageList();if(pkgState.draft){pkgTypeFields();renderPackagePicker();renderPackageDetails();}
 }
 
-// V16 異動管理：資料只來自正式 API，沒有示範資料。
+// V17 異動管理：資料只來自正式 API，沒有示範資料。
 let revisionRecords=[],revisionLoaded=false,revisionFilter='all',revisionQueryStaff='';
 const REV_FIELDS={courseDate:'課程日期',courseTime:'課程時間',topic:'講題',speaker:'授課者'};
 function revText(tag,value,cls){const n=document.createElement(tag);n.textContent=value||'';if(cls)n.className=cls;return n;}
@@ -2017,7 +2025,7 @@ async function revGo(filter='all'){
 }
 function renderRevisionPanel(){
   const list=$('revRows');list.replaceChildren();
-  if(!revisionLoaded){emptyRow('revRows',6,'尚未載入 V16 異動紀錄。請確認新版後端已部署後重新載入。');return;}
+  if(!revisionLoaded){emptyRow('revRows',6,'尚未載入 V17 異動紀錄。請確認新版後端已部署後重新載入。');return;}
   const records=new Map(adminRecords.map(r=>[r.courseId,r]));
   const q=$('revSearch').value.trim().toLowerCase();
   const rows=revisionRecords.filter(x=>(revisionFilter==='all'||(revisionFilter==='pending'&&['待確認','處理中'].includes(x.status))||(revisionFilter==='unread'&&x.status==='直接生效'&&!x.readAt)||(revisionFilter==='history'&&['直接生效','核准異動','退回'].includes(x.status)))&&(!q||[x.staffId,x.before.topic,x.after.topic,x.reason].join(' ').toLowerCase().includes(q))).slice().reverse();
