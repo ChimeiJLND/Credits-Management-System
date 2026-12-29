@@ -241,6 +241,19 @@
     #panelAdmin .inline-review-queue>summary{cursor:pointer;color:#234f59;font-size:15px;font-weight:700;list-style-position:inside}
     #panelAdmin .inline-review-body{padding-top:14px}
     #panelAdmin .inline-review-queue:not([open]){padding:14px 18px}
+    /* 課程異動進度：與收件及送審狀態獨立。 */
+    .revision-progress{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:8px}
+    .revision-progress .revision-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:750;line-height:1.4;border:1px solid;border-radius:20px;padding:6px 10px;width:auto;min-height:0;white-space:normal;text-align:left;box-shadow:none;cursor:pointer}
+    .revision-progress .revision-chip::after{content:"›";font-size:15px;line-height:1}
+    .revision-progress .revision-chip.returned{background:#fcebea;color:#a13d3d;border-color:#edbbbb}
+    .revision-progress .revision-chip.completed{background:#e3f5eb;color:#187151;border-color:#b5dfcd}
+    .revision-progress .revision-chip.pending{background:#fff3d9;color:#8a5d24;border-color:#ecd6ab}
+    .revision-progress .revision-chip:hover{filter:brightness(.97)}
+    .revision-progress .revision-chip:focus-visible{outline:2px solid #267d80;outline-offset:2px}
+    .revision-progress .revision-chip:disabled{cursor:default}
+    .revision-result-note{padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+    .revision-result-note.returned{background:#fcebea;border:1px solid #edbbbb;color:#933c3c}
+    .revision-result-note.completed{background:#e3f5eb;border:1px solid #b5dfcd;color:#187151}
   </style>
 </head>
 <body>
@@ -540,7 +553,7 @@ function updateQueryStaffInput(event) {
 const PUBLIC_API = 'course-github-v2';
 const COURSE_RELEASE = 'V17';
 // 使用既有部署「編輯」並建立新版本可保留此網址；若改用新部署，僅更新下一行。
-const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbw39xcqMJcsp0todqo_JA5Il8pv1P-mSwBbnQHzDXg_BDvrN0cFBsscpBJMvyxmlUyF/exec';
+const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbwj5FlcfuEY55zmnwG6QXvBVEysloiBOLVZle3H3rdN1tGUdlQ46qcw_O4DVhhX0NTK/exec';
 function isNativeGas() {
   return !!(window.google && window.google.script && window.google.script.run);
 }
@@ -1335,7 +1348,7 @@ async function refreshOwn() {
       const tr=document.createElement('tr');[r.uploadTime,r.courseDate,r.topic,r.speaker,r.courseTime].forEach(v=>cell(tr,v));
       appendCategory(tr.children[2],r.courseCategory);
       if(r.courseCategory==='外傷')appendSub(tr.children[2],r.traumaAttachmentCount?'外傷申請表：已上傳 '+r.traumaAttachmentCount+' 份':'外傷申請表：未上傳');
-      deadlineAuditCell(tr,r);appendStatus(cell(tr,''),r.cancelled?'已取消':r.progressStatus||courseProgress(r));renderReviewItems(cell(tr,''),r.reviewItems||[],true,r.legacyReviewStatus);
+      deadlineAuditCell(tr,r);const progress=cell(tr,'');appendStatus(progress,r.cancelled?'已取消':r.progressStatus||courseProgress(r));appendRevisionProgress(progress,r,r.history,false,id);renderReviewItems(cell(tr,''),r.reviewItems||[],true,r.legacyReviewStatus);
       const act=cell(tr,'');act.classList.add('rev-query-actions');
       if(r.revisionPending)act.append(revText('span','異動待確認','revision-flag'));
       else if(r.cancelled||r.revisionLocked||['送審中','送審通過'].includes(r.progressStatus))appendSub(act,r.cancelled?'課程已取消':'已打包／送審，請洽承辦人');
@@ -1485,14 +1498,14 @@ function renderAdmin() {
     const tr = document.createElement('tr');
     recordDateCell(tr,record);recordTopicCell(tr,record);cell(tr,record.submitterDisplay);
     if(view==='records'){
-      deadlineAuditCell(tr,record);appendStatus(tr.lastElementChild,courseProgress(record));
+      deadlineAuditCell(tr,record);appendStatus(tr.lastElementChild,courseProgress(record));appendRevisionProgress(tr.lastElementChild,record,revisionRecords,true);
       if(record.cancelled){recordStatusCell(tr,record.originalReceive,record.receiveBy,record.receiveAt);}
       else{makeSelect(tr,record,'receiveStatus',['未收件','已收件']);}
     }else if(view==='receipt'){
-      deadlineAuditCell(tr,record);makeSelect(tr,record,'receiveStatus',['未收件','已收件']);
+      deadlineAuditCell(tr,record);appendRevisionProgress(tr.lastElementChild,record,revisionRecords,true);makeSelect(tr,record,'receiveStatus',['未收件','已收件']);
     }else{
       recordStatusCell(tr,record.originalReceive,record.receiveBy,record.receiveAt);
-      recordProgressCell(tr,record);recordPackagesCell(tr,record,memberships);
+      const progress=recordProgressCell(tr,record);appendRevisionProgress(progress,record,revisionRecords,true);recordPackagesCell(tr,record,memberships);
     }
     const teamsView=view==='records'?'receipt':view;
     const td = cell(tr, '');td.className='inline-teams-cell';
@@ -2124,6 +2137,63 @@ function pkgApplyBusy(){
 // V17 異動管理：資料只來自正式 API，沒有示範資料。
 let revisionRecords=[],revisionLoaded=false,revisionFilter='all',revisionQueryStaff='';
 const REV_FIELDS={courseDate:'課程日期',courseTime:'課程時間',topic:'講題',speaker:'授課者'};
+// 只讀取既有異動 API：填報人使用 own history，管理者依 courseId 對應完整紀錄。
+// 紀錄依試算表新增順序排列；新申請會取代舊標籤，舊結果仍保留在歷程。
+function latestRevisionFor(r,rows,adminView){
+  const matches=Array.isArray(rows)?rows.filter(x=>x&&(!adminView||x.courseId===r.courseId)):[];
+  if(r.revisionPending){
+    const pending=matches.filter(x=>['待確認','處理中'].includes(x.status));
+    if(pending.length)return pending[pending.length-1];
+    return {status:'待確認',unavailable:true};
+  }
+  return matches.length?matches[matches.length-1]:null;
+}
+function revisionProgressLabel(x){
+  if(!x)return null;
+  if(x.status==='退回')return {label:'修訂課程退回',tone:'returned'};
+  if(['核准異動','直接生效'].includes(x.status))return {label:'修訂課程已完成',tone:'completed'};
+  if(x.status==='待確認')return {label:'課程異動待處理',tone:'pending'};
+  if(x.status==='處理中')return {label:'課程異動處理中',tone:'pending'};
+  return null;
+}
+function appendRevisionProgress(host,r,rows,adminView,staff=''){
+  const x=latestRevisionFor(r,rows,adminView),state=revisionProgressLabel(x);
+  if(!state)return;
+  const wrap=document.createElement('div');wrap.className='revision-progress';
+  if(x.unavailable){
+    wrap.append(revText('span',state.label,'revision-flag'));
+    host.append(wrap);return;
+  }
+  const btn=revButton(wrap,state.label,()=>{
+    if(busy)return;
+    if(adminView){
+      if(!adminUser||!credentials)return;
+      if(['待確認','處理中'].includes(x.status)){revAdminDetail(x);return;}
+    }else if(!staff||revisionQueryStaff!==staff||normalizeStaffInput($('queryStaffId').value)!==staff){show('queryMsg','請重新查詢後再查看異動結果。',true);return;}
+    showRevisionProgressResult(r,x,state,adminView);
+  },'revision-chip '+state.tone);
+  btn.title=state.tone==='returned'?'查看退回原因':state.tone==='completed'?'查看修訂結果':'查看課程異動進度';
+  host.append(wrap);
+}
+function showRevisionProgressResult(r,x,state,adminView){
+  const host=revOpen(state.label);
+  host.append(revText('h3',r.topic||'課程異動'));
+  if(state.tone==='returned'){
+    host.append(revText('h3','退回原因'));
+    host.append(revText('p',String(x.reply||'').trim()||'此筆尚無退回原因，請聯繫承辦人。','revision-result-note returned'));
+    host.append(revText('p','此異動未生效，原課程資料維持不變。','muted'));
+  }else if(state.tone==='completed'){
+    host.append(revText('p',x.status==='直接生效'?'未收件課程已完成修訂並生效。':'管理者已確認修訂內容，修訂結果已生效。','revision-result-note completed'));
+    if(x.reply)host.append(revText('p','承辦人回覆：'+x.reply,'rev-callout'));
+  }else{
+    host.append(revText('p',x.status==='處理中'?'課程異動處理中。':'異動申請已提出，等待管理者確認。','rev-callout'));
+  }
+  if(x.createdAt)host.append(revText('p','提出時間：'+x.createdAt,'muted'));
+  if(x.reason)host.append(revText('p','異動原因：'+x.reason,'muted'));
+  if(x.before&&x.after)revComparison(host,x);
+  if(adminView&&x.status==='直接生效'&&!x.readAt)revButton($('revDialogActions'),'標記已讀',()=>revMark(x),'primary');
+}
+
 function revText(tag,value,cls){const n=document.createElement(tag);n.textContent=value||'';if(cls)n.className=cls;return n;}
 function revButton(host,label,fn,cls='ghost'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.disabled=busy;b.onclick=fn;host.append(b);return b;}
 function revCount(kind){return revisionRecords.filter(x=>kind==='pending'?['待確認','處理中'].includes(x.status):x.status==='直接生效'&&!x.readAt).length;}
