@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>繼續教育積分課程申請</title>
   <meta name="referrer" content="no-referrer">
-  <!-- V13：Google Apps Script / GitHub Pages 共用版本，不需要外部 config.js。 -->
+  <!-- V16：Google Apps Script / GitHub Pages 共用版本，不需要外部 config.js。 -->
   <style>
     :root {font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;color:#1f2937;background:#f4f7f9;font-size:15px}
     *{box-sizing:border-box}
@@ -179,7 +179,15 @@
     .privacy-notice-icon{flex:0 0 27px;width:27px;height:27px;margin-top:1px;color:#267972}
     .privacy-notice strong{display:block;font-size:15px;color:#175b5b;margin-bottom:5px}
     .privacy-notice p{margin:0;font-size:14px;line-height:1.8}
-    /* V13 異動工作台 */
+    .category-panel{margin:14px 0 18px;padding:15px 18px;border:1px solid #c8dfd9;border-radius:13px;background:#f3f9f7}
+    .category-panel label{max-width:430px}.category-panel h3{margin:0 0 8px;color:#24575e;font-size:16px}.category-panel p{margin:6px 0;font-size:13px;line-height:1.7}
+    .category-reminder{display:flex;gap:11px;align-items:flex-start;border:1px solid #c5e1da;border-left:4px solid #378c84;background:#e6f4f0;border-radius:9px;margin-top:12px;padding:12px 14px;color:#275952}.category-reminder[hidden]{display:none!important}.category-reminder svg{flex:0 0 22px;margin-top:1px}.category-reminder strong{display:block;margin-bottom:4px}.category-reminder p{margin:0}.trauma-template-note{color:#1d6767;font-weight:650}
+    .trauma-panel{border-top:1px solid #cbdfdb;padding-top:14px;margin-top:14px}.trauma-panel[hidden]{display:none!important}
+    .trauma-note{color:#36666a;font-weight:600}.trauma-note.blocked{color:#a23a38}.trauma-files{display:grid;gap:7px;margin-top:10px}
+    .trauma-file{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 12px;background:white;border:1px solid #d5e5e1;border-radius:8px}.trauma-file span{overflow-wrap:anywhere;min-width:0}.trauma-file small{display:block;color:#657d80}
+    .course-category{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700;color:#1d6767;background:#e2f1ef}.course-category.trauma{color:#9c5b2b;background:#fff0de}.course-category.legacy{background:#edf0f2;color:#687881}
+    .trauma-downloads{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.trauma-downloads button{font-size:12px;padding:5px 8px;white-space:normal;overflow-wrap:anywhere;text-align:left}
+    /* V16 異動工作台 */
     .rev-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}.rev-kpi{border:1px solid #e3dbef;border-left:4px solid #8b78ae;background:#faf8fd;text-align:left;box-shadow:0 6px 16px #203c4a09;padding:15px 18px;border-radius:13px;color:#62548f;display:flex;justify-content:space-between;align-items:center;gap:10px}.rev-kpi.unread{border-color:#ead5b3;border-left-color:#d1a154;background:#fffbf3;color:#946c30}.rev-kpi b{font-size:29px}.rev-kpi span{display:block;font-weight:700}.rev-kpi small{display:block;color:#77868b;font-weight:400;font-size:12px;margin-top:5px}
     .rev-callout{background:#edf6f5;border:1px solid #d3e8e5;border-radius:10px;padding:12px;line-height:1.7;margin:12px 0;color:#316a6b}.rev-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.rev-form label{display:grid;gap:6px}.rev-wide{grid-column:1/-1}.rev-cancel{display:flex!important;align-items:center;gap:8px}.rev-cancel input{min-height:0;width:18px}.rev-form textarea,#revReply{width:100%;padding:10px;border:1px solid #cddce0;border-radius:9px;resize:vertical;font:inherit}.rev-comparison{border:1px solid #dce7ea;border-radius:10px;overflow:hidden;width:100%;table-layout:fixed}.rev-comparison th:first-child{width:23%}.rev-comparison td{overflow-wrap:anywhere}.rev-before{color:#ae514a;background:#fdf0ef;text-decoration:line-through}.rev-after{color:#19766a;background:#e7f5ef;font-weight:700}.rev-history{border-left:3px solid #86b8b0;padding:13px;margin:14px 0;background:#f7fbfb;border-radius:9px}.rev-error{color:#a23d3a;font-weight:650}.rev-dialog{width:min(760px,calc(100vw - 24px))}.rev-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rev-toolbar input,.rev-toolbar select{max-width:280px}.rev-toolbar label{display:flex;align-items:center;gap:8px}.quarter-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.quarter-tools select{width:auto;min-width:110px}.quarter-tools label{display:flex;align-items:center;gap:6px}.rev-dialog h3{font-size:16px}.rev-dialog .confirm-dialog-actions{position:sticky;bottom:0;background:white}.revision-flag{display:inline-block;margin-top:5px;color:#77649d;background:#f0eafa;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:bold}.table-status.rev-cancelled{color:#a24440;background:#fce8e5}
     .rev-query-actions{min-width:145px}.rev-query-actions button{display:block;width:100%;margin:3px 0 6px;font-size:13px;white-space:nowrap}.rev-request{background:#fff4dc;border:1px solid #d7b36f;color:#885917;font-weight:700}.rev-request:hover{background:#ffedc4}
@@ -196,7 +204,7 @@
       <button id="tabAdmin" type="button">管理者頁面</button>
     </nav>
   </header>
-  <p class="muted fallback-note" style="text-align:right"><span id="deploymentState" role="status" aria-live="polite">V13｜正在確認後端…</span> <a id="fallbackLink" target="_blank" rel="noopener noreferrer" hidden>開啟 Google 版填報頁</a></p>
+  <p class="muted fallback-note" style="text-align:right"><span id="deploymentState" role="status" aria-live="polite">V16｜正在確認後端…</span> <a id="fallbackLink" target="_blank" rel="noopener noreferrer" hidden>開啟 Google 版填報頁</a></p>
 
   <div id="appPanel">
     <section id="panelSubmit">
@@ -206,7 +214,7 @@
           <svg class="privacy-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6l8-4z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
           <div>
             <strong id="privacyNoticeTitle">講師資料表回傳說明｜個人資料保護</strong>
-            <p>因講師資料表涉及個人資料，為維護講師隱私及資料安全，本系統僅受理課程基本資料。完成線上提報後，請於收到承辦人 Teams 收件通知後 <b>5 日內</b>，透過院內 Teams 私人聊天室回傳講師資料表。採分流方式辦理，兼顧課程進度管理與個資保護，感謝您的理解與配合。</p>
+            <p>因講師資料表涉及個人資料，為維護講師隱私及資料安全，講師資料表不於本系統上傳。完成線上提報後，請於收到承辦人 Teams 收件通知後 <b>5 日內</b>，透過院內 Teams 私人聊天室回傳講師資料表。採分流方式辦理，兼顧課程進度管理與個資保護，感謝您的理解與配合。</p>
           </div>
         </aside>
         <h2>填報資料</h2>
@@ -236,6 +244,26 @@
         <p class="muted" id="deadlineRule">自提報日後至開課日前計算完整工作日（不含提報日與開課日，排除週六、週日及國定假日）：60 工作日以上正常申請；46–59 工作日審查費用增加，確認後可送出；45 工作日（含）以下無法申請，若有疑問請與承辦聯繫，分機33002。</p>
         <p id="courseCount" class="course-count" aria-live="polite"></p>
         <div id="deadlineMsg" class="msg hidden" role="status" aria-live="polite"></div>
+        <section class="category-panel" aria-labelledby="categoryTitle">
+          <h3 id="categoryTitle">課程分類</h3>
+          <label><span>本次提報類別 <b class="required-mark">必填</b></span>
+            <select id="courseCategory" required><option value="">請選擇課程分類</option><option value="護理">護理</option><option value="感控">感控</option><option value="外傷">外傷</option></select>
+          </label>
+          <p class="muted">本次課程共用此分類；不同分類請分批填報。</p>
+          <div id="categoryReminder" class="category-reminder" role="status" aria-live="polite" hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            <div><strong>講師資料表繳交提醒</strong><p>待承辦人確認收件後，將透過 Teams 通知提交講師資料表。為維護個人資料安全，請依通知回傳，無須於本系統上傳。</p></div>
+          </div>
+          <div id="traumaPanel" class="trauma-panel" hidden>
+            <h3>外傷護理繼續教育申請表（選填）</h3>
+            <p class="trauma-template-note">請先下載指定範本，填寫完畢後以原 .xlsx 格式上傳；不支援 PDF、Word 或其他格式。</p>
+            <div class="actions"><button id="downloadTraumaTemplate" class="secondary" type="button">↓ 下載外傷護理繼續教育申請表（114年版）</button></div>
+            <p class="muted">單檔 5 MB，合計 10 MB，最多 10 份。按「送出填報」才正式上傳；附件僅供管理者下載。請勿上傳講師資料表或其他不必要的個人資料。</p>
+            <div class="actions"><button id="traumaChoose" type="button" class="secondary" disabled>選擇外傷申請表</button><input id="traumaFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden disabled></div>
+            <p id="traumaState" class="trauma-note" role="status" aria-live="polite"></p>
+            <div id="traumaFiles" class="trauma-files"></div><div id="traumaMsg" class="msg hidden" role="status"></div>
+          </div>
+        </section>
         <div class="actions">
           <button id="addCourse" class="ghost" type="button">＋ 新增課程</button>
           <button id="submitBtn" class="primary" type="submit" disabled>送出填報</button>
@@ -299,6 +327,7 @@
                 <label>搜尋課程<input id="adminKeyword" placeholder="講題、講師、填報人、人事號"></label>
                 <label id="adminReceiveField">收件狀態<select id="adminReceive"><option value="">全部</option><option>未收件</option><option>已收件</option></select></label>
                 <label id="adminReviewField">送審狀態<select id="adminReview"><option value="">全部</option><option>已收件待送審</option><option>送審中</option><option>送審通過</option><option>已取消</option></select></label>
+                <label>課程分類<select id="adminCategory"><option value="">全部</option><option>護理</option><option>感控</option><option>外傷</option><option>未分類</option></select></label>
                 <label id="adminPackedField">打包狀態<select id="adminPacked"><option value="">全部</option><option value="yes">已打包</option><option value="no">未打包</option></select></label>
               </div>
               <div class="filter-actions"><button id="adminClearFilters" type="button" class="ghost">清除篩選</button></div>
@@ -368,6 +397,7 @@
                 <label>年度<select id="pkgYear"><option value="">全部年度</option></select></label><label>季度<select id="pkgQuarter"><option value="">全年</option><option value="1">第一季</option><option value="2">第二季</option><option value="3">第三季</option><option value="4">第四季</option></select></label><label>起始日期<input id="pkgFrom" type="date"></label><label>結束日期<input id="pkgTo" type="date"></label>
                 <label>單位<input id="pkgDept" placeholder="輸入單位"></label>
                 <label>關鍵字<input id="pkgKeyword" placeholder="講題、授課者、填報人"></label>
+                <label>課程分類<select id="pkgCategory"><option value="">全部</option><option>護理</option><option>感控</option><option>外傷</option><option>未分類</option></select></label>
                 <label>打包狀態<select id="pkgPacked"><option value="">全部</option><option value="yes">已打包</option><option value="no">未打包</option></select></label>
               </div>
               <div class="actions"><button id="pkgSelectVisible" type="button" class="ghost">加入篩選結果</button><button id="pkgClearFilters" type="button" class="ghost">清除篩選</button><span id="pkgPickerCount" class="muted"></span></div>
@@ -452,13 +482,13 @@ function updateQueryStaffInput(event) {
 }
 
 const PUBLIC_API = 'course-github-v2';
-const COURSE_RELEASE = 'V13';
+const COURSE_RELEASE = 'V16';
 // 使用既有部署「編輯」並建立新版本可保留此網址；若改用新部署，僅更新下一行。
-const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbybMMst6pRe5aY1e-uSaV9qMaTVlRcw1HonrZ5FYFM6pWX30NqwUksKOHAUxJg_Ey_g/exec';
+const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbw_gF8h2anaSHQZk_hZSdDmZTevlpzurUeiheDFa_B_M3us61OCuIzh7_RZxDvxrMgU/exec';
 function isNativeGas() {
   return !!(window.google && window.google.script && window.google.script.run);
 }
-const API_METHODS=new Set(['getStaffRevisionRecords','submitCourseRevision','resolveCourseRevision','markCourseRevisionRead','getDeadlineConfig','saveCourseRecords','queryStaffRecords','reserveSimpleGithubLogin','loginSimpleGithub','logoutGithubAdmin','getAdminRecords','updateBatchReview','getCoursePackages','saveCoursePackage','deleteCoursePackage','setCourseArchive']);
+const API_METHODS=new Set(['downloadTraumaAttachment','getStaffRevisionRecords','submitCourseRevision','resolveCourseRevision','markCourseRevisionRead','getDeadlineConfig','saveCourseRecords','queryStaffRecords','reserveSimpleGithubLogin','loginSimpleGithub','logoutGithubAdmin','getAdminRecords','updateBatchReview','getCoursePackages','saveCoursePackage','deleteCoursePackage','setCourseArchive']);
 function gasUrl() {
   const url=new URL(COURSE_GAS_URL);
   if(url.protocol!=='https:'||url.hostname!=='script.google.com'||url.port||url.username||url.password||url.search||url.hash||
@@ -481,10 +511,11 @@ async function rpc(method,...args) {
   let timer, result;
   try {
     const raw=JSON.stringify({api:PUBLIC_API,method,args});
+    const timeout=(method==='saveCourseRecords'||method==='downloadTraumaAttachment')?180000:90000;
     // Google 原填報頁採原生橋接，GitHub 採 HTTPS；不依賴 config.js。
     if(isNativeGas()){
       result=await new Promise((resolve,reject)=>{
-        timer=setTimeout(()=>reject(new Error('Google Apps Script 回應逾時')),90000);
+        timer=setTimeout(()=>reject(new Error('Google Apps Script 回應逾時')),timeout);
         window.google.script.run
           .withSuccessHandler(value=>{try{resolve(JSON.parse(value));}catch(error){reject(error);}})
           .withFailureHandler(error=>reject(error))
@@ -492,7 +523,7 @@ async function rpc(method,...args) {
       });
     }else{
       const url=gasUrl();
-      timer=setTimeout(()=>controller.abort(),90000);
+      timer=setTimeout(()=>controller.abort(),timeout);
       const res=await fetch(url.href,{
         method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer',
         headers:{'Content-Type':'text/plain;charset=UTF-8'},
@@ -507,6 +538,7 @@ async function rpc(method,...args) {
       $('queryStaffId').value=$('staffId').value.trim();
       throw new Error('未收到儲存結果，資料可能已寫入。請先查詢紀錄；確認無新增資料後才可重送，以免重複提報。');
     }
+    if(method==='downloadTraumaAttachment')throw new Error('外傷申請表下載失敗，請重新登入或稍後再試。');
     if(method==='updateBatchReview')throw new Error('未收到異動結果，請先重新載入全部紀錄確認狀態，不要直接重複儲存。');
     if(['submitCourseRevision','resolveCourseRevision','markCourseRevisionRead'].includes(method))throw new Error('未收到異動結果。請重新查詢或載入紀錄確認，勿直接重送。');
     if(['saveCoursePackage','deleteCoursePackage'].includes(method))throw new Error('未收到課程包異動結果，資料可能已寫入。請先重新載入課程包確認結果，不要直接重複儲存。');
@@ -532,7 +564,10 @@ function show(id, message, error = false) {
 function showBusy(value) {
   busy = value;
   document.querySelectorAll('main button').forEach(el => el.disabled = value);
-  $('submitBtn').disabled = value || deadlineBlocking;
+  $('submitBtn').disabled = value || deadlineBlocking || !$('courseCategory').value;
+  document.querySelectorAll('#submitForm input:not([type=file])').forEach(el=>el.disabled=value);
+  $('courseCategory').disabled=value;
+  refreshTraumaUI();
   // 管理表控制項的禁用條件不只 busy；重新套用收件／送審順序。
   if (adminUser) renderAdmin();
   pkgApplyBusy();
@@ -936,14 +971,15 @@ function updateDeadlineRows() {
   }else if(late.length){
     show('deadlineMsg',late.join('、')+' 剩餘 46–59 工作日，審查費用增加。確認後仍可送出。');msg.classList.add('warn');
   }else show('deadlineMsg','');
-  $('submitBtn').disabled=busy||deadlineBlocking;
+  $('submitBtn').disabled=busy||deadlineBlocking||!$('courseCategory').value;
   $('submitBtn').textContent=blocked.length?'逾時，無法送出':!deadlinePolicy?'等待時效驗證':calendar.length?'時效資料未齊':'送出填報';
+  refreshTraumaUI();
 }
 
 async function loadDeadlinePolicy() {
   try {
     const policy=await rpc('getDeadlineConfig');
-    if(!policy || policy.release!==COURSE_RELEASE || policy.revisionRequireCode!==false || policy.deadlinePolicyVersion!==3 || policy.normalDays!==60 || policy.contactDays!==45 || policy.blockAtOrBelow!==45 || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('後端版本尚未更新至 V13；請管理者重新部署 V13，暫停送出填報。');
+    if(!policy || policy.release!==COURSE_RELEASE || policy.revisionRequireCode!==false || policy.traumaFeatureVersion!==2 || policy.traumaUploadExt!=="xlsx" || policy.traumaMaxFileBytes!==TRAUMA_MAX_FILE_BYTES || policy.traumaMaxTotalBytes!==TRAUMA_MAX_TOTAL_BYTES || policy.traumaMaxFiles!==TRAUMA_MAX_FILES || policy.deadlinePolicyVersion!==3 || policy.normalDays!==60 || policy.contactDays!==45 || policy.blockAtOrBelow!==45 || !Array.isArray(policy.holidays) || !Array.isArray(policy.holidayYears)) throw new Error('後端版本尚未更新至 V16；請管理者重新部署 V16，暫停送出填報。');
     deadlinePolicy=policy;deadlineLoadError='';
     $('deploymentState').textContent=COURSE_RELEASE+'｜'+(isNativeGas()?'Google 版':'GitHub 版')+'｜後端連線正常';
     $('deploymentState').style.color='#047857';
@@ -963,6 +999,84 @@ function deadlineAuditCell(tr,record) {
   const td=cell(tr,value);td.className='deadline-audit';
   if(record.deadlineNote&&record.deadlineNote.includes('承辦人'))td.classList.add('contact');
   else if(record.deadlineNote&&record.deadlineNote.includes('逾期'))td.classList.add('late');
+}
+
+const TRAUMA_MAX_FILE_BYTES=5*1024*1024,TRAUMA_MAX_TOTAL_BYTES=10*1024*1024,TRAUMA_MAX_FILES=10;
+const COURSE_CATEGORIES=['護理','感控','外傷'];
+let traumaSelection=[];
+// Original blank 114-year workbook, preserved byte-for-byte. No public Drive link.
+const TRAUMA_TEMPLATE_NAME='外傷護理繼續教育申請表114年版.xlsx';
+const TRAUMA_TEMPLATE_BASE64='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';
+function downloadTraumaTemplate(){
+  const binary=atob(TRAUMA_TEMPLATE_BASE64);
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  const a=document.createElement('a');a.href=url;a.download=TRAUMA_TEMPLATE_NAME;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function traumaEligibility(){
+  if($('courseCategory').value!=='外傷')return {ok:false,text:'僅外傷課程可上傳申請表。'};
+  if(!deadlinePolicy)return {ok:false,text:'等待伺服器驗證申請時效。'};
+  const rows=Array.from($('courses').children);
+  if(!rows.length||rows.some(r=>!r.querySelector('[data-field="courseDate"]').value))return {ok:false,text:'請先填寫所有課程日期，再選擇附件。'};
+  if(rows.some(r=>['blocked','calendar'].includes(assessDeadline_(r.querySelector('[data-field="courseDate"]').value,deadlinePolicy).status)))return {ok:false,text:'同批含逾時或時效無法確認課程，禁止選取及上傳附件。'};
+  return {ok:true,text:'時效符合附件選取條件；送出填報時才正式上傳。'};
+}
+function refreshTraumaUI(){
+  const trauma=$('courseCategory').value==='外傷';
+  $('traumaPanel').hidden=!trauma;
+  $('categoryReminder').hidden=!COURSE_CATEGORIES.includes($('courseCategory').value);
+  $('downloadTraumaTemplate').disabled=busy;
+  const eligible=traumaEligibility();
+  $('traumaChoose').disabled=busy||!eligible.ok;
+  $('traumaFile').disabled=busy||!eligible.ok;
+  const total=traumaSelection.reduce((n,f)=>n+f.size,0);
+  $('traumaState').textContent=eligible.text+' 已選 '+traumaSelection.length+' 份（'+(total/1024/1024).toFixed(2)+' MB）。';
+  $('traumaState').classList.toggle('blocked',!eligible.ok);
+  const list=$('traumaFiles');list.replaceChildren();
+  traumaSelection.forEach(f=>{
+    const item=document.createElement('div');item.className='trauma-file';
+    const name=document.createElement('span');name.textContent=f.name;
+    const size=document.createElement('small');size.textContent=(f.size/1024).toFixed(0)+' KB';name.append(size);
+    const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='移除';b.disabled=busy;
+    b.onclick=()=>{if(busy)return;traumaSelection=traumaSelection.filter(x=>x!==f);show('traumaMsg','');refreshTraumaUI();};
+    item.append(name,b);list.append(item);
+  });
+}
+function clearTraumaSelection(){traumaSelection=[];$('traumaFile').value='';show('traumaMsg','');}
+function changeCourseCategory(){
+  if($('courseCategory').value!=='外傷')clearTraumaSelection();
+  updateDeadlineRows();
+}
+function chooseTraumaFiles(event){
+  const input=event.target,files=Array.from(input.files||[]);input.value='';
+  if(!files.length)return;
+  try{
+    if(busy||!traumaEligibility().ok)throw new Error('課程分類或申請時效不符合，不可選取附件。');
+    const added=[];let total=traumaSelection.reduce((n,f)=>n+f.size,0);
+    for(const f of files){
+      if(!/\.xlsx$/i.test(f.name)||f.name.length>180)throw new Error('外傷申請表僅接受指定範本的 .xlsx 格式，檔名最多 180 字。');
+      if(!f.size||f.size>TRAUMA_MAX_FILE_BYTES)throw new Error(f.name+'：單檔限 5 MB，且不可為空檔。');
+      if([...traumaSelection,...added].some(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified))continue;
+      total+=f.size;added.push(f);
+    }
+    if(traumaSelection.length+added.length>TRAUMA_MAX_FILES||total>TRAUMA_MAX_TOTAL_BYTES)throw new Error('最多 10 份附件，合計限 10 MB。');
+    traumaSelection.push(...added);show('traumaMsg','已選 '+added.length+' 份附件；尚未上傳。');
+  }catch(e){show('traumaMsg',errMessage(e),true);}
+  refreshTraumaUI();
+}
+function traumaBase64(file){
+  return new Promise((resolve,reject)=>{const reader=new FileReader();
+    reader.onload=()=>{const raw=String(reader.result||''),i=raw.indexOf(',');if(i<0){reject(new Error('無法讀取 '+file.name));return;}resolve(raw.slice(i+1));};
+    reader.onerror=reader.onabort=()=>reject(new Error('無法讀取 '+file.name+'，請重新選取。'));
+    reader.readAsDataURL(file);
+  });
+}
+async function traumaPayload(){
+  if(!traumaSelection.length)return [];
+  if(!traumaEligibility().ok)throw new Error('課程分類或時效不符，附件未上傳。');
+  const result=[];for(const f of traumaSelection)result.push({name:f.name,base64:await traumaBase64(f)});
+  return result;
 }
 
 function addCourse(record={}) {
@@ -998,7 +1112,7 @@ function updateCourseNumbers() {
 }
 function hasCourseData() {return Array.from($('courses').querySelectorAll('[data-field]')).some(input=>!!input.value.trim());}
 function resetCourses() {
-  $('courses').replaceChildren(); addCourse();
+  clearTraumaSelection();$('courseCategory').value='';$('courses').replaceChildren(); addCourse();
   $('workbookFile').value='';$('importFileName').textContent='';show('importMsg','');
 }
 async function importWorkbook(event) {
@@ -1016,11 +1130,11 @@ async function importWorkbook(event) {
   showBusy(true);show('importMsg','讀取 Excel 中…');
   try {
     const output=await parseXlsxCourses(await file.arrayBuffer());
-    if(hasCourseData() && !(await askConfirm('這次匯入會取代下方原有的課程明細（不影響填報人資料），確定匯入？', {title:'匯入確認'}))) {
+    if(hasCourseData() && !(await askConfirm('這次匯入會取代原有課程明細，並清除已選取的外傷申請表（不影響填報人資料），確定匯入？', {title:'匯入確認'}))) {
       show('importMsg','已取消匯入，原有課程未變更。');
       return;
     }
-    $('courses').replaceChildren();
+    clearTraumaSelection();$('courses').replaceChildren();
     output.rows.forEach(addCourse);
     $('importFileName').textContent=file.name;
     const warnings=output.warnings;
@@ -1116,7 +1230,12 @@ async function submitCourse(event) {
         show('submitMsg','已取消送出，課程明細仍保留。');return;
       }
     }
+    const category=$('courseCategory').value;
+    if(!COURSE_CATEGORIES.includes(category))throw new Error('請選擇課程分類。');
+    const files=await traumaPayload();
+    if(files.length)show('submitMsg','課程及外傷申請表上傳中…請勿關閉網頁。');
     const payload = {
+      courseCategory:category, traumaAttachments:files,
       submitterStaffId: $('staffId').value.trim(),
       submitterName: $('staffName').value.trim(),
       submitterDept: $('dept').value.trim(),
@@ -1125,7 +1244,7 @@ async function submitCourse(event) {
       rows
     };
     const result = await rpc('saveCourseRecords', payload);
-    show('submitMsg', '已成功寫入 ' + result.savedCount + ' 筆（' + result.savedAt + '）'+(result.lateCount?'\n其中 '+result.lateCount+' 筆未滿 60 工作日，審查費用增加。':''));
+    show('submitMsg', '已成功寫入 ' + result.savedCount + ' 筆（' + result.savedAt + '）｜'+result.courseCategory+(result.traumaFileCount?'\n已一併上傳 '+result.traumaFileCount+' 份外傷申請表。':'')+(result.lateCount?'\n其中 '+result.lateCount+' 筆未滿 60 工作日，審查費用增加。':''));
     resetCourses();
     $('queryStaffId').value = result.staffId || payload.submitterStaffId;
     await refreshOwn();
@@ -1139,17 +1258,19 @@ async function refreshOwn() {
   const id=normalizeStaffInput($('queryStaffId').value);
   try{
     if(!id)throw new Error('請輸入完整人事號。');
-    // V13 僅使用人事號異動 API；舊版後端不得默默退回唯讀。
+    // V16 僅使用人事號異動 API；舊版後端不得默默退回唯讀。
     if(!deadlinePolicy||deadlinePolicy.release!==COURSE_RELEASE||deadlinePolicy.revisionRequireCode!==false){
       const p=await loadDeadlinePolicy();
-      if(!p)throw new Error('後端尚未部署 V13，請管理者更新程式碼與 Index.html，重新部署後再查詢。');
+      if(!p)throw new Error('後端尚未部署 V16，請管理者更新程式碼與 Index.html，重新部署後再查詢。');
     }
     const records=await rpc('getStaffRevisionRecords',id);
     if(id!==normalizeStaffInput($('queryStaffId').value))return false;
-    if(!Array.isArray(records)||records.some(r=>!r.courseId||!r.version||!Array.isArray(r.history)))throw new Error('異動資料版本不符，請確認 V13 後端已部署。');
+    if(!Array.isArray(records)||records.some(r=>!r.courseId||!r.version||!Array.isArray(r.history)))throw new Error('異動資料版本不符，請確認 V16 後端已部署。');
     revisionQueryStaff=id;
     records.forEach(r=>{
       const tr=document.createElement('tr');[r.uploadTime,r.courseDate,r.topic,r.speaker,r.courseTime].forEach(v=>cell(tr,v));
+      appendCategory(tr.children[2],r.courseCategory);
+      if(r.courseCategory==='外傷')appendSub(tr.children[2],r.traumaAttachmentCount?'外傷申請表：已上傳 '+r.traumaAttachmentCount+' 份':'外傷申請表：未上傳');
       deadlineAuditCell(tr,r);appendStatus(cell(tr,''),r.cancelled?'已取消':r.progressStatus||courseProgress(r));renderReviewItems(cell(tr,''),r.reviewItems||[],true,r.legacyReviewStatus);
       const act=cell(tr,'');act.classList.add('rev-query-actions');
       if(r.revisionPending)act.append(revText('span','異動待確認','revision-flag'));
@@ -1403,10 +1524,10 @@ async function saveAdminChange(record, field) {
 // 課程包：僅使用已驗證 GitHub 管理者 API，不另存密碼或憑證。
 const PKG_STATUSES=['送審中','送審通過'];
 const PKG_FORM={pkgName:'name',pkgSociety:'society',pkgType:'type',pkgNurseReview:'nurseReviewStatus',pkgSpecialReview:'specialReviewStatus',pkgNurseCode:'nurseCode',pkgSpecialCode:'specialCode',pkgDeadline:'deadline',pkgReviewDate:'reviewDate',pkgNotes:'notes'};
-const PKG_FILTERS=['pkgFrom','pkgTo','pkgDept','pkgKeyword','pkgPacked'];
+const PKG_FILTERS=['pkgFrom','pkgTo','pkgDept','pkgKeyword','pkgPacked','pkgCategory'];
 let pkgState={courses:[],packages:[],loaded:false,draft:null,dirty:false,tab:'records',loading:false,archiveView:'active'};
 // 管理者工作台：原始課程一份資料，依不同工作頁呈現唯讀或可操作欄位。
-const ADMIN_FILTERS=['adminFrom','adminTo','adminDept','adminKeyword','adminReceive','adminReview','adminPacked'];
+const ADMIN_FILTERS=['adminFrom','adminTo','adminDept','adminKeyword','adminReceive','adminReview','adminPacked','adminCategory'];
 const ADMIN_TABS={revisions:'pkgTabRevisions',records:'pkgTabRecords',receipt:'pkgTabReceipt',review:'pkgTabReview',packages:'pkgTabManage',editor:'pkgTabEditor'};
 const ADMIN_PAGE_INFO={
   records:['全部課程動向','追蹤所有申請課程的收件、送審及課程包歸屬。','本頁唯讀查詢；請至收件管理、送審清單或課程包編輯進行異動。'],
@@ -1454,16 +1575,47 @@ function appendStatus(td,value){const el=document.createElement('span');el.class
 function appendSub(td,value){if(!value)return;const el=document.createElement('span');el.className='table-secondary';el.textContent=value;td.append(el);}
 function recordStatusCell(tr,value,by,at){const td=cell(tr,'');appendStatus(td,value);appendSub(td,[by,at].filter(Boolean).join('\n'));return td;}
 function recordDateCell(tr,r){const td=cell(tr,r.courseDate);td.className='table-title';appendSub(td,r.courseTime);return td;}
-function recordTopicCell(tr,r){const td=cell(tr,r.topic);td.className='table-title';appendSub(td,r.speaker);return td;}
+function appendCategory(host,category){
+  const label=document.createElement('span');label.className='course-category'+(category==='外傷'?' trauma':category==='未分類'||!category?' legacy':'');
+  label.textContent=category||'未分類';host.append(label);
+}
+async function downloadTraumaFile(record,meta,button){
+  if(!adminUser||!credentials||busy||button.disabled)return;
+  const session=credentials;button.disabled=true;const label=button.textContent;button.textContent='下載中…';
+  try{
+    const data=await rpc('downloadTraumaAttachment',session,record.courseId,meta.id);
+    if(!adminUser||credentials!==session)return;
+    if(!data||data.name!==meta.name||data.size!==meta.size||typeof data.base64!=='string')throw new Error('附件回傳資料不正確。');
+    const binary=atob(data.base64);if(binary.length!==meta.size)throw new Error('附件內容不完整。');
+    const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+    const url=URL.createObjectURL(new Blob([bytes],{type:meta.mime}));
+    const a=document.createElement('a');a.href=url;a.download=meta.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }catch(e){show('adminMsg',errMessage(e),true);}
+  finally{button.textContent=label;button.disabled=busy||!adminUser;}
+}
+function recordTopicCell(tr,r){
+  const td=cell(tr,r.topic);td.className='table-title';appendSub(td,r.speaker);appendCategory(td,r.courseCategory);
+  if(r.courseCategory==='外傷'){
+    const files=Array.isArray(r.traumaAttachments)?r.traumaAttachments:[];
+    if(r.traumaAttachmentError)appendSub(td,'外傷申請表資訊異常，請查核試算表。');
+    else if(!files.length)appendSub(td,'外傷申請表：未上傳');
+    else{
+      const controls=document.createElement('div');controls.className='trauma-downloads';
+      files.forEach(meta=>{const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='下載｜'+meta.name;b.disabled=busy;b.onclick=()=>downloadTraumaFile(r,meta,b);controls.append(b);});
+      td.append(controls);
+    }
+  }
+  return td;
+}
 function recordMemberships(){const map=new Map();for(const p of pkgState.packages)for(const d of p.details){if(!map.has(d.courseId))map.set(d.courseId,[]);map.get(d.courseId).push(p.name+'｜'+p.society+'｜'+p.type+'｜'+p.status);}return map;}
 function recordPackagesCell(tr,r,memberships){const td=cell(tr,'');if(!pkgState.loaded){td.textContent='暫未載入';return;}if(!(r.reviewItems||[]).length){td.textContent='尚未打包';return;}renderReviewItems(td,r.reviewItems);}
 function recordFiltered(view){
   const val=id=>$(id).value.trim().toLowerCase();
-  const from=$('adminFrom').value,to=$('adminTo').value,dept=val('adminDept'),q=val('adminKeyword'),receive=$('adminReceive').value,review=$('adminReview').value,packed=$('adminPacked').value;
+  const from=$('adminFrom').value,to=$('adminTo').value,dept=val('adminDept'),q=val('adminKeyword'),receive=$('adminReceive').value,review=$('adminReview').value,packed=$('adminPacked').value,category=$('adminCategory').value;
   const membership=recordMemberships();
   return adminRecords.filter(r=>{
     const linked=(membership.get(r.courseId)||[]).length;
-    return (view==='records'||!r.cancelled)&&(view!=='review'||(r.originalReceive==='已收件'&&!r.revisionPending))&&(!from||r.courseDate>=from)&&(!to||r.courseDate<=to)&&(!dept||String(r.submitterDept||'').toLowerCase().includes(dept))&&(!q||[r.topic,r.speaker,r.submitterDisplay,r.submitterStaffId].join(' ').toLowerCase().includes(q))&&
+    return (!category||(r.courseCategory||'未分類')===category)&&(view==='records'||!r.cancelled)&&(view!=='review'||(r.originalReceive==='已收件'&&!r.revisionPending))&&(!from||r.courseDate>=from)&&(!to||r.courseDate<=to)&&(!dept||String(r.submitterDept||'').toLowerCase().includes(dept))&&(!q||[r.topic,r.speaker,r.submitterDisplay,r.submitterStaffId].join(' ').toLowerCase().includes(q))&&
       (view==='review'||!receive||r.originalReceive===receive)&&(view==='receipt'||!review||courseProgress(r)===review)&&(view==='receipt'||!pkgState.loaded||!packed||(packed==='yes'?linked>0:linked===0));
   }).sort((a,b)=>view==='receipt'&&a.originalReceive!==b.originalReceive?(a.originalReceive==='未收件'?-1:1):String(a.courseDate).localeCompare(String(b.courseDate))||a.rowNumber-b.rowNumber);
 }
@@ -1639,11 +1791,11 @@ function pkgMemberships(){
   return map;
 }
 function pkgFilteredCourses(){
-  const from=$('pkgFrom').value,to=$('pkgTo').value,dept=$('pkgDept').value.trim().toLowerCase(),q=$('pkgKeyword').value.trim().toLowerCase(),packed=$('pkgPacked').value;
+  const from=$('pkgFrom').value,to=$('pkgTo').value,dept=$('pkgDept').value.trim().toLowerCase(),q=$('pkgKeyword').value.trim().toLowerCase(),packed=$('pkgPacked').value,category=$('pkgCategory').value;
   const memberships=pkgMemberships();
   return pkgState.courses.filter(c=>{
     const n=memberships.get(c.courseId)?.length||0;
-    return (!from||c.courseDate>=from)&&(!to||c.courseDate<=to)&&(!dept||c.submitterDept.toLowerCase().includes(dept))&&(!q||[c.topic,c.speaker,c.submitterName].join(' ').toLowerCase().includes(q))&&(pkgState.archiveView==='history'?c.archived===true:c.receiveStatus==='已收件'&&!c.archived&&!c.cancelled&&!c.revisionPending)&&(!packed||(packed==='yes'?n>0:n===0));
+    return (!category||(c.courseCategory||'未分類')===category)&&(!from||c.courseDate>=from)&&(!to||c.courseDate<=to)&&(!dept||c.submitterDept.toLowerCase().includes(dept))&&(!q||[c.topic,c.speaker,c.submitterName].join(' ').toLowerCase().includes(q))&&(pkgState.archiveView==='history'?c.archived===true:c.receiveStatus==='已收件'&&!c.archived&&!c.cancelled&&!c.revisionPending)&&(!packed||(packed==='yes'?n>0:n===0));
   }).sort((a,b)=>a.courseDate.localeCompare(b.courseDate)||a.startTime.localeCompare(b.startTime));
 }
 function pkgAddCourse(c){
@@ -1700,7 +1852,7 @@ function renderPackagePicker(){
       check.addEventListener('change',()=>{if(!pkgCanAct())return;if(check.checked){if(p.details.length>=500){check.checked=false;show('pkgEditMsg','每包最多 500 堂。',true);return;}pkgAddCourse(c);}else{p.details=p.details.filter(d=>d.courseId!==c.courseId);pkgMarkDirty();}renderPackagePicker();renderPackageDetails();});
       td.append(check);
     }
-    cell(tr,c.courseDate+' '+c.courseTime);cell(tr,c.topic+'／'+c.speaker);cell(tr,c.submitterDept+'／'+c.submitterName);cell(tr,c.receiveStatus);
+    cell(tr,c.courseDate+' '+c.courseTime);const courseCell=cell(tr,c.topic+'／'+c.speaker);appendCategory(courseCell,c.courseCategory);cell(tr,c.submitterDept+'／'+c.submitterName);cell(tr,c.receiveStatus);
     const prior=memberships.get(c.courseId)||[];const history=cell(tr,prior.length?prior.join('\n'):'尚未打包');if(prior.length)history.className='pkg-history';
     const controls=cell(tr,'');controls.className='pkg-archive-action';
     if(historyMode){
@@ -1836,7 +1988,7 @@ function pkgApplyBusy(){
   renderPackageList();if(pkgState.draft){pkgTypeFields();renderPackagePicker();renderPackageDetails();}
 }
 
-// V13 異動管理：資料只來自正式 API，沒有示範資料。
+// V16 異動管理：資料只來自正式 API，沒有示範資料。
 let revisionRecords=[],revisionLoaded=false,revisionFilter='all',revisionQueryStaff='';
 const REV_FIELDS={courseDate:'課程日期',courseTime:'課程時間',topic:'講題',speaker:'授課者'};
 function revText(tag,value,cls){const n=document.createElement(tag);n.textContent=value||'';if(cls)n.className=cls;return n;}
@@ -1865,7 +2017,7 @@ async function revGo(filter='all'){
 }
 function renderRevisionPanel(){
   const list=$('revRows');list.replaceChildren();
-  if(!revisionLoaded){emptyRow('revRows',6,'尚未載入 V13 異動紀錄。請確認新版後端已部署後重新載入。');return;}
+  if(!revisionLoaded){emptyRow('revRows',6,'尚未載入 V16 異動紀錄。請確認新版後端已部署後重新載入。');return;}
   const records=new Map(adminRecords.map(r=>[r.courseId,r]));
   const q=$('revSearch').value.trim().toLowerCase();
   const rows=revisionRecords.filter(x=>(revisionFilter==='all'||(revisionFilter==='pending'&&['待確認','處理中'].includes(x.status))||(revisionFilter==='unread'&&x.status==='直接生效'&&!x.readAt)||(revisionFilter==='history'&&['直接生效','核准異動','退回'].includes(x.status)))&&(!q||[x.staffId,x.before.topic,x.after.topic,x.reason].join(' ').toLowerCase().includes(q))).slice().reverse();
@@ -1983,6 +2135,10 @@ $('addCourse').addEventListener('click', () => { if($('courses').children.length
 $('downloadTemplate').addEventListener('click', downloadTemplate);
 $('uploadWorkbook').addEventListener('click', ()=> $('workbookFile').click());
 $('workbookFile').addEventListener('change', importWorkbook);
+$('courseCategory').addEventListener('change',changeCourseCategory);
+$('downloadTraumaTemplate').addEventListener('click',downloadTraumaTemplate);
+$('traumaChoose').addEventListener('click',()=>{if(!busy&&traumaEligibility().ok)$('traumaFile').click();});
+$('traumaFile').addEventListener('change',chooseTraumaFiles);
 $('submitForm').addEventListener('submit', submitCourse);
 $('queryStaffId').addEventListener('input',updateQueryStaffInput);
 $('queryStaffId').addEventListener('compositionend',updateQueryStaffInput);
