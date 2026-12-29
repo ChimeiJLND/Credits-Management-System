@@ -192,6 +192,42 @@
     .rev-callout{background:#edf6f5;border:1px solid #d3e8e5;border-radius:10px;padding:12px;line-height:1.7;margin:12px 0;color:#316a6b}.rev-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.rev-form label{display:grid;gap:6px}.rev-wide{grid-column:1/-1}.rev-cancel{display:flex!important;align-items:center;gap:8px}.rev-cancel input{min-height:0;width:18px}.rev-form textarea,#revReply{width:100%;padding:10px;border:1px solid #cddce0;border-radius:9px;resize:vertical;font:inherit}.rev-comparison{border:1px solid #dce7ea;border-radius:10px;overflow:hidden;width:100%;table-layout:fixed}.rev-comparison th:first-child{width:23%}.rev-comparison td{overflow-wrap:anywhere}.rev-before{color:#ae514a;background:#fdf0ef;text-decoration:line-through}.rev-after{color:#19766a;background:#e7f5ef;font-weight:700}.rev-history{border-left:3px solid #86b8b0;padding:13px;margin:14px 0;background:#f7fbfb;border-radius:9px}.rev-error{color:#a23d3a;font-weight:650}.rev-dialog{width:min(760px,calc(100vw - 24px))}.rev-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rev-toolbar input,.rev-toolbar select{max-width:280px}.rev-toolbar label{display:flex;align-items:center;gap:8px}.quarter-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.quarter-tools select{width:auto;min-width:110px}.quarter-tools label{display:flex;align-items:center;gap:6px}.rev-dialog h3{font-size:16px}.rev-dialog .confirm-dialog-actions{position:sticky;bottom:0;background:white}.revision-flag{display:inline-block;margin-top:5px;color:#77649d;background:#f0eafa;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:bold}.table-status.rev-cancelled{color:#a24440;background:#fce8e5}
     .rev-query-actions{min-width:145px}.rev-query-actions button{display:block;width:100%;margin:3px 0 6px;font-size:13px;white-space:nowrap}.rev-request{background:#fff4dc;border:1px solid #d7b36f;color:#885917;font-weight:700}.rev-request:hover{background:#ffedc4}
     @media(max-width:650px){.rev-summary{grid-template-columns:1fr}.rev-form{grid-template-columns:1fr}.rev-toolbar input,.rev-toolbar select{max-width:100%}.rev-dialog .confirm-dialog-inner{padding:13px}.rev-comparison td,.rev-comparison th{padding:8px;font-size:12px}}
+    /* 管理者簡化工作台（前端版面，不更動 V17 API） */
+    #panelAdmin .admin-layout{grid-template-columns:210px minmax(0,1fr);gap:20px}
+    #panelAdmin .admin-sidebar{padding:13px 10px;background:linear-gradient(155deg,#193e4b,#24545d 75%,#2c696c)}
+    #panelAdmin .admin-nav{gap:9px}
+    #panelAdmin .admin-main-nav{min-height:65px;padding:10px 9px;gap:8px;align-items:center}
+    #panelAdmin .admin-main-nav svg{width:21px;height:21px;flex:none}
+    #panelAdmin .admin-nav-label{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+    #panelAdmin .admin-nav-label strong{font-size:14px;line-height:1.4}
+    #panelAdmin .admin-nav-label small{font-size:11px;color:#b5d3d4;font-weight:400;line-height:1.35}
+    #panelAdmin .admin-main-nav.active .admin-nav-label small{color:#5b7e84}
+    #panelAdmin .admin-main-nav .nav-count{margin-left:auto;font-size:11px;padding:3px 7px}
+    #panelAdmin .admin-subnav{display:flex;gap:6px;align-items:center;background:#e4ecee;border:1px solid #d4e2e4;border-radius:12px;padding:5px;margin:0 0 14px;flex-wrap:wrap}
+    #panelAdmin .admin-subnav button{background:transparent;border:1px solid transparent;box-shadow:none;display:flex;align-items:center;gap:7px;padding:10px 16px;font-size:14px;color:#527078}
+    #panelAdmin .admin-subnav button.active{color:#165e62;border-color:#e2e8e8;background:white;box-shadow:0 2px 7px #20495216}
+    #panelAdmin .admin-subnav button:not(.active):hover{background:#ffffff80}
+    #panelAdmin .admin-subnav b{font-size:12px;line-height:1.2;border-radius:6px;padding:3px 7px;background:#d8e9e8;color:#21656a}
+    #panelAdmin .subnav-unit{font-size:11px;font-weight:400;color:#648086}
+    #panelAdmin .workspace-head{padding:16px 20px;margin-bottom:14px}
+    #panelAdmin .stat-grid{margin:0 0 12px}
+    #panelAdmin .stat-card{min-height:84px;padding:11px 13px}
+    #panelAdmin .stat-card strong{font-size:27px}
+    #panelAdmin .rev-summary{gap:10px;margin:0 0 13px}
+    #panelAdmin .rev-kpi{padding:9px 13px;min-height:58px;border-radius:10px}
+    #panelAdmin .rev-kpi small{font-size:11px}
+    #panelAdmin .rev-kpi b{font-size:25px}
+    #panelAdmin .quarter-tools{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:0 0 10px}#panelAdmin .quarter-tools label{min-width:115px;flex:1}#panelAdmin .quarter-tools label:last-child{flex:2.4;min-width:210px}
+    #panelAdmin .admin-inline-filter{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:12px;white-space:nowrap}
+    #panelAdmin .admin-inline-filter select{min-width:114px;min-height:35px;padding:6px 9px}
+    #panelAdmin .pkg-row-actions{min-width:160px}
+    #panelAdmin .pkg-more{display:inline-block;vertical-align:middle;margin:3px}
+    #panelAdmin .pkg-more summary{cursor:pointer;font-size:12px;color:#52737c;padding:5px 4px;white-space:nowrap}
+    #panelAdmin .pkg-more-actions{display:flex;gap:3px;flex-wrap:wrap}
+    #panelAdmin .pkg-more-actions button{margin:2px}
+    #panelAdmin #toggleReviewTracking{padding:7px 11px;min-height:34px;margin-left:auto}
+    @media(max-width:1100px){#panelAdmin .admin-layout{grid-template-columns:minmax(0,1fr);gap:12px}#panelAdmin .admin-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#panelAdmin .admin-main-nav{min-height:58px}#panelAdmin .admin-main-nav svg{width:18px;height:18px}}
+    @media(max-width:600px){#panelAdmin .admin-nav-label strong{font-size:12px}#panelAdmin .admin-nav-label small{display:none}#panelAdmin .admin-main-nav{min-height:44px;padding:9px 5px;gap:4px}#panelAdmin .admin-main-nav svg{display:none}#panelAdmin .admin-main-nav .nav-count{padding:3px 5px}#panelAdmin .admin-subnav button{padding:8px 9px;font-size:12px;gap:4px}#panelAdmin .subnav-unit{font-size:10px}#panelAdmin .rev-summary{grid-template-columns:1fr}#panelAdmin .stat-card{min-height:70px}#panelAdmin .workspace-head{padding:14px}}
   </style>
 </head>
 <body>
@@ -306,25 +342,37 @@
         <aside class="admin-sidebar">
           <div class="admin-identity"><small>管理者帳號</small><strong id="userLabel"></strong><button id="logoutBtn" class="ghost" type="button">登出管理者</button></div>
           <nav class="admin-nav" aria-label="管理者功能">
-            <button id="pkgTabRecords" type="button" class="active"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>全部課程動向</span><b id="navTotal" class="nav-count">—</b></button>
-            <button id="pkgTabReceipt" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l2 9v5H2v-5z"/><path d="M2 14h5l2 3h6l2-3h5"/></svg><span>收件管理</span><b id="navPending" class="nav-count">—</b></button>
-            <button id="pkgTabRevisions" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/></svg><span>異動申請管理</span><b id="navRevision" class="nav-count">—</b></button>
-            <button id="pkgTabReview" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 7 17M22 2l-5 20-5-10-10-5z"/></svg><span>送審清單</span><b id="navReady" class="nav-count">—</b></button>
-            <button id="pkgTabManage" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7 5l10 4"/></svg><span>課程包查詢</span><b id="navPackages" class="nav-count">—</b></button>
-            <button id="pkgTabEditor" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4L20 1l3 3-10 10z"/></svg><span>課程包編輯</span></button>
-          </nav>
+<button id="adminNavCourses" type="button" class="admin-main-nav active"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="admin-nav-label"><strong>課程管理</strong><small>收件與課程進度</small></span><b id="navCourseWork" class="nav-count">—</b></button>
+<button id="pkgTabRevisions" type="button" class="admin-main-nav"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/></svg><span class="admin-nav-label"><strong>異動管理</strong><small>待確認與修訂歷程</small></span><b id="navRevision" class="nav-count">—</b></button>
+<button id="adminNavPackages" type="button" class="admin-main-nav"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7 5l10 4"/></svg><span class="admin-nav-label"><strong>課程包與送審</strong><small>打包、核定、積分登錄</small></span><b id="navPackageWork" class="nav-count">—</b></button>
+</nav>
         </aside>
         <div class="admin-workspace">
+          <div id="adminCourseTabs" class="admin-subnav" role="group" aria-label="課程管理">
+            <button id="pkgTabRecords" type="button" class="active" aria-pressed="true">全部課程 <b id="navTotal">—</b></button>
+            <button id="pkgTabReceipt" type="button" aria-pressed="false">收件作業 <b id="navPending">—</b><span class="subnav-unit">待收件</span></button>
+          </div>
+          <div id="adminPackageTabs" class="admin-subnav" role="group" aria-label="課程包與送審" hidden>
+            <button id="pkgTabManage" type="button" aria-pressed="false">課程包總覽 <b id="navPackages">—</b></button>
+            <button id="pkgTabReview" type="button" aria-pressed="false">送審清單 <b id="navReady">—</b><span class="subnav-unit">處理中</span></button>
+          </div>
           <section id="recordsPanel">
             <div class="workspace-head"><div><h2 id="adminPageTitle">全部課程動向</h2><p id="adminPageDesc" class="muted">追蹤所有申請課程的收件、送審及課程包歸屬。</p></div><button id="loadAdmin" class="primary" type="button">重新載入</button></div>
             <div id="adminStats" class="stat-grid"></div>
-            <div class="rev-summary"><button type="button" class="rev-kpi" id="revKpiPending"><div><span>待確認異動申請</span><small>尚未生效・暫停送審</small></div><b id="revPendingCount">—</b></button><button type="button" class="rev-kpi unread" id="revKpiUnread"><div><span>未讀課程異動</span><small>已直接生效・待管理者查看</small></div><b id="revUnreadCount">—</b></button></div>
-            <div id="overviewProgress" class="overview-progress"><h3>課程進度分布</h3><div id="progressTrack" class="progress-track"></div><div id="progressLegend" class="progress-legend"></div></div>
+            <div id="adminRevisionSummary" class="rev-summary"><button type="button" class="rev-kpi" id="revKpiPending"><div><span>待確認異動申請</span><small>尚未生效・暫停送審</small></div><b id="revPendingCount">—</b></button><button type="button" class="rev-kpi unread" id="revKpiUnread"><div><span>未讀課程異動</span><small>已直接生效・待管理者查看</small></div><b id="revUnreadCount">—</b></button></div>
+            <div id="overviewProgress" class="overview-progress" hidden><h3>課程進度分布</h3><div id="progressTrack" class="progress-track"></div><div id="progressLegend" class="progress-legend"></div></div>
             <div id="adminMsg" class="msg hidden" role="status" aria-live="polite"></div>
-            <div class="quarter-tools"><label>年度<select id="adminYear"><option value="">全部年度</option></select></label><label>季度<select id="adminQuarter"><option value="">全年</option><option value="1">第一季</option><option value="2">第二季</option><option value="3">第三季</option><option value="4">第四季</option></select></label></div><details id="adminFilters" class="filter-disclosure"><summary>進階篩選（選用）</summary><div class="work-card">
+            
+            <div id="reviewQueue" class="work-card" hidden>
+              <div class="list-heading"><h3>代碼送審清單</h3><label class="admin-inline-filter">送審狀態<select id="reviewCodeFilter"><option value="">全部</option><option>送審中</option><option>送審通過</option></select></label></div>
+              <div class="table-scroll"><table><thead><tr><th>課程包／申請學會</th><th>積分類別</th><th>課程代碼</th><th>課堂數</th><th>送審狀態</th><th>操作</th></tr></thead><tbody id="reviewQueueRows"></tbody></table></div>
+            </div>
+            <div class="work-card" id="adminCourseListCard" style="padding:14px">
+              <div class="list-heading"><h3 id="adminListTitle">全部課程紀錄</h3><span id="adminFilterCount" class="muted"></span><button id="toggleReviewTracking" class="ghost" type="button" hidden aria-expanded="false" aria-controls="adminCourseListBody">展開課程追蹤</button></div>
+              <div id="adminCourseListBody"><div class="quarter-tools"><label>年度<select id="adminYear"><option value="">全部年度</option></select></label><label>季度<select id="adminQuarter"><option value="">全年</option><option value="1">第一季</option><option value="2">第二季</option><option value="3">第三季</option><option value="4">第四季</option></select></label><label>搜尋課程<input id="adminKeyword" placeholder="講題、講師、填報人、人事號"></label></div><details id="adminFilters" class="filter-disclosure"><summary>進階篩選（選用）</summary><div class="work-card">
               <div class="row filter-bar">
                 <label>起始日期<input id="adminFrom" type="date"></label><label>結束日期<input id="adminTo" type="date"></label><label>單位<input id="adminDept" placeholder="輸入單位"></label>
-                <label>搜尋課程<input id="adminKeyword" placeholder="講題、講師、填報人、人事號"></label>
+                
                 <label id="adminReceiveField">收件狀態<select id="adminReceive"><option value="">全部</option><option>未收件</option><option>已收件</option></select></label>
                 <label id="adminReviewField">送審狀態<select id="adminReview"><option value="">全部</option><option>已收件待送審</option><option>送審中</option><option>送審通過</option><option>已取消</option></select></label>
                 <label>課程分類<select id="adminCategory"><option value="">全部</option><option>護理</option><option>感控</option><option>外傷</option><option>未分類</option></select></label>
@@ -332,14 +380,8 @@
               </div>
               <div class="filter-actions"><button id="adminClearFilters" type="button" class="ghost">清除篩選</button></div>
             </div></details>
-            <div id="reviewQueue" class="work-card" hidden>
-              <div class="list-heading"><h3>代碼送審清單</h3><span class="muted">每個課程代碼獨立審查</span></div>
-              <div class="table-scroll"><table><thead><tr><th>課程包／申請學會</th><th>積分類別</th><th>課程代碼</th><th>課堂數</th><th>送審狀態</th><th>操作</th></tr></thead><tbody id="reviewQueueRows"></tbody></table></div>
-            </div>
-            <div class="work-card" style="padding:14px">
-              <div class="list-heading"><h3 id="adminListTitle">全部課程紀錄</h3><span id="adminFilterCount" class="muted"></span></div>
               <div class="table-scroll"><table><thead><tr id="adminTableHead"></tr></thead><tbody id="adminTable"></tbody></table></div>
-              <p id="adminListNote" class="muted"></p>
+              <p id="adminListNote" class="muted"></p></div>
             </div>
           </section>
       <section id="revisionPanel" hidden>
@@ -350,7 +392,7 @@
       </section>
       <section id="packagePanel" hidden>
       <section id="pkgQueryPane">
-        <div class="workspace-head"><div><h2>課程包查詢</h2><p class="muted">查詢既有課程包、學會、代碼及登錄進度。</p></div><div class="actions">
+        <div class="workspace-head"><div><h2>課程包總覽</h2><p class="muted">建立、查詢與編輯課程包，管理送審代碼、簽到及積分登錄。</p></div><div class="actions">
           <button id="pkgRefresh" type="button" class="ghost">重新載入</button>
           <button id="pkgCreate" type="button" class="primary">＋ 建立課程包</button>
         </div></div>
@@ -370,7 +412,7 @@
         </section>
         </section>
         <section id="pkgEditor" class="pkg-editor" hidden>
-          <div class="workspace-head"><div><h2 id="pkgEditorTitle">建立課程包</h2><p class="muted">設定整包送審資料及每堂課程的完成進度。</p></div><button id="pkgClose" class="ghost" type="button">返回課程包查詢</button></div>
+          <div class="workspace-head"><div><h2 id="pkgEditorTitle">建立課程包</h2><p class="muted">設定整包送審資料及每堂課程的完成進度。</p></div><button id="pkgClose" class="ghost" type="button">返回課程包總覽</button></div>
           <form id="pkgForm">
             <div class="work-card"><h3>課程包基本資料</h3>
             <div class="row">
@@ -484,7 +526,7 @@ function updateQueryStaffInput(event) {
 const PUBLIC_API = 'course-github-v2';
 const COURSE_RELEASE = 'V17';
 // 使用既有部署「編輯」並建立新版本可保留此網址；若改用新部署，僅更新下一行。
-const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbwIQRqWfImxnEvoRXK8bM7OnnPIQ5bYijAncHN-qBFtSxnLYMywkIKEidAfJwnDv7nL/exec';
+const COURSE_GAS_URL = 'https://script.google.com/macros/s/AKfycbwKn7fBwHijVFU_c1clUWRVU9ccu5NhNz4FUUfUJNrawD3DsoYmgv5OaI7fT5wtbecy/exec';
 function isNativeGas() {
   return !!(window.google && window.google.script && window.google.script.run);
 }
@@ -1536,10 +1578,11 @@ const PKG_FILTERS=['pkgFrom','pkgTo','pkgDept','pkgKeyword','pkgPacked','pkgCate
 let pkgState={courses:[],packages:[],loaded:false,draft:null,dirty:false,tab:'records',loading:false,archiveView:'active'};
 // 管理者工作台：原始課程一份資料，依不同工作頁呈現唯讀或可操作欄位。
 const ADMIN_FILTERS=['adminFrom','adminTo','adminDept','adminKeyword','adminReceive','adminReview','adminPacked','adminCategory'];
-const ADMIN_TABS={revisions:'pkgTabRevisions',records:'pkgTabRecords',receipt:'pkgTabReceipt',review:'pkgTabReview',packages:'pkgTabManage',editor:'pkgTabEditor'};
+const ADMIN_TABS={revisions:'pkgTabRevisions',records:'pkgTabRecords',receipt:'pkgTabReceipt',review:'pkgTabReview',packages:'pkgTabManage'};
+let pkgEditorOrigin='packages';
 const ADMIN_PAGE_INFO={
-  records:['全部課程動向','追蹤所有申請課程的收件、送審及課程包歸屬。','本頁唯讀查詢；請至收件管理、送審清單或課程包編輯進行異動。'],
-  receipt:['收件管理','確認課程資料是否收件。儲存已收件後，該堂課程才會出現在送審清單。','先選擇收件狀態，再確認異動；已打包的課程須先自所有課程包移除，才能取消收件。'],
+  records:['全部課程','登入即顯示所有課程與目前進度。','確認收件請切換上方「收件作業」；送審與登錄請至「課程包與送審」。'],
+  receipt:['收件作業','未收件優先排列；確認收件後，即可使用 Teams 通知。','先選擇收件狀態，再確認異動；已打包的課程須先自所有課程包移除，才能取消收件。'],
   review:['送審清單','每個積分類別與課程代碼獨立審查，核定後同步反映包內課堂。','下方僅列出已收件課程，未打包者顯示已收件待送審。']
 };
 let pkgViewId='';
@@ -1574,10 +1617,11 @@ function recordProgressCell(tr,r){const td=cell(tr,'');appendStatus(td,coursePro
 function renderReviewQueue(){
   clearTable('reviewQueueRows');if(pkgState.tab!=='review')return;
   if(!pkgState.loaded){emptyRow('reviewQueueRows',6,'課程包資料尚未載入。');return;}
-  const eligible=new Set(pkgState.courses.filter(c=>c.receiveStatus==='已收件'&&!c.cancelled&&!c.revisionPending).map(c=>c.courseId));let count=0;
+  const eligible=new Set(pkgState.courses.filter(c=>c.receiveStatus==='已收件'&&!c.cancelled&&!c.revisionPending).map(c=>c.courseId));let count=0;const filter=$('reviewCodeFilter').value;
   for(const p of pkgState.packages){if(!p.details.length||p.details.some(d=>!eligible.has(d.courseId)))continue;for(const entry of packageReviewEntries(p)){
+    if(filter&&displayReview(entry.status)!==filter)continue;
     const tr=document.createElement('tr');const name=cell(tr,p.name);appendSub(name,p.society);cell(tr,entry.category);cell(tr,entry.code||'尚未取得');cell(tr,p.details.length+' 堂');const status=cell(tr,'');appendStatus(status,displayReview(entry.status));const action=cell(tr,'');pkgBtn(action,'審查／編輯',()=>pkgOpenEditor(p),'secondary');$('reviewQueueRows').append(tr);count++;
-  }}if(!count)emptyRow('reviewQueueRows',6,'尚無可送審課程包；請先完成收件及打包。');
+  }}if(!count)emptyRow('reviewQueueRows',6,filter?'沒有符合此送審狀態的課程代碼。':'尚無可送審課程包；請先完成收件及打包。');
 }
 function appendStatus(td,value){const el=document.createElement('span');el.className='table-status '+statusTone(value);el.textContent=value||'—';td.append(el);}
 function appendSub(td,value){if(!value)return;const el=document.createElement('span');el.className='table-secondary';el.textContent=value;td.append(el);}
@@ -1633,7 +1677,7 @@ function renderAdminStats(){
   const stats=[['全部課程',adminRecords.length,''],...statuses.map((v,i)=>[v,totals[i],tones[i]])];
   const host=$('adminStats');host.replaceChildren();
   for(const [name,n,css] of stats){const item=document.createElement('div');item.className='stat-card '+css;const label=document.createElement('span');label.textContent=name;const value=document.createElement('strong');value.textContent=adminLoaded?n:'—';item.append(label,value);host.append(item);}
-  $('navTotal').textContent=adminLoaded?stats[0][1]:'—';$('navPending').textContent=adminLoaded?totals[0]:'—';$('navReady').textContent=adminLoaded?adminRecords.filter(r=>r.originalReceive==='已收件').length:'—';$('navPackages').textContent=pkgState.loaded?pkgState.packages.length:'—';
+  $('navTotal').textContent=adminLoaded?stats[0][1]:'—';$('navPending').textContent=adminLoaded?totals[0]:'—';const eligibleCourses=new Set(pkgState.courses.filter(c=>c.receiveStatus==='已收件'&&!c.cancelled&&!c.revisionPending).map(c=>c.courseId));$('navReady').textContent=pkgState.loaded?pkgState.packages.filter(p=>p.details.length&&p.details.every(d=>eligibleCourses.has(d.courseId))).flatMap(packageReviewEntries).filter(e=>e.status!=='送審通過').length:'—';$('navCourseWork').textContent=adminLoaded?totals[0]:'—';$('navPackageWork').textContent=pkgState.loaded?pkgState.packages.length:'—';$('navPackages').textContent=pkgState.loaded?pkgState.packages.length:'—';
   $('revPendingCount').textContent=revisionLoaded?revCount('pending'):'—';$('revUnreadCount').textContent=revisionLoaded?revCount('unread'):'—';$('navRevision').textContent=revisionLoaded?revCount('pending')+revCount('unread'):'—';
   const track=$('progressTrack'),legend=$('progressLegend');track.replaceChildren();legend.replaceChildren();
   statuses.forEach((v,i)=>{const bar=document.createElement('span');bar.style.width=(adminRecords.length?100*totals[i]/adminRecords.length:0)+'%';bar.style.background=colors[i];bar.title=v+' '+totals[i]+' 堂';track.append(bar);const t=document.createElement('span');t.style.setProperty('--dot',colors[i]);t.textContent=v+' '+totals[i];legend.append(t);});
@@ -1641,22 +1685,35 @@ function renderAdminStats(){
 }
 function setAdminView(tab,scroll=false){
   pkgState.tab=tab;
+  const courseGroup=tab==='records'||tab==='receipt',packageGroup=tab==='packages'||tab==='review'||tab==='editor';
+  hide('adminCourseTabs',!courseGroup);hide('adminPackageTabs',!packageGroup||tab==='editor');
+  for(const [id,active] of [['adminNavCourses',courseGroup],['pkgTabRevisions',tab==='revisions'],['adminNavPackages',packageGroup]]){
+    const el=$(id);el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+  }
+  for(const [name,id] of Object.entries(ADMIN_TABS)){if(name==='revisions')continue;const el=$(id),active=tab===name;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));}
   hide('revisionPanel',tab!=='revisions');
-  if(tab==='revisions'){hide('recordsPanel',true);hide('packagePanel',true);for(const [name,id] of Object.entries(ADMIN_TABS))$(id).classList.toggle('active',name===tab);renderRevisionPanel();if(scroll)window.scrollTo({top:0,behavior:'smooth'});return;}
+  if(tab==='revisions'){hide('recordsPanel',true);hide('packagePanel',true);renderRevisionPanel();if(scroll)window.scrollTo({top:0,behavior:'smooth'});return;}
   const workflow=Object.prototype.hasOwnProperty.call(ADMIN_PAGE_INFO,tab);
   hide('recordsPanel',!workflow);hide('packagePanel',workflow);hide('pkgQueryPane',tab!=='packages');hide('pkgEditor',tab!=='editor'||!pkgState.draft);
-  for(const [name,id] of Object.entries(ADMIN_TABS)){const el=$(id);el.classList.toggle('active',tab===name);if(tab===name)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');}
   if(workflow){
     const [title,desc,note]=ADMIN_PAGE_INFO[tab];$('adminPageTitle').textContent=title;$('adminPageDesc').textContent=desc;$('adminListNote').textContent=note;
+    hide('adminStats',tab!=='records');hide('adminRevisionSummary',tab!=='records');hide('overviewProgress',true);
     hide('adminReceiveField',tab==='review');hide('adminReviewField',tab==='receipt');hide('adminPackedField',tab==='receipt');
-    hide('overviewProgress',tab!=='records');hide('reviewQueue',tab!=='review');$('adminListTitle').textContent=tab==='review'?'已收件課程追蹤':tab==='receipt'?'課程收件清單':'全部課程紀錄';
+    hide('reviewQueue',tab!=='review');$('adminListTitle').textContent=tab==='review'?'已收件課程追蹤':tab==='receipt'?'課程收件清單':'全部課程紀錄';
+    hide('toggleReviewTracking',tab!=='review');setReviewTracking(tab!=='review');
     renderAdmin();
   }else{renderPackageList();renderAdminStats();}
   if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
+function setReviewTracking(open){
+  hide('adminCourseListBody',!open);
+  $('toggleReviewTracking').setAttribute('aria-expanded',String(open));
+  $('toggleReviewTracking').textContent=open?'收合課程追蹤':'展開課程追蹤';
+}
 function resetAdminFilters(){ $('adminYear').value='';$('adminQuarter').value='';for(const id of ADMIN_FILTERS)$(id).value='';$('adminFilters').open=false;}
 async function pkgSwitch(tab){
   if(!pkgCanAct())return;
+  if(pkgState.tab==='editor'&&tab!=='editor'){if(!(await pkgAllowReplace()))return;pkgCloseEditor(false);}
   if(tab==='revisions'){await revGo();return;}
   if(tab==='editor'){
     if(!pkgState.loaded){setAdminView('packages',true);await pkgReload(false);if(!pkgState.loaded||!pkgCanAct())return;}
@@ -1688,7 +1745,7 @@ function packageResetUI(){ revisionRecords=[];revisionLoaded=false;revisionFilte
   for(const id of [...PKG_FILTERS,'pkgSearch','pkgFilterStatus'])$(id).value='';
   ['pkgList','pkgPickerRows','pkgDetails','pkgProgress'].forEach(id=>$(id).replaceChildren());
   ['pkgMsg','pkgEditMsg'].forEach(id=>show(id,''));
-  adminLoaded=false;pkgViewId='';resetAdminFilters();clearTable('reviewQueueRows');
+  adminLoaded=false;pkgViewId='';pkgEditorOrigin='packages';$('reviewCodeFilter').value='';resetAdminFilters();clearTable('reviewQueueRows');
   $('pkgReadTitle').textContent='';$('pkgReadMeta').replaceChildren();clearTable('pkgReadRows');hide('pkgReadPanel',true);
   setAdminView('records');
 }
@@ -1741,10 +1798,10 @@ function renderPackageList(){
     const state=cell(tr,'');const badge=document.createElement('span');badge.className='table-status '+statusTone(p.status);badge.textContent=displayReview(p.status);state.append(badge);if(p.legacyStatus)appendSub(state,'舊紀錄：'+p.legacyStatus);
     const actions=cell(tr,'');actions.className='pkg-row-actions';
     pkgBtn(actions,'檢視',()=>pkgView(p));
-    pkgBtn(actions,'編輯',()=>pkgOpenEditor(p),'secondary');
-    pkgBtn(actions,'複製',()=>pkgCopy(p));
+    pkgBtn(actions,'編輯／登錄',()=>pkgOpenEditor(p),'secondary');
     pkgBtn(actions,'匯出 Word',()=>pkgExport(p));
-    const del=pkgBtn(actions,'解散',()=>pkgDelete(p));del.classList.add('pkg-danger');
+    const more=document.createElement('details');more.className='pkg-more';const summary=document.createElement('summary');summary.textContent='其他操作';more.append(summary);const tools=document.createElement('div');tools.className='pkg-more-actions';more.append(tools);
+    pkgBtn(tools,'複製',()=>pkgCopy(p));const del=pkgBtn(tools,'解散',()=>pkgDelete(p));del.classList.add('pkg-danger');actions.append(more);
     $('pkgList').append(tr);
   }
   if(!rows.length)emptyRow('pkgList',6,'沒有符合條件的課程包。');
@@ -1767,6 +1824,8 @@ async function pkgCopy(p){
   if(draft.details.length<p.details.length)show('pkgEditMsg','部分原始課程已不存在、未收件或已移入歷史，未複製這些課堂；如需再次打包，請先恢復歷史課程。',true);
 }
 function pkgSetDraft(draft){
+  if(pkgState.tab!=='editor')pkgEditorOrigin=pkgState.tab==='review'?'review':'packages';
+  $('pkgClose').textContent=pkgEditorOrigin==='review'?'返回送審清單':'返回課程包總覽';
   pkgState.draft=draft;pkgState.dirty=false;pkgState.archiveView='active';show('pkgPickerMsg','');
   for(const [id,k] of Object.entries(PKG_FORM))$(id).value=(k.endsWith('ReviewStatus')&&!PKG_STATUSES.includes(draft[k]))?'':draft[k]||'';
   for(const id of PKG_FILTERS)$(id).value='';$('pkgYear').value='';$('pkgQuarter').value='';
@@ -1775,11 +1834,11 @@ function pkgSetDraft(draft){
   pkgTypeFields();renderPackagePicker();renderPackageDetails();
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function pkgCloseEditor(){
+function pkgCloseEditor(returnToOrigin=true){
   pkgState.draft=null;pkgState.dirty=false;hide('pkgEditor',true);
   ['pkgPickerRows','pkgDetails','pkgProgress'].forEach(id=>$(id).replaceChildren());
   show('pkgEditMsg','');
-  if(pkgState.tab==='editor')setAdminView('packages',true);
+  if(pkgState.tab==='editor'&&returnToOrigin)setAdminView(pkgEditorOrigin,true);
 }
 async function pkgCancel(){if(pkgCanAct()&&await pkgAllowReplace())pkgCloseEditor();}
 function pkgTypeFields(){
@@ -1918,8 +1977,8 @@ async function pkgSave(event){
     const result=await rpc('saveCoursePackage',session,p);
     if(!adminUser||credentials!==session)return;
     pkgCloseEditor();pkgState.loaded=false;
-    try{await pkgFetchData(session);renderAdmin();show('pkgMsg','已儲存課程包，共 '+result.savedCount+' 堂。');}
-    catch(e){if(adminUser)show('pkgMsg','已儲存，但重新載入失敗。請點「重新載入」。',true);}
+    try{await pkgFetchData(session);renderAdmin();show(pkgState.tab==='review'?'adminMsg':'pkgMsg','已儲存課程包，共 '+result.savedCount+' 堂。');}
+    catch(e){if(adminUser)show(pkgState.tab==='review'?'adminMsg':'pkgMsg','已儲存，但重新載入失敗。請點「重新載入」。',true);}
   }catch(e){if(adminUser)show('pkgEditMsg',errMessage(e),true);}
   finally{showBusy(false);}
 }
@@ -2001,6 +2060,10 @@ function pkgExport(p){
 function pkgInit(){
   for(const id of ['pkgNurseReview','pkgSpecialReview','pkgFilterStatus'])for(const value of PKG_STATUSES){const o=document.createElement('option');o.value=value;o.textContent=value;$(id).append(o);}
   for(const [tab,id] of Object.entries(ADMIN_TABS))$(id).addEventListener('click',()=>pkgSwitch(tab));
+  $('adminNavCourses').addEventListener('click',()=>pkgSwitch('records'));
+  $('adminNavPackages').addEventListener('click',()=>pkgSwitch('packages'));
+  $('toggleReviewTracking').addEventListener('click',()=>setReviewTracking($('adminCourseListBody').hidden));
+  $('reviewCodeFilter').addEventListener('change',renderReviewQueue);
   for(const id of ADMIN_FILTERS)$(id).addEventListener('input',renderAdmin);
   $('adminClearFilters').addEventListener('click',()=>{resetAdminFilters();renderAdmin();});
   $('pkgReadClose').addEventListener('click',()=>{pkgViewId='';renderPackageRead();});
@@ -2022,7 +2085,7 @@ function pkgInit(){
 function pkgApplyBusy(){
   if(!adminUser)return;
   $('pkgCreate').disabled=busy||!pkgState.loaded;
-  $('pkgTabEditor').disabled=busy;
+  $('adminNavPackages').disabled=busy;
   for(const id of ADMIN_FILTERS)$(id).disabled=busy||(id==='adminPacked'&&!pkgState.loaded);
   for(const el of document.querySelectorAll('#packagePanel input,#packagePanel select,#packagePanel textarea'))el.disabled=busy;
   renderPackageList();if(pkgState.draft){pkgTypeFields();renderPackagePicker();renderPackageDetails();}
